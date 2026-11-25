@@ -1,15 +1,14 @@
 # Community and X posts
 
-These drafts are public-safe. They do not claim that the Virtuals integration
-or independent testing is complete.
+These drafts are public-safe. Use case #07 is confirmed and in progress. They do
+not claim that the Virtuals integration or independent testing is complete.
 
-## Telegraph Commercial Use Cases / Showcase post
+## Telegraph Commercial Use Cases claim — confirmed
 
-Before posting, replace `[USE_CASE_NUMBER]` with the number shown in the thread
-and confirm that the opportunity is still available.
+The administrator confirmed on 2026-11-25 that #07 is available and told Latch
+to proceed. Use this shorter progress update after the first completed job:
 
-> **Taking on [USE_CASE_NUMBER] — Virtuals: Telegraph Intelligence Marketplace
-> for ACP (subject to availability confirmation).**
+> **Progress on #07 — Virtuals: Telegraph Intelligence Marketplace for ACP.**
 >
 > I’m extending Latch rather than starting another product. Latch already has a
 > working Mission 11 Apps & Agents path and active telemetry Provider:
@@ -27,10 +26,9 @@ and confirm that the opportunity is still available.
 > Repository: https://github.com/Alike001/latch
 > Independent tester request: https://github.com/Alike001/latch/issues/17
 >
-> **What I need:** confirmation that this use case is still available, the
-> official use-case number, and access/guidance for registering the buyer and
-> provider agents in the Virtuals ACP sandbox. Happy to collaborate with a
-> Virtuals builder who already has sandbox access.
+> #07 is confirmed and in progress. I’ll share the funded ACP job, Telegraph
+> purchase, verified deliverable and released-payment evidence when the full
+> lifecycle is complete.
 
 ## Independent tester request for Discord or direct messages
 
@@ -80,7 +78,7 @@ and confirm that the opportunity is still available.
 
 ### Post 4
 
-> Next I’m extending the same system to Virtuals ACP: an agent funds a verified
+> Next I’m building confirmed use case #07 with Virtuals ACP: an agent funds a verified
 > telemetry job, Latch buys intelligence through Telegraph, and the ACP result
 > returns with both commerce and evidence receipts.
 >

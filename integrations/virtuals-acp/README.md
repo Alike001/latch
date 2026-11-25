@@ -5,8 +5,9 @@ evidence not yet created**.
 
 ## Commercial use case
 
-This integration targets **Virtuals — Telegraph Intelligence Marketplace for
-ACP**. A Virtuals agent should be able to purchase a `Verified Telegraph
+This integration targets confirmed Commercial Use Case **#07 — Virtuals:
+Telegraph Intelligence Marketplace for ACP**. A Virtuals agent should be able
+to purchase a `Verified Telegraph
 Telemetry` job without integrating an individual telemetry Provider.
 
 ```text
@@ -45,13 +46,15 @@ used.
 - mandatory funded-job transaction evidence;
 - ACP job value, Telegraph cost and projected gross-margin calculation;
 - read-only ACP identity/chain/balance/offering preflight.
+- argument builders for discovery, job creation, Provider budget, client
+  funding, deliverable submission, completion and final history capture.
 
 The code cannot manufacture a successful deliverable from a simulation or from
 a rejected reading.
 
 ## Prerequisites for a real job
 
-1. Confirm the Telegraph Commercial Use Case number and availability.
+1. Install Node.js `>=20.19.0`, as required by the published CLI package.
 2. Install the official CLI:
 
    ```bash
@@ -82,6 +85,11 @@ a rejected reading.
 9. Authorize a separate live Telegraph purchase for that job.
 10. Submit the HTTPS deliverable, complete or reject the ACP job, and preserve
     both payment layers.
+
+The administrator also supplied the official Python SDK. Latch uses the CLI
+path first because the repository and integration are TypeScript and the CLI
+currently exposes the complete required lifecycle. The Python SDK remains a
+fallback if the CLI path blocks the live job.
 
 ## Safety and truthfulness
 

@@ -71,8 +71,9 @@ adapter is not presented as a qualifying submission.
 
 ## Commercial extension in progress
 
-The next integration target is **Virtuals — Telegraph Intelligence Marketplace
-for ACP**. The intended flow reuses Latch rather than creating another app:
+Latch is officially taking on **Commercial Use Case #07 — Virtuals: Telegraph
+Intelligence Marketplace for ACP**. The intended flow reuses Latch rather than
+creating another app:
 
 ```text
 Virtuals ACP client creates a verified-telemetry job

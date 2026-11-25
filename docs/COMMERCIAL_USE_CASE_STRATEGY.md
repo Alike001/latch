@@ -52,6 +52,26 @@ market origin.
 
 **Fit: strongest adjacent opportunity.**
 
+**Claim status:** confirmed available as Commercial Use Case **#07** by the
+Telegraph administrator on 2026-11-25. The administrator explicitly approved
+Latch proceeding.
+
+The administrator asked Latch to prioritize one complete funded ACP job first:
+
+1. Virtuals agent discovers the Latch offering;
+2. client creates the job;
+3. Provider proposes the advertised budget;
+4. client funds ACP escrow;
+5. Latch purchases the required intelligence through Telegraph;
+6. Latch independently verifies it and submits the final deliverable;
+7. client completes the job and releases payment;
+8. both payment and result histories are preserved.
+
+After #07 works end to end, the same integration may be generalized to multiple
+specialist-intelligence types and potentially demonstrate #08 (Independent
+Agent Commerce Evaluation) and #09 (Autonomous Intelligence Businesses). Do not
+claim #08 or #09 before that extension exists.
+
 Reusable Latch capabilities:
 
 - bounded intelligence purchasing;
@@ -71,11 +91,10 @@ Implemented locally on 2026-11-25:
 - funded-job evidence plus job value, intelligence cost and projected-margin
   reporting;
 - read-only identity, chain, balance and offering preflight;
-- 10 integration tests, with the complete repository suite passing 87/87.
+- 13 integration tests, with the complete repository suite passing 90/90.
 
 Required before claiming a completed commercial demonstration:
 
-- confirm the use case is still unclaimed and obtain its thread number;
 - complete Virtuals OAuth and create restricted buyer/provider agents;
 - create the discoverable offering in the ACP sandbox;
 - execute a real ACP job whose intelligence is purchased through Telegraph;
@@ -112,19 +131,20 @@ an unrelated second application.
 - Current committed work: polish, verify and submit Latch for Apps & Agents and
   Miner/Provider.
 - Adjacent commercial target: Virtuals — Telegraph Intelligence Marketplace for
-  ACP. The local integration contract is implemented; claim availability,
-  identity setup and a real funded sandbox job remain gated.
+  ACP, officially confirmed as use case #07. The local integration contract is
+  implemented; identity setup and a real funded sandbox job remain gated.
 - Evaluator: preserve evidence and await administrator guidance; no blind retry.
 - UI: use the Instrument Panel direction so a judge can understand the complete
   failure-to-decision loop in under 90 seconds.
 
-## Claim gate
+## Claim record
 
-Before replying in the Commercial Use Cases thread:
+The administrator confirmed #07 is available and told Latch to proceed. The
+claim post and response are user-supplied Discord evidence. Remaining public
+communication rules:
 
-1. obtain the actual numeric use case identifier;
-2. verify it remains unclaimed;
-3. confirm there is enough time after Latch submission readiness;
-4. post a narrow extension statement, not a promise to build a separate product;
-5. list the ACP integration or access needed from the team.
+1. describe #07 as claimed and in progress, not completed;
+2. prioritize the funded end-to-end job over speculative breadth;
+3. preserve testnet and sandbox labels;
+4. only mention #08/#09 as possible follow-ons until independently demonstrated.
 

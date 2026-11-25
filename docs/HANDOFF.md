@@ -22,7 +22,7 @@ Do not restart idea selection. Continue from the documented stopping point.
 ### 2026-11-25 submission and commercial checkpoint
 
 - Apps & Agents and Miner/Provider are the only planned submission tracks.
-- `npm run verify:independent` last passed 87 tests plus typecheck and all seven
+- `npm run verify:independent` last passed 90 tests plus typecheck and all seven
   fixtures.
 - Miner registration `6159` / Engine provider `7317701` is active and healthy.
 - Evaluator registration `243` was deregistered after its 9/15 public quality
@@ -31,7 +31,8 @@ Do not restart idea selection. Continue from the documented stopping point.
 - Telegraph administrator guidance prioritizes finished Apps & Agents and
   reusable commercial extensions, particularly Tencent, ByteDance and Virtuals.
 - The strongest gated follow-on is Virtuals — Telegraph Intelligence Marketplace
-  for ACP. Its strict local contract and CLI adapter are implemented, but it
+  for ACP, confirmed by the administrator as Commercial Use Case #07. Its strict
+  local contract and CLI adapter are implemented, but it
   must not be claimed as a completed commercial use case until a real sandbox
   job and both payment layers are preserved.
 - Commercial guidance and opportunity analysis:
@@ -39,8 +40,8 @@ Do not restart idea selection. Continue from the documented stopping point.
 - UI and expansion execution plan:
   `.thoughts/plans/2026-11-25-ui-commercial-expansion.md`.
 - Exact next submission action: obtain one genuine independent test report and
-  record the 2–5 minute demo. In parallel, confirm the Virtuals use-case number
-  and availability before starting user-controlled sandbox identity setup.
+  record the 2–5 minute demo. In parallel, start user-controlled Virtuals
+  sandbox identity setup for confirmed use case #07.
 - The Instrument Panel UI is now deployed, CI passed, and public smoke tests
   passed. The independent-tester invitation is GitHub issue `#17`; the timed
   recording script is `docs/DEMO_RECORDING_SCRIPT.md`; current official-form
@@ -2766,8 +2767,9 @@ website.**
 Date: 2026-11-25
 
 Following the administrator's recommendation to reuse completed work for a
-priority commercial opportunity, Latch selected **Virtuals — Telegraph
-Intelligence Marketplace for ACP** as the strongest adjacent use case. This
+priority commercial opportunity, Latch selected **#07 — Virtuals: Telegraph
+Intelligence Marketplace for ACP** as the strongest adjacent use case. The
+administrator confirmed it is available and told Latch to proceed. This
 does not change Mission 11 Route 2 or create a separate product.
 
 The repository now contains:
@@ -2782,9 +2784,9 @@ The repository now contains:
 - mandatory ACP funding transaction evidence plus job value, Telegraph
   intelligence cost and projected-margin fields;
 - a read-only preflight command at `npm run virtuals:preflight`;
-- 10 focused tests and integration documentation.
+- 13 focused tests and integration documentation.
 
-`npm run verify:independent` passes TypeScript, 11 test files / 87 tests and all
+`npm run verify:independent` passes TypeScript, 11 test files / 90 tests and all
 7 deterministic fixtures. No new package dependency was added.
 
 No Virtuals OAuth, agent identity, signer, offering, funded job, ACP settlement
@@ -2792,12 +2794,22 @@ or new Telegraph payment has been authorized or created. The integration may be
 described as implemented locally, but the commercial use case must not be
 claimed complete until the two payment layers and completed job are preserved.
 
-Community drafts are in `docs/COMMUNITY_POSTS.md`. The Showcase post still
-requires the actual numeric use-case identifier and confirmation that it is
-unclaimed. Independent testing remains open at GitHub issue `#17`.
+Community drafts are in `docs/COMMUNITY_POSTS.md`. Independent testing remains
+open at GitHub issue `#17`.
 
 Exact next step:
-**Confirm the Virtuals use-case number and availability, recruit one genuine
-independent tester, then complete user-controlled Virtuals sandbox OAuth and
+**Recruit one genuine independent tester, then complete user-controlled
+Virtuals sandbox OAuth and
 restricted buyer/provider agent setup. Do not fund an ACP job or make another
 Telegraph purchase without separate explicit authorization.**
+
+### Administrator refinement for #07
+
+The administrator asked Latch to demonstrate agent discovery across Telegraph
+specialist intelligence using the same integration and noted that the approach
+could potentially cover #08 and #09. The ordered priority is explicit: first
+complete one funded #07 ACP job with a Telegraph purchase, independent
+verification, final deliverable and released payment; only then generalize to
+additional intelligence capabilities. Official setup references supplied were
+EconomyOS Quickstart, `Virtual-Protocol/acp-python` and
+`Virtual-Protocol/acp-cli`.

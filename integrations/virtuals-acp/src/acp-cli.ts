@@ -16,6 +16,24 @@ export type AcpCommandExecutor = (
   args: string[],
 ) => Promise<unknown>;
 
+function positiveAmount(value: number, label: string): string {
+  if (!Number.isFinite(value) || value <= 0) {
+    throw new Error(`${label} must be positive`);
+  }
+
+  return value.toFixed(2);
+}
+
+function jobId(value: string | number): string {
+  const normalized = String(value).trim();
+
+  if (!normalized) {
+    throw new Error("ACP job ID is required");
+  }
+
+  return normalized;
+}
+
 function parseJsonOutput(stdout: string): unknown {
   const trimmed = stdout.trim();
 
@@ -116,6 +134,67 @@ export function clientCreateJobArguments(input: {
   ];
 }
 
+export function browseArguments(input: {
+  query: string;
+  chainIds?: number[];
+  topK?: number;
+}): string[] {
+  const query = input.query.trim();
+
+  if (!query) {
+    throw new Error("ACP discovery query is required");
+  }
+
+  const args = ["browse", query];
+
+  if (input.chainIds?.length) {
+    args.push("--chain-ids", input.chainIds.join(","));
+  }
+
+  if (input.topK !== undefined) {
+    if (!Number.isInteger(input.topK) || input.topK <= 0) {
+      throw new Error("ACP discovery topK must be a positive integer");
+    }
+    args.push("--top-k", String(input.topK));
+  }
+
+  return args;
+}
+
+export function providerSetBudgetArguments(input: {
+  jobId: string | number;
+  amountUsdc: number;
+  chainId?: number;
+}): string[] {
+  return [
+    "provider",
+    "set-budget",
+    "--job-id",
+    jobId(input.jobId),
+    "--amount",
+    positiveAmount(input.amountUsdc, "ACP Provider budget"),
+    "--chain-id",
+    String(input.chainId ?? VIRTUALS_TESTNET_CHAIN_ID),
+  ];
+}
+
+export function clientFundArguments(input: {
+  jobId: string | number;
+  amountUsdc: number;
+  chainId?: number;
+}): string[] {
+  return [
+    "client",
+    "fund",
+    "--job-id",
+    jobId(input.jobId),
+    "--amount",
+    positiveAmount(input.amountUsdc, "ACP funding amount"),
+    "--chain-id",
+    String(input.chainId ?? VIRTUALS_TESTNET_CHAIN_ID),
+  ];
+}
+
 export function providerSubmitArguments(input: {
   jobId: string | number;
   deliverableUrl: string;
@@ -134,6 +213,43 @@ export function providerSubmitArguments(input: {
     String(input.jobId),
     "--deliverable",
     url.toString(),
+    "--chain-id",
+    String(input.chainId ?? VIRTUALS_TESTNET_CHAIN_ID),
+  ];
+}
+
+export function clientCompleteArguments(input: {
+  jobId: string | number;
+  reason: string;
+  chainId?: number;
+}): string[] {
+  const reason = input.reason.trim();
+
+  if (!reason) {
+    throw new Error("ACP completion reason is required");
+  }
+
+  return [
+    "client",
+    "complete",
+    "--job-id",
+    jobId(input.jobId),
+    "--chain-id",
+    String(input.chainId ?? VIRTUALS_TESTNET_CHAIN_ID),
+    "--reason",
+    reason,
+  ];
+}
+
+export function jobHistoryArguments(input: {
+  jobId: string | number;
+  chainId?: number;
+}): string[] {
+  return [
+    "job",
+    "history",
+    "--job-id",
+    jobId(input.jobId),
     "--chain-id",
     String(input.chainId ?? VIRTUALS_TESTNET_CHAIN_ID),
   ];

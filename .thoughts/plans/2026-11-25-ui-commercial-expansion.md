@@ -52,7 +52,7 @@ Status: **complete**.
 ## Phase C — Verification
 
 Status: **complete**. The automated suite passed 77/77 tests at the UI
-checkpoint and now passes 87/87 after the Virtuals integration contract. All
+checkpoint and now passes 90/90 after the Virtuals integration contract. All
 seven fixtures pass.
 The rendered UI scenario matrix and desktop/mobile visual checks are recorded in
 `evidence/stage11-ui/verification.md`.
@@ -79,16 +79,18 @@ report and uploaded demo URL are still outstanding.
 
 ## Phase E — Commercial follow-on gate
 
-Selected candidate: Virtuals — Telegraph Intelligence Marketplace for ACP.
+Selected candidate: Commercial Use Case #07 — Virtuals: Telegraph Intelligence
+Marketplace for ACP. The Telegraph administrator confirmed it is available and
+approved Latch proceeding on 2026-11-25.
 
 Status: **in progress**. The strict job/deliverable contract, maintained ACP CLI
-testnet adapter, read-only preflight and 10 focused tests are implemented. No ACP
+testnet adapter, complete lifecycle argument builders, read-only preflight and
+13 focused tests are implemented. No ACP
 identity, offering, funded job or additional Telegraph purchase has been
 created.
 
 Remaining gates:
 
-- the numeric use case and unclaimed status are confirmed;
 - Virtuals OAuth is completed by the user and separate restricted buyer and
   provider agents are created;
 - the offering is published in the ACP sandbox;
@@ -97,6 +99,11 @@ Remaining gates:
 
 Tencent Independent Enterprise Agent Verification remains the second-best
 future fit. ByteDance creative work is not selected for the current deadline.
+
+The administrator suggested #08 and #09 may become reachable after #07 because
+Latch already has independent verification and commercial accounting. Treat
+those as expansion options only after one discoverable, funded and completed
+#07 job works with preserved ACP and Telegraph evidence.
 
 ## Stop conditions
 
