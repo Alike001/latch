@@ -14,14 +14,15 @@ Do not restart idea selection. Continue from the documented stopping point.
 - **Route:** Route 2 — Machines trade telemetry
 - **Status:** COMMIT
 - **Implementation:** software-only
-- **Target tracks:** Apps & Agents + Miners/Providers + Evaluators, only where each independently qualifies
+- **Target tracks:** Apps & Agents + Miners/Providers. Evaluator is preserved
+  research only and is not a planned submission.
 - **Mission claim:** recorded under `@Alike001` in `telegraphprotocol/bounties#199`
 - **Claim bot timestamp:** `2026-11-21T15:34:37Z`
 
 ### 2026-11-25 submission and commercial checkpoint
 
 - Apps & Agents and Miner/Provider are the only planned submission tracks.
-- `npm run verify:independent` last passed 77 tests plus typecheck and all seven
+- `npm run verify:independent` last passed 87 tests plus typecheck and all seven
   fixtures.
 - Miner registration `6159` / Engine provider `7317701` is active and healthy.
 - Evaluator registration `243` was deregistered after its 9/15 public quality
@@ -30,15 +31,16 @@ Do not restart idea selection. Continue from the documented stopping point.
 - Telegraph administrator guidance prioritizes finished Apps & Agents and
   reusable commercial extensions, particularly Tencent, ByteDance and Virtuals.
 - The strongest gated follow-on is Virtuals — Telegraph Intelligence Marketplace
-  for ACP. It is not current functionality and must not be claimed until a real
-  ACP integration works.
+  for ACP. Its strict local contract and CLI adapter are implemented, but it
+  must not be claimed as a completed commercial use case until a real sandbox
+  job and both payment layers are preserved.
 - Commercial guidance and opportunity analysis:
   `docs/COMMERCIAL_USE_CASE_STRATEGY.md`.
 - UI and expansion execution plan:
   `.thoughts/plans/2026-11-25-ui-commercial-expansion.md`.
-- Exact next submission action: deploy the verified Instrument Panel UI, obtain
-  one genuine independent test report, then record the 2–5 minute demo. Do not
-  begin ACP work until the numeric use case and unclaimed status are confirmed.
+- Exact next submission action: obtain one genuine independent test report and
+  record the 2–5 minute demo. In parallel, confirm the Virtuals use-case number
+  and availability before starting user-controlled sandbox identity setup.
 - The Instrument Panel UI is now deployed, CI passed, and public smoke tests
   passed. The independent-tester invitation is GitHub issue `#17`; the timed
   recording script is `docs/DEMO_RECORDING_SCRIPT.md`; current official-form
@@ -2758,3 +2760,44 @@ Exact next step:
 **Arrange one genuine independent test and record the 2–5 minute demo. Then add
 the contact and permission choices and submit Apps and Miner through the H2
 website.**
+
+## Virtuals commercial extension foundation — IMPLEMENTED LOCALLY
+
+Date: 2026-11-25
+
+Following the administrator's recommendation to reuse completed work for a
+priority commercial opportunity, Latch selected **Virtuals — Telegraph
+Intelligence Marketplace for ACP** as the strongest adjacent use case. This
+does not change Mission 11 Route 2 or create a separate product.
+
+The repository now contains:
+
+- `integrations/virtuals-acp/src/contract.ts` for strict ACP requirements,
+  canonical Telegraph request conversion and fail-closed deliverables;
+- `integrations/virtuals-acp/src/acp-cli.ts` for the maintained Virtuals CLI
+  testnet surface, pinned to `@virtuals-protocol/acp-cli@1.0.40`;
+- an independent Evidence Gate replay that requires an accepted `CONTINUE`
+  decision and real Provider, signal, positive payment and receipt fields;
+- separate Virtuals Base Sepolia and Telegraph Ethereum Sepolia labels;
+- mandatory ACP funding transaction evidence plus job value, Telegraph
+  intelligence cost and projected-margin fields;
+- a read-only preflight command at `npm run virtuals:preflight`;
+- 10 focused tests and integration documentation.
+
+`npm run verify:independent` passes TypeScript, 11 test files / 87 tests and all
+7 deterministic fixtures. No new package dependency was added.
+
+No Virtuals OAuth, agent identity, signer, offering, funded job, ACP settlement
+or new Telegraph payment has been authorized or created. The integration may be
+described as implemented locally, but the commercial use case must not be
+claimed complete until the two payment layers and completed job are preserved.
+
+Community drafts are in `docs/COMMUNITY_POSTS.md`. The Showcase post still
+requires the actual numeric use-case identifier and confirmation that it is
+unclaimed. Independent testing remains open at GitHub issue `#17`.
+
+Exact next step:
+**Confirm the Virtuals use-case number and availability, recruit one genuine
+independent tester, then complete user-controlled Virtuals sandbox OAuth and
+restricted buyer/provider agent setup. Do not fund an ACP job or make another
+Telegraph purchase without separate explicit authorization.**

@@ -6,6 +6,31 @@ Latch is a software-only machine intelligence recovery layer being built for **T
 
 When an autonomous controller lacks a trusted operational reading, Latch buys the missing telemetry through Telegraph, validates the returned evidence, and then decides whether the machine should **CONTINUE, REBUY, HOLD, or ESCALATE**.
 
+## One real operator pain
+
+Imagine a cold-chain operator moving frozen medicine through a warehouse run by
+another company. The autonomous cart reaches a zone where the temperature feed
+it needs is unavailable or stale. Today the operator has three bad choices:
+
+1. continue and risk moving the shipment through an unsafe environment;
+2. stop the workflow and wait for a person to investigate; or
+3. build and maintain a custom integration for every warehouse, sensor vendor
+   and data owner the fleet may encounter.
+
+Latch gives the controller a fourth option. Within an operator-approved budget,
+it buys the missing reading through Telegraph, checks the sensor identity,
+metric, unit, value, observation time, freshness, plausible range and integrity,
+then records one explicit decision:
+
+- **CONTINUE** when the evidence is trustworthy;
+- **REBUY** when policy permits another attempt;
+- **HOLD** when the evidence or spending authority is insufficient; or
+- **ESCALATE** when a human must take over.
+
+The customer is not paying to read its own sensor. The value appears when a
+machine crosses an operator, vendor or site boundary and needs intelligence it
+does not already own or directly integrate.
+
 ## Why Latch exists
 
 While validating Telegraph's live telemetry market, we independently checked USGS station `01646500`.
@@ -33,15 +58,37 @@ Machine task
 → preserve cost, latency, receipt and decision evidence
 ```
 
-## Tracks
+## Qualifying contributions
 
-Latch is designed as one coherent system with potentially distinct qualifying contributions for:
+Latch currently has two distinct working contributions from one system:
 
-- Apps & Agents
-- Miners / Providers
-- Evaluators
+- **Apps & Agents:** the autonomous recovery buyer;
+- **Miners / Providers:** the canonical telemetry Provider, registration `6159`
+  / Engine provider `7317701`.
 
-Each track must independently meet Telegraph's requirements. We will not add components merely to claim a track.
+Evaluator research and failure evidence are preserved, but the rejected 9/15
+adapter is not presented as a qualifying submission.
+
+## Commercial extension in progress
+
+The next integration target is **Virtuals — Telegraph Intelligence Marketplace
+for ACP**. The intended flow reuses Latch rather than creating another app:
+
+```text
+Virtuals ACP client creates a verified-telemetry job
+→ ACP escrow funds the job
+→ Latch purchases specialist intelligence through Telegraph
+→ Latch runs the Evidence Gate
+→ ACP deliverable returns the result + Telegraph receipt + decision evidence
+→ client completes or rejects the job
+```
+
+The strict job contract and Virtuals testnet CLI adapter are implemented and
+covered by the repository test suite. A qualifying demonstration still requires
+a real Virtuals ACP identity, discoverable offering, funded sandbox job and
+completed result alongside the existing real Telegraph testnet evidence. The
+adapter uses Virtuals' maintained ACP tooling and fails closed if either payment
+or evidence layer is missing.
 
 ## Safety boundary
 
@@ -72,6 +119,15 @@ or testnet funds and never fabricates a Telegraph receipt. Follow the
 stale, wrong-unit, corrupted-integrity, Provider-outage, and revoked-spend
 scenarios, then submit an **Independent test report** through GitHub Issues.
 
+### How to become the independent tester
+
+You do not need to know the project team. Open
+[independent tester request #17](https://github.com/Alike001/latch/issues/17),
+follow the linked guide from a fresh clone, and file an **Independent test
+report** using the repository issue form. Report failures and confusing steps
+honestly; a failed reproduction is useful evidence. Do not use live-payment mode
+or include secrets.
+
 ## Continuity
 
 **AI agents and future chats must read `AGENTS.md` first, then `docs/HANDOFF.md` before changing scope or implementation.**
@@ -91,7 +147,8 @@ Evaluator status: registration `243` passed its public runtime but ordered only
 9/15 public pairs correctly, below the 70% floor. It was rejected and safely
 deregistered. Latch does not currently claim a qualifying Evaluator entry.
 
-Next: **Use the [submission verification runbook](docs/SUBMISSION_RUNBOOK.md)
-to reproduce the Apps and Miner tracks, then decide whether one source-separated
-Evaluator retraining attempt can clear every documented gate without delaying
-the two working submissions.**
+Next: **Complete the real Virtuals ACP integration without delaying the working
+Apps and Miner entries.** The public-safe reviewer path remains documented in
+the [submission verification runbook](docs/SUBMISSION_RUNBOOK.md), and the
+commercial-extension boundary is recorded in
+[`docs/COMMERCIAL_USE_CASE_STRATEGY.md`](docs/COMMERCIAL_USE_CASE_STRATEGY.md).

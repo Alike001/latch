@@ -11,6 +11,7 @@
   },
   "include": [
     "apps/**/*.ts",
+    "integrations/**/*.ts",
     "services/**/*.ts",
     "packages/**/*.ts",
     "scripts/**/*.ts"

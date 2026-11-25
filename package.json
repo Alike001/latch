@@ -19,7 +19,8 @@
     "stage10:status": "tsx scripts/stage10-evaluator-status.ts",
     "stage10:build-corpus": "tsx evaluator/sensor-telemetry/build-corpus.ts",
     "stage10:check-corpus": "tsx evaluator/sensor-telemetry/check-corpus.ts",
-    "stage10:upload-material": "tsx scripts/stage10-upload-evalpool.ts"
+    "stage10:upload-material": "tsx scripts/stage10-upload-evalpool.ts",
+    "virtuals:preflight": "tsx scripts/virtuals-acp-preflight.ts"
   },
   "dependencies": {
     "viem": "^2.21.0"

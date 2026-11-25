@@ -51,7 +51,9 @@ Status: **complete**.
 
 ## Phase C — Verification
 
-Status: **complete**. The automated suite passes 77/77 tests and all fixtures.
+Status: **complete**. The automated suite passed 77/77 tests at the UI
+checkpoint and now passes 87/87 after the Virtuals integration contract. All
+seven fixtures pass.
 The rendered UI scenario matrix and desktop/mobile visual checks are recorded in
 `evidence/stage11-ui/verification.md`.
 
@@ -79,11 +81,17 @@ report and uploaded demo URL are still outstanding.
 
 Selected candidate: Virtuals — Telegraph Intelligence Marketplace for ACP.
 
-Proceed only after:
+Status: **in progress**. The strict job/deliverable contract, maintained ACP CLI
+testnet adapter, read-only preflight and 10 focused tests are implemented. No ACP
+identity, offering, funded job or additional Telegraph purchase has been
+created.
 
-- current Latch submission is ready;
+Remaining gates:
+
 - the numeric use case and unclaimed status are confirmed;
-- actual ACP integration requirements are available;
+- Virtuals OAuth is completed by the user and separate restricted buyer and
+  provider agents are created;
+- the offering is published in the ACP sandbox;
 - a real ACP job, payment/result record and Telegraph purchase can be reproduced;
 - the extension reuses Latch instead of becoming a separate unrelated app.
 

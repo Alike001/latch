@@ -61,15 +61,29 @@ Reusable Latch capabilities:
 - completed-result and audit records;
 - real Telegraph testnet proof.
 
-Required new work before claiming it:
+Implemented locally on 2026-11-25:
+
+- strict ACP telemetry requirement and deliverable contracts;
+- conversion to Latch's canonical Telegraph request;
+- maintained Virtuals ACP CLI testnet adapter pinned to `1.0.40`;
+- fail-closed Evidence Gate replay and mandatory Telegraph payment evidence;
+- separate Virtuals and Telegraph network/payment labels;
+- funded-job evidence plus job value, intelligence cost and projected-margin
+  reporting;
+- read-only identity, chain, balance and offering preflight;
+- 10 integration tests, with the complete repository suite passing 87/87.
+
+Required before claiming a completed commercial demonstration:
 
 - confirm the use case is still unclaimed and obtain its thread number;
-- integrate the actual Virtuals Agent Commerce Protocol;
+- complete Virtuals OAuth and create restricted buyer/provider agents;
+- create the discoverable offering in the ACP sandbox;
 - execute a real ACP job whose intelligence is purchased through Telegraph;
 - preserve ACP and Telegraph payment/result evidence separately;
 - document installation and reproduction steps.
 
-Do not claim Virtuals or ACP compatibility until this integration runs.
+The contract and adapter may be described as implemented. Do not claim the
+commercial use case as completed until the live sandbox job runs end to end.
 
 ### 2. Tencent — Independent Enterprise Agent Verification
 
@@ -98,7 +112,8 @@ an unrelated second application.
 - Current committed work: polish, verify and submit Latch for Apps & Agents and
   Miner/Provider.
 - Adjacent commercial target: Virtuals — Telegraph Intelligence Marketplace for
-  ACP, gated by claim availability and a real ACP integration.
+  ACP. The local integration contract is implemented; claim availability,
+  identity setup and a real funded sandbox job remain gated.
 - Evaluator: preserve evidence and await administrator guidance; no blind retry.
 - UI: use the Instrument Panel direction so a judge can understand the complete
   failure-to-decision loop in under 90 seconds.
