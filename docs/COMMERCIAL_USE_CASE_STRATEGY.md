@@ -67,6 +67,28 @@ The administrator asked Latch to prioritize one complete funded ACP job first:
 7. client completes the job and releases payment;
 8. both payment and result histories are preserved.
 
+### ACP sandbox setup correction — 2026-11-26
+
+The administrator clarified that the ACP sandbox is **not** the same as the
+Virtuals CLI testnet environment. The attempted `IS_TESTNET=true` split OAuth
+correctly reached `app-dev.virtuals.io`, but that host returned HTTP `401` with
+Basic authentication and the request remained pending. No identity or payment
+was created.
+
+The approved setup path is now:
+
+1. register buyer and seller agents through `https://app.virtuals.io/acp/join`;
+2. keep both agents pre-graduated for sandbox testing;
+3. create the smart wallet and whitelist a dedicated developer wallet;
+4. use the official ACP Python self-evaluation flow for the first lifecycle;
+5. price the initial offering at `$0.01`;
+6. keep Telegraph purchases on Ethereum Sepolia testnet;
+7. confirm both registrations before funding anything.
+
+The seller is the real Latch ACP service; the buyer exists only to initiate and
+evaluate the sandbox job. Never place a developer-wallet private key in the
+repository, evidence, chat or Discord.
+
 After #07 works end to end, the same integration may be generalized to multiple
 specialist-intelligence types and potentially demonstrate #08 (Independent
 Agent Commerce Evaluation) and #09 (Autonomous Intelligence Businesses). Do not
@@ -95,7 +117,10 @@ Implemented locally on 2026-11-25:
 
 Required before claiming a completed commercial demonstration:
 
-- complete Virtuals OAuth and create restricted buyer/provider agents;
+- register pre-graduated buyer and seller agents through the ACP Service
+  Registry;
+- create the smart wallet and whitelist a dedicated developer wallet without
+  exposing its private key;
 - create the discoverable offering in the ACP sandbox;
 - execute a real ACP job whose intelligence is purchased through Telegraph;
 - preserve ACP and Telegraph payment/result evidence separately;

@@ -2813,3 +2813,28 @@ verification, final deliverable and released payment; only then generalize to
 additional intelligence capabilities. Official setup references supplied were
 EconomyOS Quickstart, `Virtual-Protocol/acp-python` and
 `Virtual-Protocol/acp-cli`.
+
+### Virtuals ACP sandbox correction — REGISTRATION REQUIRED
+
+Date: 2026-11-26
+
+The initial `IS_TESTNET=true` CLI split-auth request generated an
+`app-dev.virtuals.io` URL. The browser and an independent HTTP header check both
+returned `401` / `WWW-Authenticate: Basic realm="Login"`; CLI completion stayed
+`pending`. No authentication, agent, signer, offering, funding or transaction
+was created.
+
+The Telegraph administrator clarified that ACP sandbox testing is separate from
+the CLI testnet environment. The approved path is direct pre-graduated agent
+registration at `https://app.virtuals.io/acp/join`, following the Virtuals
+DevRel ACP Tech Playbook and Python self-evaluation example. Create two agents:
+one buyer and the real Latch seller. Then create the smart wallet, whitelist a
+dedicated developer wallet, and verify both registrations before funding.
+
+The first offering should be `$0.01`. Telegraph remains on Ethereum Sepolia
+testnet. Do not expose the whitelisted wallet private key, and do not fund either
+agent or make a Telegraph purchase without explicit authorization.
+
+Exact next step:
+**Register the Latch seller and sandbox buyer through the ACP join page. Record
+only their public wallet addresses and entity IDs. Stop before funding.**

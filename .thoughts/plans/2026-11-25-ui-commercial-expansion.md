@@ -91,8 +91,9 @@ created.
 
 Remaining gates:
 
-- Virtuals OAuth is completed by the user and separate restricted buyer and
-  provider agents are created;
+- separate pre-graduated buyer and seller agents are registered through
+  `https://app.virtuals.io/acp/join`;
+- a smart wallet exists and a dedicated developer wallet is whitelisted;
 - the offering is published in the ACP sandbox;
 - a real ACP job, payment/result record and Telegraph purchase can be reproduced;
 - the extension reuses Latch instead of becoming a separate unrelated app.
@@ -104,6 +105,11 @@ The administrator suggested #08 and #09 may become reachable after #07 because
 Latch already has independent verification and commercial accounting. Treat
 those as expansion options only after one discoverable, funded and completed
 #07 job works with preserved ACP and Telegraph evidence.
+
+Setup correction recorded 2026-11-26: do not retry the Virtuals CLI testnet
+OAuth path. ACP pre-graduation sandbox registration uses the public Service
+Registry, while Telegraph remains on Sepolia testnet. Confirm both agent
+registrations before any funding.
 
 ## Stop conditions
 
