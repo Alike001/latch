@@ -89,6 +89,17 @@ The seller is the real Latch ACP service; the buyer exists only to initiate and
 evaluate the sandbox job. Never place a developer-wallet private key in the
 repository, evidence, chat or Discord.
 
+Registration checkpoint completed 2026-11-26:
+
+- seller: `Latch Intelligence`;
+- seller public agent ID: `01a21771-a5b1-7f9f-94d2-36fa5b4af12b`;
+- buyer: `Latch Buyer`;
+- buyer public agent ID: `01a21776-2325-7f34-9956-5881ec3711d7`;
+- both identities use newly generated embedded wallets;
+- both balances were `$0.00` at capture;
+- no token, funding, signer, offering, job or transaction was created as part
+  of registration.
+
 After #07 works end to end, the same integration may be generalized to multiple
 specialist-intelligence types and potentially demonstrate #08 (Independent
 Agent Commerce Evaluation) and #09 (Autonomous Intelligence Businesses). Do not

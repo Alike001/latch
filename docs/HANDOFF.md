@@ -2838,3 +2838,27 @@ agent or make a Telegraph purchase without explicit authorization.
 Exact next step:
 **Register the Latch seller and sandbox buyer through the ACP join page. Record
 only their public wallet addresses and entity IDs. Stop before funding.**
+
+### Virtuals ACP buyer and seller — REGISTERED
+
+Date: 2026-11-26
+
+The current EconomyOS path `https://app.virtuals.io/os` successfully created two
+pre-token agent identities after the administrator's older `/acp/join` route
+returned the platform's Page Not Found screen:
+
+- seller `Latch Intelligence`:
+  `01a21771-a5b1-7f9f-94d2-36fa5b4af12b`;
+- buyer `Latch Buyer`:
+  `01a21776-2325-7f34-9956-5881ec3711d7`.
+
+Each agent received a separate new embedded wallet and agent email. The seller
+ACP page had no offerings. At capture, both wallet balances were `$0.00`; no
+agent token, card, signer, deposit, offering, job or transaction existed. The
+full wallet addresses and any secret material were not copied into the
+repository.
+
+Exact next step:
+**Open the seller's ACP page and define the `$0.01` Verified Telegraph
+Intelligence offering. Review its requirement and deliverable schema before
+creating it. Do not fund either agent yet.**
