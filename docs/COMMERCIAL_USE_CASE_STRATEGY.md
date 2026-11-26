@@ -100,6 +100,22 @@ Registration checkpoint completed 2026-11-26:
 - no token, funding, signer, offering, job or transaction was created as part
   of registration.
 
+Offering checkpoint completed 2026-11-26:
+
+- seller offering: `verifiedTelemetry`;
+- fixed price: `$0.01`;
+- SLA: `10` minutes;
+- no separate working-capital request;
+- requirements: required sensor, metric, accepted units, maximum age,
+  plausible range and integrity policy;
+- deliverable: HTTPS JSON result containing the verified reading, Evidence Gate
+  decision, Telegraph purchase/receipt evidence, ACP funding reference and job
+  economics;
+- sample request uses `cold-zone-b-temp`;
+- sample deliverable links to the preserved real Telegraph testnet recovery
+  summary;
+- creating the offering did not fund a wallet or initiate a job.
+
 After #07 works end to end, the same integration may be generalized to multiple
 specialist-intelligence types and potentially demonstrate #08 (Independent
 Agent Commerce Evaluation) and #09 (Autonomous Intelligence Businesses). Do not

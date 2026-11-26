@@ -2862,3 +2862,28 @@ Exact next step:
 **Open the seller's ACP page and define the `$0.01` Verified Telegraph
 Intelligence offering. Review its requirement and deliverable schema before
 creating it. Do not fund either agent yet.**
+
+### Virtuals ACP telemetry offering — CREATED
+
+Date: 2026-11-26
+
+The `Latch Intelligence` seller now exposes one pre-graduated ACP offering:
+
+- name: `verifiedTelemetry`;
+- price: fixed `$0.01`;
+- SLA: `10min`;
+- required buyer fields: `sensor`, `metric`, `accepted_units`,
+  `max_age_seconds`, `plausible_min`, `plausible_max`,
+  `require_integrity`;
+- deliverable: HTTPS JSON evidence result;
+- sample request: `cold-zone-b-temp` temperature policy;
+- sample deliverable: the public-safe, preserved real Telegraph Sepolia paid
+  recovery summary.
+
+The ACP UI confirmed `Offering created`. Seller and buyer balances remain zero;
+no signer, deposit, job, ACP escrow or additional Telegraph purchase occurred.
+
+Exact next step:
+**Link the authenticated Virtuals account to the current CLI in its standard
+ACP environment, list the two pre-graduated agents read-only, and then decide
+the signer setup. Do not fund or transact.**
