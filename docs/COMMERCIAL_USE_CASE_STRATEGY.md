@@ -92,9 +92,11 @@ repository, evidence, chat or Discord.
 Registration checkpoint completed 2026-11-26:
 
 - seller: `Latch Intelligence`;
-- seller public agent ID: `01a21771-a5b1-7f9f-94d2-36fa5b4af12b`;
+- seller public agent ID: `01a21771-a5b1-7f9f-94d2-36fafa5b4af1`;
+- seller EVM wallet: `0xb72c491988e3abd48537f8f80816f131a22441e3`;
 - buyer: `Latch Buyer`;
 - buyer public agent ID: `01a21776-2325-7f34-9956-5881ec3711d7`;
+- buyer EVM wallet: `0x7788f8bbb016cf1872723fee5ae20fb6478cf186`;
 - both identities use newly generated embedded wallets;
 - both balances were `$0.00` at capture;
 - no token, funding, signer, offering, job or transaction was created as part
@@ -115,6 +117,12 @@ Offering checkpoint completed 2026-11-26:
 - sample deliverable links to the preserved real Telegraph testnet recovery
   summary;
 - creating the offering did not fund a wallet or initiate a job.
+
+The standard ACP CLI account link completed successfully and read-only
+`agent list` returned exactly these two identities and the offering above. Both
+agents have empty `chains` arrays, consistent with not being graduated or
+publicly registered on a marketplace chain. The account-link wallet is the
+Virtuals owner/login identity and is not either agent wallet.
 
 After #07 works end to end, the same integration may be generalized to multiple
 specialist-intelligence types and potentially demonstrate #08 (Independent

@@ -2848,9 +2848,11 @@ pre-token agent identities after the administrator's older `/acp/join` route
 returned the platform's Page Not Found screen:
 
 - seller `Latch Intelligence`:
-  `01a21771-a5b1-7f9f-94d2-36fa5b4af12b`;
+  `01a21771-a5b1-7f9f-94d2-36fafa5b4af1`, EVM wallet
+  `0xb72c491988e3abd48537f8f80816f131a22441e3`;
 - buyer `Latch Buyer`:
-  `01a21776-2325-7f34-9956-5881ec3711d7`.
+  `01a21776-2325-7f34-9956-5881ec3711d7`, EVM wallet
+  `0x7788f8bbb016cf1872723fee5ae20fb6478cf186`.
 
 Each agent received a separate new embedded wallet and agent email. The seller
 ACP page had no offerings. At capture, both wallet balances were `$0.00`; no
@@ -2887,3 +2889,35 @@ Exact next step:
 **Link the authenticated Virtuals account to the current CLI in its standard
 ACP environment, list the two pre-graduated agents read-only, and then decide
 the signer setup. Do not fund or transact.**
+
+### Virtuals ACP standard account link — COMPLETE
+
+Date: 2026-11-26
+
+The user approved the standard `app.virtuals.io` split OAuth link. CLI
+`configure complete` returned `authenticated`; the account/login wallet is
+`0x8032408b5c90dc111ba55acb0524b1ae480603e4`. This is not either embedded
+agent wallet.
+
+Read-only `acp agent list --json` returned exactly the Latch buyer and seller,
+their full public wallet addresses and the `verifiedTelemetry` offering. Both
+agents currently have empty `chains` arrays, zero known balances, no console
+runtime, and no public-market graduation. No signer, funding, job or transaction
+was created.
+
+The CLI response is authoritative and corrected a seller UUID transcription
+error from an earlier screenshot. Use
+`01a21771-a5b1-7f9f-94d2-36fafa5b4af1` going forward.
+
+Exact next step:
+**Resolve the official pre-graduated self-evaluation signer/runtime path before
+adding keys. Then use ACP-only/restricted authority and fund only the buyer by
+the approved minimal amount.**
+
+The administrator-linked `examples/acp_base/self_evaluation` directory is no
+longer present on the current `acp-python` main branch. Git history shows it was
+removed in December 2025. Its last version used one whitelisted EOA private key
+with buyer and seller entity IDs, while the current registered identities use
+embedded wallets and expose no chain registration yet. Treat the old example as
+historical guidance only until Virtuals confirms the supported pre-graduated
+signer flow. Do not add a key or deposit funds based on the deleted example.
