@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { executeFundedTelemetryJob } from "../src/funded-job.js";
+import { verifyAcpTelemetryDeliverable } from "../src/deliverable-verifier.js";
 
 const requirement = {
   sensor: "cold-zone-b-temp",
@@ -18,11 +19,16 @@ const fundedJob = {
   providerAddress: "0xb72c491988e3abd48537f8f80816f131a22441e3",
   budgetUsdc: 0.01,
   status: "funded",
-  fundingTxHash: "0xfunding",
+  fundingTxHash: `0x${"a".repeat(64)}`,
   environment: "virtuals_pregraduated",
 };
 
 function dependencies() {
+  const journal = {
+    claim: vi.fn(async () => {}),
+    record: vi.fn(async () => {}),
+    read: vi.fn(async () => null),
+  };
   const acquire = vi.fn(async () => ({
     reading: {
       sensor: "cold-zone-b-temp",
@@ -45,6 +51,7 @@ function dependencies() {
   const publish = vi.fn(async () => "https://example.com/job-1.json");
 
   return {
+    journal,
     acquire,
     publish,
     now: () => new Date("2026-11-28T21:00:20.000Z"),
@@ -60,6 +67,7 @@ describe("funded ACP telemetry job boundary", () => {
       job: { ...fundedJob, status: "open" },
     }, deps)).rejects.toThrow();
     expect(deps.acquire).not.toHaveBeenCalled();
+    expect(deps.journal.claim).not.toHaveBeenCalled();
   });
 
   it("refuses unsupported sensor or unavailable integrity evidence before payment", async () => {
@@ -75,6 +83,7 @@ describe("funded ACP telemetry job boundary", () => {
       job: fundedJob,
     }, deps)).rejects.toThrow("integrity evidence unavailable");
     expect(deps.acquire).not.toHaveBeenCalled();
+    expect(deps.journal.claim).not.toHaveBeenCalled();
   });
 
   it("publishes only after paid telemetry passes independent validation", async () => {
@@ -85,9 +94,38 @@ describe("funded ACP telemetry job boundary", () => {
     }, deps);
 
     expect(deps.acquire).toHaveBeenCalledOnce();
+    expect(deps.journal.claim).toHaveBeenCalledOnce();
+    expect(deps.journal.record).toHaveBeenCalledTimes(2);
     expect(deps.publish).toHaveBeenCalledOnce();
     expect(result.url).toBe("https://example.com/job-1.json");
     expect(result.deliverable.result.decision.action).toBe("CONTINUE");
     expect(result.deliverable.economics.projectedGrossMarginUsdc).toBe(0);
+    expect(verifyAcpTelemetryDeliverable({
+      deliverable: result.deliverable,
+      requirement,
+      jobId: "1",
+      sellerAddress: fundedJob.providerAddress,
+      fundingTxHash: fundedJob.fundingTxHash,
+      assessedAt: new Date("2026-11-28T21:00:20.000Z"),
+    })).toEqual(result.deliverable);
+    expect(() => verifyAcpTelemetryDeliverable({
+      deliverable: result.deliverable,
+      requirement,
+      jobId: "1",
+      sellerAddress: fundedJob.providerAddress,
+      fundingTxHash: fundedJob.fundingTxHash,
+      assessedAt: new Date("2026-11-28T21:04:00.000Z"),
+    })).toThrow("no longer usable");
+    expect(() => verifyAcpTelemetryDeliverable({
+      deliverable: { ...result.deliverable, result: {
+        ...result.deliverable.result,
+        reading: { ...result.deliverable.result.reading, sensor: "wrong-sensor" },
+      } },
+      requirement,
+      jobId: "1",
+      sellerAddress: fundedJob.providerAddress,
+      fundingTxHash: fundedJob.fundingTxHash,
+      assessedAt: new Date("2026-11-28T21:00:20.000Z"),
+    })).toThrow("fails the buyer Evidence Gate");
   });
 });

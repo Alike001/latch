@@ -14,8 +14,10 @@ import {
   toTelemetryRequest,
   type AcpTelemetryDeliverable,
 } from "./contract.js";
+import type { JobJournal } from "./job-journal.js";
 
 export interface FundedTelemetryJobDependencies {
+  journal: JobJournal;
   acquire(request: TelemetryRequest): Promise<{
     reading: unknown;
     purchase?: TelegraphPurchaseRecord;
@@ -53,7 +55,9 @@ export async function executeFundedTelemetryJob(
   }
 
   const request = toTelemetryRequest(requirement);
+  await dependencies.journal.claim(job.chainId, String(job.jobId));
   const acquired = await dependencies.acquire(request);
+  await dependencies.journal.record(job.chainId, String(job.jobId), "paid", acquired);
   const purchase = TelegraphPurchaseRecordSchema.parse(acquired.purchase);
   const reading: TelemetryReading = TelemetryReadingSchema.parse(acquired.reading);
   const decision = evaluateTelemetry(request, reading, {
@@ -76,6 +80,11 @@ export async function executeFundedTelemetryJob(
   if (url.protocol !== "https:") {
     throw new Error("ACP publisher must return an HTTPS deliverable URL");
   }
+
+  await dependencies.journal.record(job.chainId, String(job.jobId), "published", {
+    url: url.toString(),
+    deliverable,
+  });
 
   return { deliverable, url: url.toString() };
 }

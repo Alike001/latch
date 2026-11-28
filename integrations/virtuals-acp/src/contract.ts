@@ -35,7 +35,7 @@ export const AcpJobContextSchema = z.object({
   providerAddress: z.string().regex(/^0x[0-9a-fA-F]{40}$/),
   budgetUsdc: z.number().positive(),
   status: z.literal("funded"),
-  fundingTxHash: z.string().min(1),
+  fundingTxHash: z.string().regex(/^0x[0-9a-fA-F]{64}$/),
   environment: z.literal("virtuals_pregraduated"),
 });
 
@@ -56,7 +56,7 @@ export const AcpTelemetryDeliverableSchema = z.object({
     providerAddress: z.string().regex(/^0x[0-9a-fA-F]{40}$/),
     environment: z.literal("virtuals_pregraduated"),
     budgetUsdc: z.number().positive(),
-    fundingTxHash: z.string().min(1),
+    fundingTxHash: z.string().regex(/^0x[0-9a-fA-F]{64}$/),
   }),
   requirement: AcpTelemetryRequirementSchema,
   result: z.object({

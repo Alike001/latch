@@ -21,10 +21,14 @@
     "stage10:build-corpus": "tsx evaluator/sensor-telemetry/build-corpus.ts",
     "stage10:check-corpus": "tsx evaluator/sensor-telemetry/check-corpus.ts",
     "stage10:upload-material": "tsx scripts/stage10-upload-evalpool.ts",
-    "virtuals:preflight": "tsx scripts/virtuals-acp-preflight.ts"
+    "virtuals:preflight": "tsx scripts/virtuals-acp-preflight.ts",
+    "virtuals:auth-check": "tsx scripts/virtuals-acp-auth-check.ts",
+    "virtuals:seller": "tsx scripts/run-virtuals-acp-seller.ts",
+    "virtuals:buyer": "tsx scripts/run-virtuals-acp-buyer.ts"
   },
   "dependencies": {
-    "viem": "^2.21.0"
+    "@virtuals-protocol/acp-node-v2": "0.1.15",
+    "viem": "2.58.8"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

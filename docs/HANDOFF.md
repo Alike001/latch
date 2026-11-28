@@ -31,10 +31,11 @@ Do not restart idea selection. Continue from the documented stopping point.
 - Telegraph administrator guidance prioritizes finished Apps & Agents and
   reusable commercial extensions, particularly Tencent, ByteDance and Virtuals.
 - The strongest gated follow-on is Virtuals — Telegraph Intelligence Marketplace
-  for ACP, confirmed by the administrator as Commercial Use Case #07. Its strict
-  local contract and CLI adapter are implemented, but it
-  must not be claimed as a completed commercial use case until a real sandbox
-  job and both payment layers are preserved.
+  for ACP, confirmed by the administrator as Commercial Use Case #07. Its local
+  contract, CLI adapter and buyer/seller SDK runtime are implemented; the SDK
+  runtime still needs local verification. It must not be claimed as a completed
+  commercial use case until a real pre-graduated ACP job and both payment
+  layers are preserved.
 - Commercial guidance and opportunity analysis:
   `docs/COMMERCIAL_USE_CASE_STRATEGY.md`.
 - UI and expansion execution plan:
@@ -3013,7 +3014,43 @@ context and seller capability before any paid acquirer call, refuses requested
 integrity proof absent from the canonical Telegraph response, then checks the
 returned telemetry and builds a two-payment-layer deliverable for an injected
 HTTPS publisher. Validation passed: 94/94 tests, typecheck and 7/7 fixtures.
-This is not yet a running ACP agent. The maintained Node SDK event listener,
-durable HTTPS publication, replay protection and local secret loading remain
-before any funded job can be attempted safely. The first `$0.01` offering has
-zero projected gross margin against a `$0.01` Telegraph purchase.
+At that checkpoint, this was not yet a running ACP agent. The maintained Node
+SDK event listener, durable HTTPS publication, replay protection and local
+secret loading were still required. The first `$0.01` offering has zero
+projected gross margin against a `$0.01` Telegraph purchase.
+
+### ACP buyer and seller runtime implementation — LOCAL VERIFICATION IN PROGRESS
+
+Date: 2026-11-28
+
+The user confirmed the buyer dashboard signer private key was saved outside the
+repository. Both seller and buyer dashboard signers are registered with EVM
+`VIRTUALS-ONLY`; both embedded wallets still show `$0.00`. There is no ACP job,
+ACP funding transaction or new Telegraph purchase.
+
+The local ACP extension now has seller and buyer Node SDK entry points,
+Base `JobFunded` log lookup for a real transaction hash, a mode-600 local replay
+journal, a durable unlisted GitHub Gist publisher, and a buyer-side Evidence
+Gate replay. The seller refuses unsupported/integrity-dependent requests,
+verifies onchain Base funding before a paid Telegraph ask, and resumes only
+published work without repurchasing. The buyer restricts job terms to the
+registered `$0.01` offering, claims its funding attempt locally before
+calling `fund()`, and checks the deliverable before completion. Both runtime
+scripts require `LATCH_ACP_LIVE_JOB=1` and `LATCH_LIVE_PAID=1` and read keys
+only from user-owned mode-600 files outside the repository.
+The existing local `gh` login was checked read-only; it has `gist` scope, so
+the seller can use the keyring-backed CLI token without asking the user to
+create or paste another token. An optional private token file remains supported.
+
+The SDK dependency installation initially hit repeated TLS record-decryption
+failures. A clean install of `@virtuals-protocol/acp-node-v2@0.1.15` and
+`viem@2.58.8` then succeeded using pnpm with one download at a time. Typecheck
+passed, all 99 deterministic tests passed, all 7 fixtures passed, the real SDK
+module imported, and both scripts refused a no-flag startup before any network
+action. A new read-only `virtuals:auth-check` command is prepared to validate
+both locally saved dashboard signers; it cannot run until the user provides
+paths to private key files outside the repository. No signed ACP event, funded
+job or Telegraph purchase has been tested through the SDK. Do not fund either
+ACP wallet or start a live job without separate funding and job authorization.
+Detailed operation notes are in
+`integrations/virtuals-acp/README.md`.

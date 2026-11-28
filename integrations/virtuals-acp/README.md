@@ -1,8 +1,7 @@
 # Latch × Virtuals ACP
 
-Status: **contract and fail-closed lifecycle preparation implemented; buyer,
-seller, offering and dashboard signers registered; live job evidence not yet
-created**.
+Status: **buyer and seller SDK runtimes implemented locally; both agents,
+offering and dashboard signers registered; live job evidence not yet created**.
 
 ## Commercial use case
 
@@ -57,6 +56,15 @@ used.
 - an offline funded-job executor that checks funding, seller capability and
   achievable integrity policy before acquisition, then independently verifies
   purchased telemetry and requires an HTTPS deliverable publisher.
+- a Base `JobFunded` log lookup that obtains the real funding transaction hash
+  absent from the SDK's chat event;
+- a local mode-600 replay journal that prevents a second paid Telegraph ask for
+  the same ACP job;
+- an unlisted GitHub Gist publisher for a durable public HTTPS deliverable;
+- seller and buyer Node SDK listeners with explicit live-action gates. The
+  buyer independently checks Base funding, the delivered requirement, the
+  pinned Telegraph Provider and an Evidence Gate replay at both publication
+  time and buyer assessment time before completing.
 
 The code cannot manufacture a successful deliverable from a simulation or from
 a rejected reading.
@@ -79,15 +87,57 @@ list the agents but cannot use dashboard keys absent from its local keystore;
 P-256 signer keys and is the intended runtime path.
 The remaining gated steps are:
 
-1. Finish the Node SDK buyer/seller runtimes and local secret loading. Never
-   copy signer keys into this repository, evidence, chat or Discord.
-2. Provide a durable HTTPS publication path for each job's JSON result and
-   prevent event replay from triggering duplicate paid Telegraph requests.
-3. Prove the SDK event flow with mocks, including funding, purchase, delivery,
-   evaluation and failure paths.
-4. Confirm the exact Base USDC amount, fees and funding source with the user.
-5. Fund only the buyer with the explicitly approved minimum and run one job.
-6. Keep the Telegraph acquisition on Ethereum Sepolia testnet.
+1. Authenticate both dashboard signers read-only with the installed SDK using
+   `npm run virtuals:auth-check` and private local key files.
+2. Confirm the exact Base USDC amount, fees and funding source with the user.
+3. Fund only the buyer with the explicitly approved minimum and run one job.
+4. Preserve the actual job history, Base transaction, Telegraph Sepolia receipt
+   and buyer assessment. Keep Telegraph on Ethereum Sepolia testnet.
+
+## Running the one-job flow after funding approval
+
+ACP escrow is on **Base mainnet** even for these pre-graduated agents. The
+registered price is **$0.01 USDC**. A separate Base funding transaction and
+possibly fees are needed; these instructions are not authority to fund or run
+the job. Telegraph acquisition remains on **Ethereum Sepolia testnet**.
+
+Store the dashboard seller and buyer P-256 private keys in separate files
+outside the repository, owned by your user and readable only by that user
+(`chmod 600`). The Gist is unlisted but readable by anyone with its URL.
+Never paste keys into a command, chat, issue, log, evidence file or repository.
+Provide only paths in the environment variables below:
+
+```text
+LATCH_ACP_SELLER_SIGNER_FILE=/absolute/private/path/seller.key
+LATCH_ACP_BUYER_SIGNER_FILE=/absolute/private/path/buyer.key
+```
+
+With those two path variables set, run `npm run virtuals:auth-check` first.
+It authenticates and reads each registered identity; it does not create or
+fund a job. The runtime scripts are gated separately.
+
+The seller uses the locally authenticated GitHub CLI for Gist access; its
+current account has the `gist` scope. `LATCH_ACP_GIST_TOKEN_FILE` is an optional
+override for a separate mode-600 token file outside the repository.
+
+After explicit approval, start the seller with `LATCH_ACP_LIVE_JOB=1` and
+`LATCH_LIVE_PAID=1` using `npm run virtuals:seller`. Start the buyer with the
+same gates using `npm run virtuals:buyer -- --create`. The buyer also needs
+enough **Base mainnet USDC** in its embedded wallet to fund the $0.01 job.
+Starting without `--create` listens to an existing in-flight job. The seller
+resumes an already-published deliverable without purchasing Telegraph again.
+For this first controlled run, the seller accepts only the registered Latch
+Buyer as client and self-evaluator. Opening sales to other buyers requires a
+separate price, authorization and spending-policy review.
+If a paid ask occurred but publication was interrupted, the seller journal
+stops automatic replay and requires manual recovery. The buyer also claims a
+job locally before calling Base `fund()`; an uncertain funding attempt needs
+manual chain inspection before retrying.
+
+The resulting record must include the ACP job ID, Base funding transaction,
+Telegraph Sepolia receipt, verified reading and decision, raw Gist URL,
+submission and completion transaction/history. A completed self-purchased job
+demonstrates the integration; it is not independent customer adoption.
 
 The installed CLI is authenticated against the standard EconomyOS environment.
 The obsolete `IS_TESTNET=true`/`app-dev.virtuals.io` route is deliberately

@@ -51,7 +51,7 @@ function validInput() {
       providerAddress: "0x1111111111111111111111111111111111111111",
       budgetUsdc: 0.03,
       status: "funded",
-      fundingTxHash: "0xacpfunding",
+      fundingTxHash: `0x${"a".repeat(64)}`,
       environment: "virtuals_pregraduated",
     },
     evidence: {
@@ -90,7 +90,7 @@ describe("Virtuals ACP telemetry contract", () => {
     const deliverable = buildAcpTelemetryDeliverable(validInput());
 
     expect(deliverable.acp.jobId).toBe("42");
-    expect(deliverable.acp.fundingTxHash).toBe("0xacpfunding");
+    expect(deliverable.acp.fundingTxHash).toBe(`0x${"a".repeat(64)}`);
     expect(deliverable.telegraph.providerId).toBe("7317701");
     expect(deliverable.telegraph.receiptHash).toBe("0xreceipt");
     expect(deliverable.result.decision.action).toBe("CONTINUE");
