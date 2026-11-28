@@ -124,6 +124,19 @@ agents have empty `chains` arrays, consistent with not being graduated or
 publicly registered on a marketplace chain. The account-link wallet is the
 Virtuals owner/login identity and is not either agent wallet.
 
+Reliability correction completed 2026-11-28:
+
+- the local executor no longer forces the obsolete `IS_TESTNET=true` route;
+- the code now labels the environment `virtuals_pregraduated`;
+- the default offering name and price match the registered
+  `verifiedTelemetry` / `$0.01` service;
+- lifecycle builders require an explicit positive chain ID instead of silently
+  inventing Base Sepolia for agents whose `chains` arrays are empty;
+- the read-only preflight uses account-scoped `agent list` and reports
+  `safeToFund: false` until the signer gate is cleared;
+- the current CLI documents a platform-managed restricted/ACP-only signer
+  policy, but no signer was created and no funding was performed.
+
 After #07 works end to end, the same integration may be generalized to multiple
 specialist-intelligence types and potentially demonstrate #08 (Independent
 Agent Commerce Evaluation) and #09 (Autonomous Intelligence Businesses). Do not

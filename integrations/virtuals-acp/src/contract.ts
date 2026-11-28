@@ -9,7 +9,7 @@ import {
   type TelemetryRequest,
 } from "../../../packages/core/src/index.js";
 
-export const LATCH_ACP_OFFERING_NAME = "Verified Telegraph Telemetry";
+export const LATCH_ACP_OFFERING_NAME = "verifiedTelemetry";
 export const LATCH_ACP_SCHEMA_VERSION = "latch.virtuals.telemetry.v1";
 
 export const AcpTelemetryRequirementSchema = z.object({
@@ -36,7 +36,7 @@ export const AcpJobContextSchema = z.object({
   budgetUsdc: z.number().positive(),
   status: z.literal("funded"),
   fundingTxHash: z.string().min(1),
-  environment: z.literal("virtuals_testnet"),
+  environment: z.literal("virtuals_pregraduated"),
 });
 
 export const TelegraphAcquisitionEvidenceSchema = z.object({
@@ -54,7 +54,7 @@ export const AcpTelemetryDeliverableSchema = z.object({
     jobId: z.string().min(1),
     chainId: z.number().int().positive(),
     providerAddress: z.string().regex(/^0x[0-9a-fA-F]{40}$/),
-    environment: z.literal("virtuals_testnet"),
+    environment: z.literal("virtuals_pregraduated"),
     budgetUsdc: z.number().positive(),
     fundingTxHash: z.string().min(1),
   }),

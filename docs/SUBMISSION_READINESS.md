@@ -22,6 +22,12 @@ Deadline: **2026-12-01 23:59 UTC**.
 
 ## Track readiness
 
+Reliability refresh on 2026-11-28: `npm run verify:independent` passed 91 tests,
+typecheck and all seven fixtures. The new read-only `npm run verify:public`
+check passed the deployed control room, Provider health, canonical fresh
+integrity-verified telemetry and private-sensor refusal boundary. Evidence is
+preserved in `evidence/stage12-reliability/public-service-verification.json`.
+
 ### Apps & Agents — ready except final human inputs
 
 - Working app: complete.

@@ -84,12 +84,13 @@ Virtuals ACP client creates a verified-telemetry job
 → client completes or rejects the job
 ```
 
-The strict job contract and Virtuals testnet CLI adapter are implemented and
-covered by the repository test suite. A qualifying demonstration still requires
-a real Virtuals ACP identity, discoverable offering, funded sandbox job and
-completed result alongside the existing real Telegraph testnet evidence. The
-adapter uses Virtuals' maintained ACP tooling and fails closed if either payment
-or evidence layer is missing.
+The strict job contract and fail-closed Virtuals ACP lifecycle preparation are
+implemented and covered by the repository test suite. The buyer, seller and
+`$0.01` `verifiedTelemetry` offering are registered as pre-graduated EconomyOS
+agents. A qualifying demonstration still requires the currently supported
+restricted-signer path, a funded job and a completed result alongside the
+existing real Telegraph testnet evidence. The adapter refuses to guess a chain
+or manufacture success when either payment or evidence is missing.
 
 ## Safety boundary
 
@@ -112,6 +113,14 @@ private key, API key, or testnet funds:
 npm install
 npm run verify:independent
 npm run start:web
+```
+
+Maintainers can also run a read-only production smoke check. It verifies the
+public UI, Provider health, canonical fresh telemetry and the private-sensor
+refusal boundary without initiating a Telegraph purchase:
+
+```bash
+npm run verify:public
 ```
 
 Open `http://127.0.0.1:4173/control-room`. The default mode cannot spend real

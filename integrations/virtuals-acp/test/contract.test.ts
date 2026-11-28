@@ -52,7 +52,7 @@ function validInput() {
       budgetUsdc: 0.03,
       status: "funded",
       fundingTxHash: "0xacpfunding",
-      environment: "virtuals_testnet",
+      environment: "virtuals_pregraduated",
     },
     evidence: {
       request,

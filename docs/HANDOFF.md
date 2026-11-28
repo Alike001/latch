@@ -2921,3 +2921,37 @@ with buyer and seller entity IDs, while the current registered identities use
 embedded wallets and expose no chain registration yet. Treat the old example as
 historical guidance only until Virtuals confirms the supported pre-graduated
 signer flow. Do not add a key or deposit funds based on the deleted example.
+
+### Reliability hardening and ACP environment correction — COMPLETE
+
+Date: 2026-11-28
+
+The repository ACP executor no longer forces `IS_TESTNET=true` or labels the
+registered EconomyOS agents as the separate Virtuals testnet environment. The
+contract and CLI preparation now match the actual `verifiedTelemetry` offering
+at `$0.01`, label the environment `virtuals_pregraduated`, and require an
+explicit positive chain ID for every mutating lifecycle command. The read-only
+preflight is account-scoped and cannot fund or transact.
+
+Validation:
+
+- typecheck: passed;
+- Vitest: 91/91 passed;
+- deterministic fixtures: 7/7 passed;
+- public control-room health/page: HTTP 200;
+- public Provider health: HTTP 200;
+- canonical telemetry: HTTP 200, fresh and integrity verified;
+- private sensor request: HTTP 404 `sensor_not_shareable`;
+- ACP preflight: exactly the two Latch agents and the `$0.01` offering;
+- ACP preflight gate: `safeToFund: false`.
+
+The current CLI help documents `acp agent add-signer --policy restricted` as
+the platform-managed ACP-transaction-only policy. Creating that signer opens an
+owner-approval flow and writes a local signer key, so it remains unexecuted.
+No signer, ACP funding, ACP job, Telegraph purchase or wallet transaction was
+created during this milestone.
+
+Exact next step:
+**After explicit user approval, start the seller restricted-signer flow with
+`--no-wait`, have the owner approve it in Virtuals, verify the persisted signer
+policy, then repeat for the buyer. Stop again before funding.**

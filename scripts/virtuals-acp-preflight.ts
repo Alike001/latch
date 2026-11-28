@@ -10,7 +10,8 @@ async function main(): Promise<void> {
     process.stderr.write(
       [
         "Virtuals ACP preflight failed.",
-        "Install @virtuals-protocol/acp-cli@1.0.40 and complete the testnet split authentication flow first.",
+        "Install @virtuals-protocol/acp-cli@1.0.40 and complete standard app.virtuals.io authentication first.",
+        "Do not set IS_TESTNET=true; that obsolete route targets app-dev.virtuals.io.",
         "No ACP job or payment was created.",
         `Cause: ${message}`,
       ].join("\n") + "\n",

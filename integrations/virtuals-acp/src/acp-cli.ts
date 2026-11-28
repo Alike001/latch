@@ -9,8 +9,8 @@ import {
 
 const execFileAsync = promisify(execFile);
 
-export const VIRTUALS_TESTNET_CHAIN_ID = 84_532;
 export const VIRTUALS_ACP_CLI_VERSION = "1.0.40";
+export const VIRTUALS_ACP_ENVIRONMENT = "virtuals_pregraduated" as const;
 
 export type AcpCommandExecutor = (
   args: string[],
@@ -32,6 +32,14 @@ function jobId(value: string | number): string {
   }
 
   return normalized;
+}
+
+function chainId(value: number): string {
+  if (!Number.isInteger(value) || value <= 0) {
+    throw new Error("ACP chain ID must be a positive integer");
+  }
+
+  return String(value);
 }
 
 function parseJsonOutput(stdout: string): unknown {
@@ -60,13 +68,15 @@ export function createAcpCommandExecutor(options: {
 } = {}): AcpCommandExecutor {
   const binary = options.binary ?? process.env.ACP_CLI_BIN ?? "acp";
   const environment = options.environment ?? process.env;
+  const { IS_TESTNET: _obsoleteTestnetFlag, ...standardEnvironment } =
+    environment;
 
   return async (args) => {
     const { stdout } = await execFileAsync(binary, [...args, "--json"], {
-      env: {
-        ...environment,
-        IS_TESTNET: "true",
-      },
+      // ACP pre-graduated agents live in the standard EconomyOS environment.
+      // Explicitly discard the obsolete app-dev/testnet flag so a stale shell
+      // variable cannot silently route authentication to the wrong service.
+      env: standardEnvironment,
       maxBuffer: 2 * 1024 * 1024,
     });
 
@@ -78,7 +88,7 @@ export function offeringCreateArguments(input: {
   priceUsdc?: number;
   slaMinutes?: number;
 } = {}): string[] {
-  const priceUsdc = input.priceUsdc ?? 0.03;
+  const priceUsdc = input.priceUsdc ?? 0.01;
   const slaMinutes = input.slaMinutes ?? 10;
 
   if (!Number.isFinite(priceUsdc) || priceUsdc <= 0) {
@@ -114,7 +124,7 @@ export function offeringCreateArguments(input: {
 export function clientCreateJobArguments(input: {
   providerAddress: string;
   requirement: unknown;
-  chainId?: number;
+  chainId: number;
 }): string[] {
   if (!/^0x[0-9a-fA-F]{40}$/.test(input.providerAddress)) {
     throw new Error("ACP Provider address must be a valid EVM address");
@@ -130,7 +140,7 @@ export function clientCreateJobArguments(input: {
     "--requirements",
     JSON.stringify(input.requirement),
     "--chain-id",
-    String(input.chainId ?? VIRTUALS_TESTNET_CHAIN_ID),
+    chainId(input.chainId),
   ];
 }
 
@@ -164,7 +174,7 @@ export function browseArguments(input: {
 export function providerSetBudgetArguments(input: {
   jobId: string | number;
   amountUsdc: number;
-  chainId?: number;
+  chainId: number;
 }): string[] {
   return [
     "provider",
@@ -174,14 +184,14 @@ export function providerSetBudgetArguments(input: {
     "--amount",
     positiveAmount(input.amountUsdc, "ACP Provider budget"),
     "--chain-id",
-    String(input.chainId ?? VIRTUALS_TESTNET_CHAIN_ID),
+    chainId(input.chainId),
   ];
 }
 
 export function clientFundArguments(input: {
   jobId: string | number;
   amountUsdc: number;
-  chainId?: number;
+  chainId: number;
 }): string[] {
   return [
     "client",
@@ -191,14 +201,14 @@ export function clientFundArguments(input: {
     "--amount",
     positiveAmount(input.amountUsdc, "ACP funding amount"),
     "--chain-id",
-    String(input.chainId ?? VIRTUALS_TESTNET_CHAIN_ID),
+    chainId(input.chainId),
   ];
 }
 
 export function providerSubmitArguments(input: {
   jobId: string | number;
   deliverableUrl: string;
-  chainId?: number;
+  chainId: number;
 }): string[] {
   const url = new URL(input.deliverableUrl);
 
@@ -214,14 +224,14 @@ export function providerSubmitArguments(input: {
     "--deliverable",
     url.toString(),
     "--chain-id",
-    String(input.chainId ?? VIRTUALS_TESTNET_CHAIN_ID),
+    chainId(input.chainId),
   ];
 }
 
 export function clientCompleteArguments(input: {
   jobId: string | number;
   reason: string;
-  chainId?: number;
+  chainId: number;
 }): string[] {
   const reason = input.reason.trim();
 
@@ -235,7 +245,7 @@ export function clientCompleteArguments(input: {
     "--job-id",
     jobId(input.jobId),
     "--chain-id",
-    String(input.chainId ?? VIRTUALS_TESTNET_CHAIN_ID),
+    chainId(input.chainId),
     "--reason",
     reason,
   ];
@@ -243,7 +253,7 @@ export function clientCompleteArguments(input: {
 
 export function jobHistoryArguments(input: {
   jobId: string | number;
-  chainId?: number;
+  chainId: number;
 }): string[] {
   return [
     "job",
@@ -251,26 +261,29 @@ export function jobHistoryArguments(input: {
     "--job-id",
     jobId(input.jobId),
     "--chain-id",
-    String(input.chainId ?? VIRTUALS_TESTNET_CHAIN_ID),
+    chainId(input.chainId),
   ];
 }
 
 export async function readAcpPreflight(
   execute: AcpCommandExecutor = createAcpCommandExecutor(),
 ) {
-  const [agent, chains, balance, offerings] = await Promise.all([
-    execute(["agent", "whoami"]),
-    execute(["chain", "list"]),
-    execute(["wallet", "balance"]),
-    execute(["offering", "list"]),
+  // `agent list` is account-scoped and read-only. The other CLI surfaces are
+  // active-agent scoped and may fail before a signer is safely configured.
+  const agents = await execute([
+    "agent",
+    "list",
+    "--page",
+    "1",
+    "--page-size",
+    "10",
   ]);
 
   return {
-    environment: "virtuals_testnet" as const,
+    environment: VIRTUALS_ACP_ENVIRONMENT,
     cliVersion: VIRTUALS_ACP_CLI_VERSION,
-    agent,
-    chains,
-    balance,
-    offerings,
+    agents,
+    safeToFund: false,
+    nextGate: "confirm_current_pregraduated_signer_flow" as const,
   };
 }

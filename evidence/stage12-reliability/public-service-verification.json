@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "verifiedAt": "2026-11-28T20:47:45.876Z",
+  "mode": "read_only_no_payment",
+  "web": "https://latch-control-room.onrender.com",
+  "provider": "https://latch-telemetry-provider.onrender.com",
+  "checks": [
+    {
+      "name": "control-room health",
+      "status": 200,
+      "detail": "healthy"
+    },
+    {
+      "name": "control-room page",
+      "status": 200,
+      "detail": "reviewer UI available"
+    },
+    {
+      "name": "provider health",
+      "status": 200,
+      "detail": "canonical Intent available"
+    },
+    {
+      "name": "provider canonical telemetry",
+      "status": 200,
+      "detail": "-18.507 C; age 3.9s; integrity verified"
+    },
+    {
+      "name": "provider privacy refusal",
+      "status": 404,
+      "detail": "unknown/private sensor refused without telemetry disclosure"
+    }
+  ],
+  "notes": [
+    "This verification did not create a Telegraph purchase or ACP job.",
+    "Latency is intentionally omitted from durable evidence because Render wake state is variable.",
+    "Run npm run verify:public to reproduce against the current deployments."
+  ]
+}
