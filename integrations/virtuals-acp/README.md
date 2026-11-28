@@ -1,7 +1,8 @@
 # Latch × Virtuals ACP
 
 Status: **buyer and seller SDK runtimes implemented locally; both agents,
-offering and dashboard signers registered; live job evidence not yet created**.
+offering and dashboard signers registered; both signer keys verified through
+remote read-only SDK signing; live job evidence not yet created**.
 
 ## Commercial use case
 
@@ -23,6 +24,14 @@ The registered ACP service price is `$0.01`. The demonstrated Telegraph cost is
 also `$0.01`, so the first job proves the complete payment and delivery path; it
 does not claim a positive margin. Future pricing must cover intelligence cost,
 runtime cost and a sustainable service margin.
+
+Current Base mainnet read: buyer and seller embedded wallets each have `0`
+USDC and `0` ETH. The buyer destination is
+`0x7788f8bbb016cf1872723fee5ae20fb6478cf186`, and native Base USDC is
+`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`. A $0.01 ACP job requires
+at least $0.01 Base USDC in that buyer wallet. Funding source and any transfer
+fees must be reviewed before moving funds; Sepolia test USDC cannot fund this
+Base escrow.
 
 ## Official integration surface
 

@@ -3071,3 +3071,18 @@ observed at the default path with owner `ali` and mode `600`. On 2026-11-28,
 That verifies the newly stored seller key works with the registered wallet;
 the buyer replacement and buyer signer check are next. No funding or ACP job
 was created by this read-only check.
+
+The user then reported the buyer replacement complete. The new local buyer
+file was observed at the default path with owner `ali` and mode `600`.
+`npm run virtuals:auth-check -- buyer` successfully made a fresh remote
+`signMessage` call and resolved `Latch Buyer`. A direct Base mainnet RPC read
+showed both embedded wallets at **0 USDC and 0 ETH**. The native Base USDC
+contract is `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`; the buyer wallet
+is `0x7788f8bbb016cf1872723fee5ae20fb6478cf186`. The CLI's read-only
+agent-list preflight still shows the seller's visible `verifiedTelemetry`
+offering at a fixed `$0.01` price. Its `safeToFund:false` marker is a static
+guard in the preflight script, not evidence that the now-verified signers
+failed. The next real-money step is a user-approved Base USDC transfer to the
+buyer, followed by one explicitly approved ACP job. No funding, job,
+Telegraph payment, Gist publication, or transaction was sent during these
+checks. Telegraph remains Sepolia testnet; ACP escrow is Base mainnet.
