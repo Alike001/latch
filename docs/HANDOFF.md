@@ -2955,3 +2955,24 @@ Exact next step:
 **After explicit user approval, start the seller restricted-signer flow with
 `--no-wait`, have the owner approve it in Virtuals, verify the persisted signer
 policy, then repeat for the buyer. Stop again before funding.**
+
+### Seller dashboard signer checkpoint — USER REPORTED KEY SAVED
+
+Date: 2026-11-28
+
+The user opened the `Latch Intelligence` dashboard's Add Signer modal; the
+screenshots showed `Virtuals-only` selected, and the user reported that the
+seller private key was saved. Final signer policy is not independently verified.
+The secret was not shared in chat or stored in this repository. The CLI's
+`add-signer --agent-id` and `signer-policy` read paths failed with `fetch
+failed`; account-scoped `agent list` still succeeded. Therefore the dashboard
+signer entry and its policy have not yet been independently confirmed through
+the CLI.
+
+The maintained `acp-node-v2` documentation identifies dashboard signer keys as
+base64 PKCS#8 P-256 Privy authorization keys, distinct from EOA private keys.
+Its current buyer/seller examples use Base chain `8453` and USDC. Treat the
+pre-graduated marketplace status separately from settlement network: the first
+funded ACP job may involve real Base USDC even though Telegraph purchases are
+on Sepolia testnet. Confirm chain, token, amount and funding source before any
+deposit or job transaction. The buyer signer is not yet recorded.
