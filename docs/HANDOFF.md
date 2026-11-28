@@ -2984,3 +2984,10 @@ buyer funding. Complete the dashboard Add Signer confirmation and any wallet
 approval, then verify that the seller signer appears with the intended policy.
 If the dashboard generates a different key on retry, save that new key and do
 not use the earlier unregistered one for runtime setup.
+
+At 2026-11-28 22:02 local, a new dashboard screenshot confirmed one seller
+signer labeled `Latch Seller Runti…` under `Latch Intelligence`, with the EVM
+policy badge `VIRTUALS-ONLY`. The seller wallet balance remained `$0.00`.
+The same card displayed `SOL SET POLICY`; Solana policy setup is outside the
+planned EVM ACP job. The seller key itself was not shared. Buyer signer setup
+and funding are still outstanding.
