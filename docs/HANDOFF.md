@@ -2976,3 +2976,11 @@ pre-graduated marketplace status separately from settlement network: the first
 funded ACP job may involve real Base USDC even though Telegraph purchases are
 on Sepolia testnet. Confirm chain, token, amount and funding source before any
 deposit or job transaction. The buyer signer is not yet recorded.
+
+Follow-up screenshot at 2026-11-28 21:58 local showed the seller Wallet Signers
+panel still saying `No keys yet`. Saving the generated private key did not
+complete registration. Do not treat the seller signer as active or proceed to
+buyer funding. Complete the dashboard Add Signer confirmation and any wallet
+approval, then verify that the seller signer appears with the intended policy.
+If the dashboard generates a different key on retry, save that new key and do
+not use the earlier unregistered one for runtime setup.
