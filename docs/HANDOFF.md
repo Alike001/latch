@@ -2991,3 +2991,18 @@ policy badge `VIRTUALS-ONLY`. The seller wallet balance remained `$0.00`.
 The same card displayed `SOL SET POLICY`; Solana policy setup is outside the
 planned EVM ACP job. The seller key itself was not shared. Buyer signer setup
 and funding are still outstanding.
+
+At 2026-11-28 22:05 local, a dashboard screenshot confirmed one `Latch Buyer
+Runtime` signer under `Latch Buyer` with the EVM `VIRTUALS-ONLY` policy. Its
+wallet balance was `$0.00`. Both agent signer registrations are visible in the
+dashboard; neither wallet has been funded, and no ACP job has been created.
+The buyer private key was not shared. Before runtime setup, confirm that the
+user saved it securely; do not request either key through chat.
+
+The user subsequently confirmed that the buyer key was saved securely. The
+current CLI `chain list` returned `environment: mainnet`, with Base chain
+`8453`, Robinhood Chain `4663`, Arc `5042` and Solana `501`. CLI marketplace
+discovery returned `NO_SIGNER` because dashboard-generated signer keys are not
+in the CLI's local keystore. Use the maintained Node SDK's Privy adapter for
+the dashboard P-256 keys. No signer secret was given to the assistant, and no
+wallet was funded or job created.

@@ -1,7 +1,8 @@
 # Latch × Virtuals ACP
 
 Status: **contract and fail-closed lifecycle preparation implemented; buyer,
-seller and offering registered; live job evidence not yet created**.
+seller, offering and dashboard signers registered; live job evidence not yet
+created**.
 
 ## Commercial use case
 
@@ -30,7 +31,8 @@ runtime cost and a sustainable service margin.
 - Python SDK: `virtuals-acp`
 - Maintained CLI reference: `@virtuals-protocol/acp-cli@1.0.40`
 - Maintained Node SDK: `@virtuals-protocol/acp-node-v2`
-- ACP environment: standard EconomyOS with pre-graduated agents
+- ACP environment: standard EconomyOS with pre-graduated agents; current CLI
+  reports Base `8453` under its `mainnet` chain list
 - Job lifecycle: `open → budget_set → funded → submitted → completed/rejected`
 
 The legacy `@virtuals-protocol/acp-node` package is deprecated and must not be
@@ -67,13 +69,19 @@ Completed registration uses two agents under `https://app.virtuals.io/os`:
    - buyer: sandbox discovery, purchase and evaluation;
    - seller: the actual Latch verified-intelligence service.
 Both agents remain pre-graduated and the `verifiedTelemetry` offering exists.
+Both dashboard signers are registered with the EVM `VIRTUALS-ONLY` policy, and
+their keys are held by the user outside this repository. The CLI account can
+list the agents but cannot use dashboard keys absent from its local keystore;
+`acp browse` returned `NO_SIGNER`. The maintained Node SDK accepts dashboard
+P-256 signer keys and is the intended runtime path.
 The remaining gated steps are:
 
-1. Confirm the current supported signer path with Virtuals developer support.
-2. Create only the restricted signer(s) required by that path. Never
-   copy its private key into this repository, evidence, chat or Discord.
-3. Re-run the read-only preflight and verify both identities and the offering.
-4. Fund only the buyer with the explicitly approved minimum.
+1. Finish the Node SDK buyer/seller runtimes and local secret loading. Never
+   copy signer keys into this repository, evidence, chat or Discord.
+2. Prove the complete lifecycle with mocks, including funded-job gating,
+   Telegraph purchase, verification, deliverable and rejection paths.
+3. Confirm the exact Base USDC amount, fees and funding source with the user.
+4. Fund only the buyer with the explicitly approved minimum and run one job.
 5. Keep the Telegraph acquisition on Ethereum Sepolia testnet.
 
 The installed CLI is authenticated against the standard EconomyOS environment.
@@ -92,7 +100,8 @@ must not be treated as authority for the new embedded-wallet flow.
 
 ## Safety and truthfulness
 
-- OAuth and signer keys stay in the Virtuals-supported keychain/dashboard flow.
+- OAuth and signer keys stay outside version control; the Node SDK runtime will
+  read signer keys only from local process configuration.
 - No signer, OAuth token or wallet secret belongs in this repository.
 - The CLI testnet executor is not used for the approved pre-graduated sandbox
   onboarding flow.
