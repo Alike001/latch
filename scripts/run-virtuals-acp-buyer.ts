@@ -7,12 +7,12 @@ import { AcpTelemetryRequirementSchema, LATCH_ACP_OFFERING_NAME } from "../integ
 import { verifyAcpTelemetryDeliverable } from "../integrations/virtuals-acp/src/deliverable-verifier.js";
 import { findBaseFundingProof } from "../integrations/virtuals-acp/src/funding-proof.js";
 import { createJobJournal } from "../integrations/virtuals-acp/src/job-journal.js";
-import { ACP_BASE_CHAIN_ID, BUYER_ADDRESS, BUYER_WALLET_ID, SELLER_ADDRESS, readPrivateFile, requireLiveJobAuthority } from "../integrations/virtuals-acp/src/runtime-config.js";
+import { ACP_BASE_CHAIN_ID, BUYER_ADDRESS, BUYER_WALLET_ID, SELLER_ADDRESS, readPrivateFile, requireLiveJobAuthority, validatePrivyP256Key } from "../integrations/virtuals-acp/src/runtime-config.js";
 
 async function main(): Promise<void> {
 requireLiveJobAuthority();
 
-const signerPrivateKey = await readPrivateFile("LATCH_ACP_BUYER_SIGNER_FILE");
+const signerPrivateKey = validatePrivyP256Key(await readPrivateFile("LATCH_ACP_BUYER_SIGNER_FILE"));
 const { AcpAgent, PrivyAlchemyEvmProviderAdapter } = await import("@virtuals-protocol/acp-node-v2");
 const buyer = await AcpAgent.create({
   evmProvider: await PrivyAlchemyEvmProviderAdapter.create({

@@ -105,16 +105,37 @@ Store the dashboard seller and buyer P-256 private keys in separate files
 outside the repository, owned by your user and readable only by that user
 (`chmod 600`). The Gist is unlisted but readable by anyone with its URL.
 Never paste keys into a command, chat, issue, log, evidence file or repository.
-Provide only paths in the environment variables below:
+If a signer key was copied into a Telegram chat, replace that signer in the
+Virtuals dashboard before funding its wallet. The helper commands below accept
+the newly generated one-line key as hidden terminal input and create the files
+without overwriting any existing key:
+
+```bash
+npm run virtuals:save-seller-key
+npm run virtuals:save-buyer-key
+npm run virtuals:auth-check
+```
+
+You can check one signer at a time with `npm run virtuals:auth-check -- seller`
+or `npm run virtuals:auth-check -- buyer`. This makes a fresh remote
+`signMessage` request through the SDK and reads the matching registered agent;
+it does not submit an onchain transaction.
+
+The default file paths are `~/.config/latch/virtuals-acp/seller.key` and
+`~/.config/latch/virtuals-acp/buyer.key`. The folder is mode 700; files are
+mode 600. The helper validates that each input is a base64 PKCS#8 P-256 private
+key. If a file already exists, it refuses to overwrite it; review and remove
+the obsolete file yourself before storing a replacement. A custom path can
+still be selected through these environment variables:
 
 ```text
 LATCH_ACP_SELLER_SIGNER_FILE=/absolute/private/path/seller.key
 LATCH_ACP_BUYER_SIGNER_FILE=/absolute/private/path/buyer.key
 ```
 
-With those two path variables set, run `npm run virtuals:auth-check` first.
-It authenticates and reads each registered identity; it does not create or
-fund a job. The runtime scripts are gated separately.
+Run `npm run virtuals:auth-check` first. It authenticates and reads each
+registered identity; it does not create or fund a job. The runtime scripts
+are gated separately.
 
 The seller uses the locally authenticated GitHub CLI for Gist access; its
 current account has the `gist` scope. `LATCH_ACP_GIST_TOKEN_FILE` is an optional

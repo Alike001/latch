@@ -3045,7 +3045,7 @@ create or paste another token. An optional private token file remains supported.
 The SDK dependency installation initially hit repeated TLS record-decryption
 failures. A clean install of `@virtuals-protocol/acp-node-v2@0.1.15` and
 `viem@2.58.8` then succeeded using pnpm with one download at a time. Typecheck
-passed, all 99 deterministic tests passed, all 7 fixtures passed, the real SDK
+passed, all 100 deterministic tests passed, all 7 fixtures passed, the real SDK
 module imported, and both scripts refused a no-flag startup before any network
 action. A new read-only `virtuals:auth-check` command is prepared to validate
 both locally saved dashboard signers; it cannot run until the user provides
@@ -3054,3 +3054,20 @@ job or Telegraph purchase has been tested through the SDK. Do not fund either
 ACP wallet or start a live job without separate funding and job authorization.
 Detailed operation notes are in
 `integrations/virtuals-acp/README.md`.
+
+The user clarified that the original seller and buyer signer keys had been
+copied into a Telegram private chat, rather than saved as local private files.
+Treat those keys as exposed and replace both dashboard signers before Base
+funding. Local helper commands `npm run virtuals:save-seller-key` and
+`npm run virtuals:save-buyer-key` now prompt without terminal echo, validate
+Virtuals' base64 PKCS#8 P-256 key format, and write mode-600 files under
+`~/.config/latch/virtuals-acp/`. After rotating each signer, run the read-only
+`npm run virtuals:auth-check`; do not paste key contents into this conversation.
+
+The user reported the seller replacement complete. A new local seller file was
+observed at the default path with owner `ali` and mode `600`. On 2026-11-28,
+`npm run virtuals:auth-check -- seller` successfully made a fresh remote
+`signMessage` call through the installed SDK and resolved `Latch Intelligence`.
+That verifies the newly stored seller key works with the registered wallet;
+the buyer replacement and buyer signer check are next. No funding or ACP job
+was created by this read-only check.

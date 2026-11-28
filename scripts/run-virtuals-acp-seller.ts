@@ -7,12 +7,12 @@ import { executeFundedTelemetryJob } from "../integrations/virtuals-acp/src/fund
 import { findBaseFundingProof } from "../integrations/virtuals-acp/src/funding-proof.js";
 import { createGistPublisher, loadGitHubGistToken } from "../integrations/virtuals-acp/src/gist-publisher.js";
 import { createJobJournal } from "../integrations/virtuals-acp/src/job-journal.js";
-import { ACP_BASE_CHAIN_ID, BUYER_ADDRESS, SELLER_ADDRESS, SELLER_WALLET_ID, readPrivateFile, requireLiveJobAuthority } from "../integrations/virtuals-acp/src/runtime-config.js";
+import { ACP_BASE_CHAIN_ID, BUYER_ADDRESS, SELLER_ADDRESS, SELLER_WALLET_ID, readPrivateFile, requireLiveJobAuthority, validatePrivyP256Key } from "../integrations/virtuals-acp/src/runtime-config.js";
 
 async function main(): Promise<void> {
 requireLiveJobAuthority();
 
-const signerPrivateKey = await readPrivateFile("LATCH_ACP_SELLER_SIGNER_FILE");
+const signerPrivateKey = validatePrivyP256Key(await readPrivateFile("LATCH_ACP_SELLER_SIGNER_FILE"));
 const gistToken = process.env.LATCH_ACP_GIST_TOKEN_FILE
   ? await readPrivateFile("LATCH_ACP_GIST_TOKEN_FILE")
   : await loadGitHubGistToken();

@@ -22,6 +22,8 @@
     "stage10:check-corpus": "tsx evaluator/sensor-telemetry/check-corpus.ts",
     "stage10:upload-material": "tsx scripts/stage10-upload-evalpool.ts",
     "virtuals:preflight": "tsx scripts/virtuals-acp-preflight.ts",
+    "virtuals:save-seller-key": "tsx scripts/save-virtuals-signer.ts seller",
+    "virtuals:save-buyer-key": "tsx scripts/save-virtuals-signer.ts buyer",
     "virtuals:auth-check": "tsx scripts/virtuals-acp-auth-check.ts",
     "virtuals:seller": "tsx scripts/run-virtuals-acp-seller.ts",
     "virtuals:buyer": "tsx scripts/run-virtuals-acp-buyer.ts"
