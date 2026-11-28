@@ -3006,3 +3006,14 @@ discovery returned `NO_SIGNER` because dashboard-generated signer keys are not
 in the CLI's local keystore. Use the maintained Node SDK's Privy adapter for
 the dashboard P-256 keys. No signer secret was given to the assistant, and no
 wallet was funded or job created.
+
+The offline funded-job executor was added under
+`integrations/virtuals-acp/src/funded-job.ts`. It validates the funded ACP
+context and seller capability before any paid acquirer call, refuses requested
+integrity proof absent from the canonical Telegraph response, then checks the
+returned telemetry and builds a two-payment-layer deliverable for an injected
+HTTPS publisher. Validation passed: 94/94 tests, typecheck and 7/7 fixtures.
+This is not yet a running ACP agent. The maintained Node SDK event listener,
+durable HTTPS publication, replay protection and local secret loading remain
+before any funded job can be attempted safely. The first `$0.01` offering has
+zero projected gross margin against a `$0.01` Telegraph purchase.

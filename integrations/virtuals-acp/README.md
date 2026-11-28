@@ -53,7 +53,10 @@ used.
 - ACP job value, Telegraph cost and projected gross-margin calculation;
 - read-only ACP account/agent preflight that is safe before signer setup;
 - argument builders for discovery, job creation, Provider budget, client
-  funding, deliverable submission, completion and final history capture.
+  funding, deliverable submission, completion and final history capture;
+- an offline funded-job executor that checks funding, seller capability and
+  achievable integrity policy before acquisition, then independently verifies
+  purchased telemetry and requires an HTTPS deliverable publisher.
 
 The code cannot manufacture a successful deliverable from a simulation or from
 a rejected reading.
@@ -78,11 +81,13 @@ The remaining gated steps are:
 
 1. Finish the Node SDK buyer/seller runtimes and local secret loading. Never
    copy signer keys into this repository, evidence, chat or Discord.
-2. Prove the complete lifecycle with mocks, including funded-job gating,
-   Telegraph purchase, verification, deliverable and rejection paths.
-3. Confirm the exact Base USDC amount, fees and funding source with the user.
-4. Fund only the buyer with the explicitly approved minimum and run one job.
-5. Keep the Telegraph acquisition on Ethereum Sepolia testnet.
+2. Provide a durable HTTPS publication path for each job's JSON result and
+   prevent event replay from triggering duplicate paid Telegraph requests.
+3. Prove the SDK event flow with mocks, including funding, purchase, delivery,
+   evaluation and failure paths.
+4. Confirm the exact Base USDC amount, fees and funding source with the user.
+5. Fund only the buyer with the explicitly approved minimum and run one job.
+6. Keep the Telegraph acquisition on Ethereum Sepolia testnet.
 
 The installed CLI is authenticated against the standard EconomyOS environment.
 The obsolete `IS_TESTNET=true`/`app-dev.virtuals.io` route is deliberately
