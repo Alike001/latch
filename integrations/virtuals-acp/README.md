@@ -13,6 +13,11 @@ and costs. Latch's Mission 11 Telegraph purchase and core demo remain on
 Ethereum Sepolia. Virtuals' separate `IS_TESTNET=true` environment would need
 its own accessible account and agent registration; the current identities and
 offering cannot simply be treated as testnet assets.
+The maintained CLI confirms Base Sepolia (`84532`) exists under
+`IS_TESTNET=true`, but its `app-dev.virtuals.io` OAuth page currently responds
+with HTTP 401 Basic authentication before normal Virtuals sign-in. Access to
+that testnet account/registry is the current blocker for the no-real-money ACP
+job; ask Virtuals DevRel for the supported public flow or authorized access.
 
 ## Commercial use case
 

@@ -3101,3 +3101,17 @@ If revisiting #07, first establish a working Virtuals testnet registration and
 job path without any real-money transfer, or obtain the owner's informed
 authorization for the separate Base mainnet cost. No Base funding, ACP job or
 new Telegraph purchase has occurred.
+
+On 2026-11-30, a fresh read-only testnet feasibility check used the maintained
+Virtuals CLI with `IS_TESTNET=true`. `acp chain list --json` identified its
+separate testnet environment and Base Sepolia chain `84532`. The first OAuth
+start failed transiently; the retry issued a testnet sign-in URL on
+`app-dev.virtuals.io`. That page returned HTTP **401** with
+`WWW-Authenticate: Basic realm="Login"`, and the owner saw a username/password
+prompt before the normal Virtuals account sign-in. Do not enter account or
+wallet secrets into that gate or attempt to bypass it. The current blocker for
+a no-real-money funded ACP job is access to Virtuals' testnet sign-in/agent
+registry. Ask Virtuals DevRel or the Telegraph administrator for the supported
+public testnet flow or authorized access. Keep the existing standard-environment
+identities separate. No testnet agent, job, escrow or new Telegraph payment was
+created by this check.
