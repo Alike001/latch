@@ -3086,3 +3086,18 @@ failed. The next real-money step is a user-approved Base USDC transfer to the
 buyer, followed by one explicitly approved ACP job. No funding, job,
 Telegraph payment, Gist publication, or transaction was sent during these
 checks. Telegraph remains Sepolia testnet; ACP escrow is Base mainnet.
+
+On 2026-11-30, the owner clarified that they have no Base USDC and had
+understood the Virtuals job to be on Sepolia. The earlier request to fund the
+buyer was premature. **Pause the funded ACP job and any Base transfer.** The
+two registered Virtuals agents and `$0.01` offering are in the standard,
+pre-graduated EconomyOS environment, whose funded ACP escrow uses Base
+mainnet USDC. The separate Virtuals testnet environment cannot be assumed to
+reuse those identities, signers or offering; its previous OAuth attempt failed.
+Keep the Mission 11 Apps & Agents and Miner work on the established Telegraph
+Sepolia path. Commercial Use Case #07 remains an integration in progress, not
+a completed paid ACP demonstration. Do not describe it as funded or settled.
+If revisiting #07, first establish a working Virtuals testnet registration and
+job path without any real-money transfer, or obtain the owner's informed
+authorization for the separate Base mainnet cost. No Base funding, ACP job or
+new Telegraph purchase has occurred.

@@ -4,6 +4,16 @@ Status: **buyer and seller SDK runtimes implemented locally; both agents,
 offering and dashboard signers registered; both signer keys verified through
 remote read-only SDK signing; live job evidence not yet created**.
 
+**Funding pause (2026-11-30):** The owner has no Base USDC and expected a
+Sepolia-only test. The registered pre-graduated ACP agents use Base mainnet
+escrow, so this `$0.01` offering cannot produce a funded-job proof with
+Sepolia test USDC. Do not request a transfer or start the live job unless the
+owner explicitly chooses the real-money ACP route after reviewing its network
+and costs. Latch's Mission 11 Telegraph purchase and core demo remain on
+Ethereum Sepolia. Virtuals' separate `IS_TESTNET=true` environment would need
+its own accessible account and agent registration; the current identities and
+offering cannot simply be treated as testnet assets.
+
 ## Commercial use case
 
 This integration targets confirmed Commercial Use Case **#07 — Virtuals:
@@ -94,13 +104,12 @@ their keys are held by the user outside this repository. The CLI account can
 list the agents but cannot use dashboard keys absent from its local keystore;
 `acp browse` returned `NO_SIGNER`. The maintained Node SDK accepts dashboard
 P-256 signer keys and is the intended runtime path.
-The remaining gated steps are:
+The signer authentication step is complete. The remaining gated steps, if the
+owner chooses the Base ACP route, are:
 
-1. Authenticate both dashboard signers read-only with the installed SDK using
-   `npm run virtuals:auth-check` and private local key files.
-2. Confirm the exact Base USDC amount, fees and funding source with the user.
-3. Fund only the buyer with the explicitly approved minimum and run one job.
-4. Preserve the actual job history, Base transaction, Telegraph Sepolia receipt
+1. Confirm the exact Base USDC amount, fees and funding source with the user.
+2. Fund only the buyer with the explicitly approved minimum and run one job.
+3. Preserve the actual job history, Base transaction, Telegraph Sepolia receipt
    and buyer assessment. Keep Telegraph on Ethereum Sepolia testnet.
 
 ## Running the one-job flow after funding approval
