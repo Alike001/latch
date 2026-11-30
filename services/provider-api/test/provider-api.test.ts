@@ -119,6 +119,7 @@ describe("Stage 4 Provider API", () => {
         ok: true,
         service: "latch-provider-api",
         intent: "SENSOR_TELEMETRY_VERIFY_GENERAL",
+      commit: null,
       });
     });
   });

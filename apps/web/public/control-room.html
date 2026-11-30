@@ -23,6 +23,7 @@
     </header>
 
     <main id="main" class="control-main">
+      <p id="connection" class="connection-note" role="status" hidden></p>
       <section class="command-hero" aria-labelledby="control-title">
         <div class="command-copy">
           <p class="section-index">OPERATIONS / RECOVERY CONTROL ROOM</p>
@@ -33,7 +34,8 @@
           <button id="recover-sim" class="button button-primary">
             <span>Run safe recovery</span><small>Simulation · no spend</small>
           </button>
-          <button id="recover-live" class="button button-live" aria-describedby="live-reason">
+          <a class="button button-link" href="#live-sensor"><span>Check a real sensor<small>Live NOAA / USGS · free</small></span></a>
+          <button id="recover-live" class="button button-live" aria-describedby="live-reason" hidden>
             <span>Run live Telegraph</span><small>Testnet · up to $0.01</small>
           </button>
           <button id="reset" class="button button-quiet">Reset session</button>
@@ -97,6 +99,42 @@
             </div>
             <p class="panel-intro">Payment success never authorizes machine action. Every returned signal must pass the policy below.</p>
             <div id="checks" class="gate-matrix empty-state">Run recovery to inspect evidence checks.</div>
+          </section>
+
+          <section class="instrument-panel" id="live-sensor" aria-labelledby="live-title">
+            <div class="panel-heading">
+              <div>
+                <p class="section-index">REAL DATA / FREE</p>
+                <h2 id="live-title">Check a real sensor</h2>
+              </div>
+              <span id="live-result" class="state-chip">Not run</span>
+            </div>
+            <p class="panel-intro">Reads the sensor now from Latch's Provider and judges it with the same Evidence Gate. It is a direct read, not a Telegraph purchase, so nothing is paid.</p>
+            <div class="live-form">
+              <label>Example<select id="live-preset"></select></label>
+              <label>Sensor<input id="live-sensor-name" maxlength="100"></label>
+              <label>Metric<input id="live-metric" maxlength="100"></label>
+              <label>Accepted unit<input id="live-unit" maxlength="20"></label>
+              <label>Oldest reading, seconds<input id="live-age" type="number" min="1"></label>
+              <label>Lowest plausible<input id="live-min" type="number" step="any"></label>
+              <label>Highest plausible<input id="live-max" type="number" step="any"></label>
+            </div>
+            <button id="live-run" class="button button-primary"><span>Read and judge</span><small>No wallet, no spend</small></button>
+            <p id="live-reading" class="live-reading" aria-live="polite"></p>
+            <div id="live-checks" class="gate-matrix empty-state">No sensor read yet.</div>
+          </section>
+
+          <section class="instrument-panel" aria-labelledby="replay-title">
+            <div class="panel-heading">
+              <div>
+                <p class="section-index">RECORDED / REAL TESTNET PURCHASES</p>
+                <h2 id="replay-title">Replay a paid run</h2>
+              </div>
+              <span id="replay-result" class="state-chip">Not shown</span>
+            </div>
+            <p class="panel-intro">What Latch did on 2026-11-30 when it paid for a bad answer. A replay of saved evidence: nothing is bought now.</p>
+            <button id="replay-run" class="button"><span>Replay the run</span><small>2 purchases · $0.02 test USDC</small></button>
+            <ol id="replay-steps" class="replay-steps" aria-live="polite"></ol>
           </section>
 
           <section class="instrument-panel" aria-labelledby="try-title">

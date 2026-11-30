@@ -2,6 +2,8 @@ const qs = (selector) => document.querySelector(selector);
 const qsa = (selector) => [...document.querySelectorAll(selector)];
 let current = null;
 let busy = false;
+let polling = false;
+let version = 0;
 
 function esc(value) {
   return String(value ?? "—")
@@ -246,9 +248,10 @@ function render(state) {
   mode.textContent = state.product.liveTelegraphEnabled ? "LIVE TESTNET ENABLED" : "SAFE SIMULATION";
   mode.className = `system-badge ${state.product.liveTelegraphEnabled ? "live" : "sim"}`;
   qs("#recover-live").disabled = busy || !state.product.liveTelegraphEnabled;
+  qs("#recover-live").hidden = !state.product.liveTelegraphEnabled;
   qs("#live-reason").textContent = state.product.liveTelegraphEnabled
-    ? "Spends test USDC from this computer's own wallet."
-    : "Live purchase is off on this public page: it has no login, so anyone could spend the wallet. Run npm run recover with your own test wallet.";
+    ? "Run live Telegraph spends test USDC from this computer's own wallet."
+    : "This public page cannot spend. To buy through Telegraph, run npm run recover with your own test wallet.";
 
   qs("#task-name").textContent = state.task.name;
   qs("#machine-id").textContent = state.task.machineId;
@@ -268,16 +271,42 @@ function render(state) {
 }
 
 async function refresh() {
-  try { render(await api("/api/state")); } catch (error) { toast(error.message); }
+  // One poll at a time, and an answer that began before an action is dropped,
+  // so a slow connection cannot hide a newer result.
+  if (polling) return;
+  polling = true;
+  const startedAt = version;
+  try {
+    const state = await api("/api/state");
+    if (startedAt === version && !busy) render(state);
+    showProblem("", "connection");
+  } catch {
+    showProblem("Cannot reach Latch. Retrying. The first load can take a minute.", "connection");
+  } finally {
+    polling = false;
+  }
+}
+
+// A failed action stays on screen until the next action. Polling may only
+// replace or clear its own connection message.
+function showProblem(message, kind = "action") {
+  const element = qs("#connection");
+  if (kind === "connection" && !element.hidden && element.dataset.kind === "action") return;
+  element.dataset.kind = kind;
+  element.textContent = message;
+  element.hidden = !message;
 }
 
 async function mutate(path, body) {
-  if (busy) return;
+  // Without a first state there is no session cookie yet.
+  if (busy || !current) return;
+  version += 1;
   setBusy(true);
   try {
     render(await api(path, { method: "POST", body: JSON.stringify(body || {}) }));
+    showProblem("");
   } catch (error) {
-    toast(error.message);
+    showProblem(`That action did not finish: ${error.message}. Please try again.`);
   } finally {
     setBusy(false);
   }
@@ -319,15 +348,85 @@ qs("#try-run").addEventListener("click", async () => {
     const { decision } = await api("/api/evaluate", { method: "POST", body: JSON.stringify(input) });
     pill.textContent = decision.action;
     pill.className = `state-chip ${tone(decision.action)}`;
-    checks.className = "gate-matrix";
-    checks.innerHTML = decision.checks.map((check) => `
-      <div class="gate-check"><span>${esc(check.key.replaceAll("_", " "))}</span><strong class="${check.ok ? "ok" : "no"}">${check.ok ? "PASS" : esc(check.reason || "FAIL")}</strong></div>
-    `).join("");
+    drawChecks(checks, decision);
   } catch (error) {
     pill.textContent = "INVALID";
     pill.className = "state-chip bad";
     checks.className = "gate-matrix empty-state";
     checks.textContent = error.message;
+  }
+});
+
+function drawChecks(element, decision) {
+  element.className = "gate-matrix";
+  element.innerHTML = decision.checks.map((check) => `
+    <div class="gate-check"><span>${esc(check.key.replaceAll("_", " "))}</span><strong class="${check.ok ? "ok" : "no"}">${check.ok ? "PASS" : esc(check.reason || "FAIL")}</strong></div>
+  `).join("");
+}
+
+const presets = [
+  ["Water temperature, Providence (NOAA)", "NOAA CO-OPS station 8454000", "water temperature", "°C", 1800, -5, 40],
+  ["Sea temperature, buoy 44013 (NOAA)", "NOAA NDBC station 44013", "sea temperature", "°C", 7200, -5, 40],
+  ["Wind speed, buoy 44013 (NOAA)", "NOAA NDBC station 44013", "wind speed", "m/s", 7200, 0, 75],
+  ["River level, Potomac (USGS)", "USGS site 01646500", "gage height", "ft", 7200, 0, 30],
+  ["Fails: reading must be 1 second old", "NOAA NDBC station 44013", "sea temperature", "°C", 1, -5, 40],
+  ["Fails: wrong unit", "NOAA CO-OPS station 8454000", "water temperature", "°F", 1800, -5, 40],
+  ["Fails: a sensor we do not serve", "robot-7-battery", "voltage", "V", 600, 0, 60],
+];
+const liveFields = ["#live-sensor-name", "#live-metric", "#live-unit", "#live-age", "#live-min", "#live-max"];
+qs("#live-preset").innerHTML = presets.map((preset, index) => `<option value="${index}">${esc(preset[0])}</option>`).join("");
+const usePreset = () => liveFields.forEach((field, index) => { qs(field).value = presets[qs("#live-preset").value][index + 1]; });
+qs("#live-preset").addEventListener("change", usePreset);
+usePreset();
+
+qs("#live-run").addEventListener("click", async () => {
+  const button = qs("#live-run");
+  const pill = qs("#live-result");
+  button.disabled = true;
+  pill.textContent = "READING";
+  pill.className = "state-chip";
+  qs("#live-reading").textContent = "Reading the sensor. A sleeping Provider can take up to a minute.";
+  qs("#live-checks").innerHTML = "";
+  try {
+    const [sensor, metric, unit, age, min, max] = liveFields.map((field) => qs(field).value);
+    const result = await api("/api/live-check", { method: "POST", body: JSON.stringify({
+      sensor, metric, acceptedUnits: [unit], maxAgeSeconds: Number(age), plausibleRange: { min: Number(min), max: Number(max) },
+    }) });
+    pill.textContent = result.decision.action;
+    pill.className = `state-chip ${tone(result.decision.action)}`;
+    qs("#live-reading").textContent = result.reading
+      ? `${result.reading.value} ${result.reading.unit}, observed ${new Date(result.reading.observedAt).toUTCString()}, from ${result.reading.source}. Took ${result.latencyMs} ms.`
+      : `No reading: ${String(result.providerMessage).replace(/\.$/, "")}. Took ${result.latencyMs} ms.`;
+    drawChecks(qs("#live-checks"), result.decision);
+  } catch (error) {
+    pill.textContent = "FAILED";
+    pill.className = "state-chip bad";
+    qs("#live-reading").textContent = error.message;
+  } finally {
+    button.disabled = busy;
+  }
+});
+
+qs("#replay-run").addEventListener("click", async () => {
+  const steps = qs("#replay-steps");
+  const pill = qs("#replay-result");
+  try {
+    const run = await api("/api/paid-run");
+    const lines = [
+      `<strong>Reading missing.</strong> ${esc(run.sensor)}, ${esc(run.metric)}. Spending allowed.`,
+      ...run.asks.map((ask) => `<strong>Paid Provider ${esc(ask.providerId)} ${dollars(ask.priceUusdc)}</strong> (${ask.wallClockMs} ms). Answer: “${esc(ask.answer)}” <strong class="${ask.action === "CONTINUE" ? "signal-good" : "signal-bad"}">${esc(ask.action === "CONTINUE" ? "Accepted" : `Rejected: ${[...new Set(ask.reasons)].join(", ").replaceAll("_", " ")}`)}</strong> <a href="${esc(ask.signalUrl)}" target="_blank" rel="noopener">Telegraph record ↗</a>`),
+      `<strong>${esc(run.finalAction)}.</strong> Total ${dollars(run.spentUusdc)} test USDC.`,
+    ];
+    pill.textContent = run.finalAction;
+    pill.className = `state-chip ${tone(run.finalAction)}`;
+    steps.innerHTML = "";
+    lines.forEach((line, index) => setTimeout(() => {
+      const item = document.createElement("li");
+      item.innerHTML = line;
+      steps.append(item);
+    }, index * 900));
+  } catch (error) {
+    showProblem(`The replay could not load: ${error.message}`);
   }
 });
 

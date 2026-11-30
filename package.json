@@ -18,6 +18,7 @@
     "start:web": "tsx apps/web/src/server.ts",
     "validate:miner": "node scripts/validate-stage5-readiness.mjs miner/latch-telemetry.yaml",
     "recover": "tsx scripts/recover.ts",
+    "wallet:deposit": "tsx scripts/deposit-escrow.ts",
     "wallet:create": "tsx scripts/create-test-wallet.ts",
     "stage7:live": "tsx scripts/run-stage7-live.ts",
     "stage10:status": "tsx scripts/stage10-evaluator-status.ts",

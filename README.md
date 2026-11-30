@@ -68,8 +68,8 @@ npm run recover -- --sensor="NOAA CO-OPS station 8454000" \
 Each `--miner` is asked once, in order. To buy for real on testnet:
 
 1. `npm run wallet:create` makes a new test-only wallet and prints its address.
-2. Fund that address with Sepolia ETH and test USDC, then deposit the USDC:
-   [Telegraph's escrow guide](https://anjoman.ai/docs/using/escrow-inference#step-1-fund-your-escrow).
+2. Fund that address with Sepolia ETH and test USDC ([Anjoman faucet](https://anjoman.ai/dashboard/faucet)),
+   then run `npm run wallet:deposit -- --amount=0.10`.
 3. Run the command again with `--pay`, and `--out=my-run.json` to keep the record.
 
 **Cost:** $0.01 test USDC per answered ask. The default cap is $0.01 per listed

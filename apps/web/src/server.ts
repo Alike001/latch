@@ -7,6 +7,7 @@ import {
   TelemetryRequestSchema,
   evaluateTelemetry,
 } from "../../../packages/core/src/index.js";
+import { createLiveCheck } from "./live-check.js";
 import {
   ControlRoomRuntime,
   type ControlRoomFault,
@@ -23,6 +24,49 @@ const LANDING_HTML = asset("index.html");
 const CONTROL_ROOM_HTML = asset("control-room.html");
 const APP_JS = asset("app.js");
 const STYLES = asset("styles.css");
+
+const PAID_RUN = JSON.parse(
+  readFileSync(
+    join(
+      process.cwd(),
+      "evidence",
+      "paid-runs",
+      "06-noaa-tide-reject-rebuy-continue.json",
+    ),
+    "utf8",
+  ),
+);
+const RAW_SIGNALS = JSON.parse(
+  readFileSync(
+    join(process.cwd(), "evidence", "paid-runs", "raw-signals.json"),
+    "utf8",
+  ),
+);
+
+/** The recorded run as evidence files hold it, nothing recomputed. */
+const PAID_RUN_VIEW = {
+  startedAt: PAID_RUN.startedAt,
+  sensor: PAID_RUN.request.sensor,
+  metric: PAID_RUN.request.metric,
+  spentUusdc: PAID_RUN.result.spendState.spentUusdc,
+  finalAction: PAID_RUN.result.finalDecision.action,
+  asks: PAID_RUN.asks.map((ask: any, index: number) => {
+    const purchase = PAID_RUN.result.purchases[index];
+    const raw = RAW_SIGNALS[purchase.signalId].raw_response;
+    const decision = PAID_RUN.result.providerDecisions[index];
+    return {
+      providerId: ask.providerId,
+      wallClockMs: ask.wallClockMs,
+      priceUusdc: purchase.priceUusdc,
+      answer: raw.answer ?? String(raw.summary).split(" Calibration")[0],
+      action: decision.action,
+      reasons: decision.checks
+        .filter((check: any) => !check.ok)
+        .map((check: any) => check.reason),
+      signalUrl: ask.signalUrl,
+    };
+  }),
+};
 
 function json(response: ServerResponse, status: number, body: unknown): void {
   const payload = JSON.stringify(body, null, 2);
@@ -94,6 +138,7 @@ export interface ControlRoomServerOptions {
   runtimeFactory?: () => ControlRoomRuntime;
   maxSessions?: number;
   sessionTtlMs?: number;
+  fetchImpl?: typeof fetch;
 }
 
 const SESSION_COOKIE = "latch_session";
@@ -219,6 +264,8 @@ export async function startControlRoomServer(
     options.sessionTtlMs ?? DEFAULT_SESSION_TTL_MS,
   );
 
+  const liveCheck = createLiveCheck(options.fetchImpl);
+
   const server = createServer(async (request, response) => {
     const url = new URL(
       request.url ?? "/",
@@ -258,6 +305,7 @@ export async function startControlRoomServer(
         return json(response, 200, {
           ok: true,
           service: "latch-control-room",
+          commit: process.env.RENDER_GIT_COMMIT?.slice(0, 7) ?? null,
         });
       }
 
@@ -340,6 +388,28 @@ export async function startControlRoomServer(
         });
 
         return json(response, 200, { decision, spentUusdc: 0 });
+      }
+
+      if (request.method === "GET" && url.pathname === "/api/paid-run") {
+        return json(response, 200, PAID_RUN_VIEW);
+      }
+
+      if (request.method === "POST" && url.pathname === "/api/live-check") {
+        const policy = TelemetryRequestSchema.safeParse(await readJson(request));
+
+        if (
+          !policy.success ||
+          policy.data.requireIntegrity ||
+          policy.data.sensor.length > 100 ||
+          policy.data.metric.length > 100
+        ) {
+          return json(response, 400, {
+            error: "invalid_request_policy",
+            message: "Give a sensor, metric, accepted unit, age limit and range.",
+          });
+        }
+
+        return json(response, 200, await liveCheck(policy.data));
       }
 
       if (request.method === "POST" && url.pathname === "/api/reset") {

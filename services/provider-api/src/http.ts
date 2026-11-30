@@ -78,6 +78,7 @@ export function createProviderRequestHandler(
         ok: true,
         service: "latch-provider-api",
         intent: SENSOR_TELEMETRY_INTENT,
+        commit: process.env.RENDER_GIT_COMMIT?.slice(0, 7) ?? null,
       });
       return;
     }
