@@ -3171,3 +3171,14 @@ publicly accessible upload for submission.
   0:23-0:24 of the Clear-Voice copy shows 77/77 tests and an integrity claim.
 - Current demo video: `/home/ali/Desktop/Latch-Hackathon-Demo-Final.mp4` with a
   matching `.srt`. It needs owner review and a public upload.
+
+## 2026-11-30 tester feedback, real Miner sensors, ACP on Base Sepolia
+
+- An outside tester's points are fixed: reason under the live button, "Not
+  needed" acquisition, budget and evidence holds separated, compound faults
+  shown, payment network clarified and linked, skip link, small text.
+- Provider 7317701 code reads NOAA and USGS directly. The registered YAML must
+  stay byte-identical. Check that Render has deployed the Provider service.
+- Use case #07 ran on Base Sepolia: jobs 490-492 completed, 493-494 rejected.
+  No app-dev sign-in was used or bypassed. Keys: `~/.config/latch/acp-testnet`.
+- The Telegraph escrow is empty ($0) and needs the faucet before new paid runs.

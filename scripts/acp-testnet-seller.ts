@@ -89,6 +89,14 @@ async function main(): Promise<void> {
 
   const signer =
     values.fault === "none" ? loadLocalTelegraphSigner() : undefined;
+  const maxSpendUusdc = Number(values["max-spend"]);
+
+  if (!Number.isSafeInteger(maxSpendUusdc) || maxSpendUusdc < 0) {
+    throw new Error("--max-spend must be a whole number of uUSDC");
+  }
+
+  // Spent across every job this process serves, not per job.
+  let spentUusdc = 0;
   let next = (await acp.jobCounter()) + 1n;
 
   while (true) {
@@ -104,17 +112,24 @@ async function main(): Promise<void> {
         continue;
       }
 
+      const authority = new SpendAuthoritySession({
+        maxPerPurchaseUusdc: 10_000,
+        maxAttemptsPerCapability: values.miner.length + 1,
+        maxSessionSpendUusdc: Math.max(0, maxSpendUusdc - spentUusdc),
+        authorized: true,
+      });
+
+      if (signer && maxSpendUusdc - spentUusdc < 10_000) {
+        console.error(`job ${next} refused: seller spending cap reached`);
+        continue;
+      }
+
       try {
         const served = await serveJob({
           acp,
           jobId: next,
           client,
-          authority: new SpendAuthoritySession({
-            maxPerPurchaseUusdc: 10_000,
-            maxAttemptsPerCapability: values.miner.length + 1,
-            maxSessionSpendUusdc: Number(values["max-spend"]),
-            authorized: true,
-          }),
+          authority,
           plannedPriceUusdc: 10_000,
           // Telegraph's own ranking first, then named Providers.
           acquire: signer
@@ -140,6 +155,8 @@ async function main(): Promise<void> {
         console.error(
           `job ${next} halted: ${error instanceof Error ? error.message : String(error)}`,
         );
+      } finally {
+        spentUusdc += authority.snapshot().spentUusdc;
       }
     }
 

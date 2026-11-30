@@ -1,0 +1,156 @@
+{
+  "jobId": "491",
+  "chainId": 84532,
+  "contract": "0x0b93793923CD5De81850aF8604a233f3f24d461e",
+  "buyer": "0xc7fE41C36b750211C44821D06Fc60ae12bE3F71A",
+  "seller": "0x8386a6E79C83ed50348cd4A375785Dff6ABafb92",
+  "priceUusdc": "50000",
+  "requirement": {
+    "sensor": "NOAA CO-OPS station 8454000",
+    "metric": "water temperature",
+    "accepted_units": [
+      "°C"
+    ],
+    "max_age_seconds": 3600,
+    "plausible_min": 0,
+    "plausible_max": 40,
+    "require_integrity": false
+  },
+  "assessment": {
+    "verdict": "correct",
+    "reason": "reading, purchase, requirement and on-chain hash all verified"
+  },
+  "finalState": "completed",
+  "onchainDeliverableHash": "0x27eaa84e9f4633a22c2885a4af3422d6ff7c925581397a97b22fce5e4ceefabf",
+  "transactions": {
+    "createJob": "0x6ebc27ee10ae0036cc339eeba75413d06f73083be510a36522bd8c7e976a966d",
+    "approve": "0x2602f75b360b61f6cdf8daa405de8c3b28e064886a7e80f36838b869fea1a7c2",
+    "fund": "0x5f793cc4126145859036b5e26a772205c3e3dbd58b7b926f3ccf876acda69e5a",
+    "complete": "0x275e38a786b5fee19cbb39ca0a1c9040bf1a7908448356b8daed7d92f813705b",
+    "submit": "0x36c2648e9412adffa7b904567378dd31e14caed1bf151e86b374f01c64b5c6fa"
+  },
+  "balancesUusdc": {
+    "before": {
+      "buyer": "952500",
+      "seller": "47000"
+    },
+    "after": {
+      "buyer": "905000",
+      "seller": "94000"
+    }
+  },
+  "telegraphSignal": {
+    "signal_hash": "0x1569c1ff9dd2c847b013fc690b0e7435ae6017ee864fa14e2b6cd05dfcf3fbaa",
+    "kind": "direct_result",
+    "signal": {
+      "id": "66d477bf-d04e-4de3-8380-a2f697b79660",
+      "signal_hash": "0x1569c1ff9dd2c847b013fc690b0e7435ae6017ee864fa14e2b6cd05dfcf3fbaa",
+      "kind": "direct_result",
+      "wallet_address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+      "miner_slug": "telewire-sensor-telemetry-verify",
+      "subnet_id": "7612",
+      "intent_id": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+      "result_id": "f9bcadb8-e362-412b-b62e-86423f28e5fb",
+      "created_at": "2026-11-30T10:49:53.649193Z"
+    },
+    "payload": {
+      "intent_id": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+      "miner_slug": "telewire-sensor-telemetry-verify",
+      "subnet_id": "7612",
+      "wallet_address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+      "request": "[intent] SENSOR_TELEMETRY_VERIFY_GENERAL → {\"metric\":\"water temperature\",\"sensor\":\"NOAA CO-OPS station 8454000\"}",
+      "response": {
+        "age_seconds": 468,
+        "as_of": "2026-11-30T10:49:48.279Z",
+        "attribution": "NOAA/NOS/CO-OPS federal data. No NOAA endorsement. Preserve datum and preliminary quality designations.",
+        "datum": null,
+        "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+        "license_url": "https://www.weather.gov/disclaimer",
+        "max_age_s": 1800,
+        "metric": "water temperature",
+        "model_used": false,
+        "observed_at": "2026-11-30T10:42:00.000Z",
+        "ok": true,
+        "quality_control": "publisher_tolerance_flags_zero",
+        "quality_flags": "0,0,0",
+        "raw_value": "9.3",
+        "retrieved_at": "2026-11-30T10:49:48.272Z",
+        "sensor": "NOAA CO-OPS station 8454000",
+        "source": "NOAA Center for Operational Oceanographic Products and Services",
+        "source_field": "v",
+        "source_product": "water_temperature",
+        "source_url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_temperature&station=8454000&date=latest&units=metric&time_zone=gmt&format=json&application=TelewireSensor",
+        "station_name": "Providence",
+        "summary": "9.3 °C. NOAA CO-OPS station 8454000 water temperature, observed 2026-11-30T10:42:00.000Z; NOAA publisher report, quality flags 0,0,0. Calibration is not independently verified. Source: https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_temperature&station=8454000&date=latest&units=metric&time_zone=gmt&format=json&application=TelewireSensor",
+        "unit": "°C",
+        "value": 9.3,
+        "verdict": "Reading reported",
+        "verification": "publisher_reported_not_independently_calibrated"
+      },
+      "timestamp": "2026-11-30T10:49:48.290863627Z"
+    },
+    "result": {
+      "id": "f9bcadb8-e362-412b-b62e-86423f28e5fb",
+      "type": "direct",
+      "source": "user",
+      "status": "success",
+      "created_at": "2026-11-30T10:49:53.646261Z",
+      "signal_hash": "0x1569c1ff9dd2c847b013fc690b0e7435ae6017ee864fa14e2b6cd05dfcf3fbaa",
+      "routing_mode": "auto",
+      "question": {
+        "hash": "d8864709e024455cd3bbe72109c47ef9937effc075f3dd7ff115dd8722bee18f",
+        "text": "[intent] SENSOR_TELEMETRY_VERIFY_GENERAL → {\"metric\":\"water temperature\",\"sensor\":\"NOAA CO-OPS station 8454000\"}",
+        "category": "",
+        "interest_score": 0,
+        "affected_pct": 0,
+        "audience_pct": 0,
+        "source_url": ""
+      },
+      "routing": {
+        "subnet_id": "7612",
+        "subnet_name": "TeleWire Sensor Telemetry Verify",
+        "miner_slug": "telewire-sensor-telemetry-verify",
+        "reasoning": "Intent: intent given by the caller\nMiner: The user is asking for telemetry data about a specific sensor ('NOAA CO-OPS station 8454000') and a specific metric ('water temperature'). The /sensor-telemetry-verify endpoint is described as serving the SENSOR_TELEMETRY_VERIFY_GENERAL intent and accepts the sensor readings as a query parameter named '?question='. Therefore, I should use this endpoint and pass the combined sensor and metric as the value for the 'question' parameter in the request body.",
+        "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL"
+      },
+      "execution": {
+        "result": {
+          "age_seconds": 468,
+          "as_of": "2026-11-30T10:49:48.279Z",
+          "attribution": "NOAA/NOS/CO-OPS federal data. No NOAA endorsement. Preserve datum and preliminary quality designations.",
+          "datum": null,
+          "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+          "license_url": "https://www.weather.gov/disclaimer",
+          "max_age_s": 1800,
+          "metric": "water temperature",
+          "model_used": false,
+          "observed_at": "2026-11-30T10:42:00.000Z",
+          "ok": true,
+          "quality_control": "publisher_tolerance_flags_zero",
+          "quality_flags": "0,0,0",
+          "raw_value": "9.3",
+          "retrieved_at": "2026-11-30T10:49:48.272Z",
+          "sensor": "NOAA CO-OPS station 8454000",
+          "source": "NOAA Center for Operational Oceanographic Products and Services",
+          "source_field": "v",
+          "source_product": "water_temperature",
+          "source_url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_temperature&station=8454000&date=latest&units=metric&time_zone=gmt&format=json&application=TelewireSensor",
+          "station_name": "Providence",
+          "summary": "9.3 °C. NOAA CO-OPS station 8454000 water temperature, observed 2026-11-30T10:42:00.000Z; NOAA publisher report, quality flags 0,0,0. Calibration is not independently verified. Source: https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_temperature&station=8454000&date=latest&units=metric&time_zone=gmt&format=json&application=TelewireSensor",
+          "unit": "°C",
+          "value": 9.3,
+          "verdict": "Reading reported",
+          "verification": "publisher_reported_not_independently_calibrated"
+        },
+        "cost_usd": 0.01,
+        "duration_ms": 2134,
+        "timestamp": "2026-11-30T10:49:48.290863627Z"
+      }
+    },
+    "verification": {
+      "algorithm": "keccak256",
+      "commitment": "payload",
+      "verified": true
+    }
+  }
+}

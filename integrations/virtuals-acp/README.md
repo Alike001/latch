@@ -1,5 +1,10 @@
 # Latch × Virtuals ACP
 
+> **Update 2026-11-30:** real jobs now run on Base Sepolia without the
+> `app-dev` sign-in, through the public ACP contract and the official SDK. See
+> [the evidence](../../evidence/acp-testnet/README.md). The mainnet notes below
+> remain accurate for the registered agents, which have no funded job.
+
 Status: **buyer and seller SDK runtimes implemented locally; both agents,
 offering and dashboard signers registered; both signer keys verified through
 remote read-only SDK signing; live job evidence not yet created**.

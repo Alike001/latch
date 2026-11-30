@@ -8,6 +8,7 @@ proof during submission week.
 | Evidence | What it proves |
 | --- | --- |
 | `phase2-submission-lock.json` | Apps and Miner verification checkpoint, live reachability and refusal behavior |
+| `acp-testnet/` | Five Virtuals ACP jobs on Base Sepolia: three paid, two rejected and refunded |
 | `paid-runs/` | Six 2026-11-30 runs: cross-Provider REBUY, real rejection, unbilled failure, ESCALATE and revoked spend |
 | `stage7-paid-recovery-summary.json` | Public-safe real paid recovery, failed-closed attempt, cost, latency, receipt, Evidence Gate and outcome |
 | `stage10-evaluator/registration-243-validator-summary.json` | Sanitized 30-item public qualification result and 9/15 outcome |

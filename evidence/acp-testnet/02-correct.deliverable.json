@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "latch.virtuals.telemetry.v1",
+  "kind": "verified_telegraph_telemetry",
+  "generatedAt": "2026-11-30T10:49:53.956Z",
+  "acp": {
+    "jobId": "491",
+    "chainId": 84532,
+    "providerAddress": "0x8386a6E79C83ed50348cd4A375785Dff6ABafb92",
+    "environment": "virtuals_base_sepolia",
+    "budgetUsdc": 0.05,
+    "fundingTxHash": "0x5f793cc4126145859036b5e26a772205c3e3dbd58b7b926f3ccf876acda69e5a"
+  },
+  "requirement": {
+    "sensor": "NOAA CO-OPS station 8454000",
+    "metric": "water temperature",
+    "accepted_units": [
+      "°C"
+    ],
+    "max_age_seconds": 3600,
+    "plausible_min": 0,
+    "plausible_max": 40,
+    "require_integrity": false
+  },
+  "result": {
+    "reading": {
+      "sensor": "NOAA CO-OPS station 8454000",
+      "metric": "water temperature",
+      "value": 9.3,
+      "unit": "°C",
+      "observedAt": "2026-11-30T10:42:00.000Z",
+      "source": "telegraph:7612"
+    },
+    "decision": {
+      "accepted": true,
+      "checks": [
+        {
+          "key": "availability",
+          "ok": true
+        },
+        {
+          "key": "sensor",
+          "ok": true
+        },
+        {
+          "key": "metric",
+          "ok": true
+        },
+        {
+          "key": "unit",
+          "ok": true
+        },
+        {
+          "key": "value",
+          "ok": true
+        },
+        {
+          "key": "future_timestamp",
+          "ok": true
+        },
+        {
+          "key": "freshness",
+          "ok": true
+        },
+        {
+          "key": "plausibility",
+          "ok": true
+        },
+        {
+          "key": "integrity",
+          "ok": true,
+          "reason": "integrity_not_required"
+        }
+      ],
+      "action": "CONTINUE"
+    }
+  },
+  "telegraph": {
+    "network": "ethereum_sepolia",
+    "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+    "providerId": "7612",
+    "signalId": "0x1569c1ff9dd2c847b013fc690b0e7435ae6017ee864fa14e2b6cd05dfcf3fbaa",
+    "paymentRail": "escrow",
+    "receiptHash": "0x0aff209c00bdde82940d55d9188a9622b83bc3395670f6e7e4c59e193a2d76f1",
+    "priceUusdc": 10000,
+    "latencyMs": 2134,
+    "purchasedAt": "2026-11-30T10:49:48.290Z"
+  },
+  "economics": {
+    "acpJobValueUsdc": 0.05,
+    "telegraphCostUsdc": 0.01,
+    "projectedGrossMarginUsdc": 0.04
+  }
+}

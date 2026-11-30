@@ -1,0 +1,43 @@
+{
+  "jobId": "494",
+  "chainId": 84532,
+  "contract": "0x0b93793923CD5De81850aF8604a233f3f24d461e",
+  "buyer": "0xc7fE41C36b750211C44821D06Fc60ae12bE3F71A",
+  "seller": "0x8386a6E79C83ed50348cd4A375785Dff6ABafb92",
+  "priceUusdc": "50000",
+  "requirement": {
+    "sensor": "NOAA CO-OPS station 8454000",
+    "metric": "water temperature",
+    "accepted_units": [
+      "°C"
+    ],
+    "max_age_seconds": 3600,
+    "plausible_min": 0,
+    "plausible_max": 40,
+    "require_integrity": false
+  },
+  "assessment": {
+    "verdict": "incomplete",
+    "reason": "missing or invalid schemaVersion"
+  },
+  "finalState": "rejected",
+  "onchainDeliverableHash": "0x1dc5f47eb47a1e8649f5974fdc265d92edae162fccaa5dd14f8dce6520426c35",
+  "transactions": {
+    "createJob": "0x36370723f151af6d70fa9cbed7009dfea4077b6aca4fd6a04d5b3eb9d30a115c",
+    "approve": "0xb582762512aaa20f569ec06d6e8162085cdacec96d665d56f6cfe35dda3b6943",
+    "fund": "0x7119855f8f805ef3b690d8b0f81db2fa1ec5cd256b29a2c7c0087bab465170cf",
+    "reject": "0x4f642a414abcc9bc9e67f2f150c04d77d88aa6ec48f63d9543ed5b8052896b99",
+    "submit": "0x72c63f1a52391da5bef352096f544e147ee64009d5a2110e8ee861c56856d664"
+  },
+  "balancesUusdc": {
+    "before": {
+      "buyer": "857500",
+      "seller": "141000"
+    },
+    "after": {
+      "buyer": "857500",
+      "seller": "141000"
+    }
+  },
+  "telegraphSignal": null
+}

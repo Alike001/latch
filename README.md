@@ -15,6 +15,7 @@ prizes.
 
 - **Try it:** [latch-control-room.onrender.com/control-room](https://latch-control-room.onrender.com/control-room) (free, no wallet; the first load can take a minute)
 - **Evidence:** [six recorded runs, with receipts and raw answers](evidence/paid-runs/README.md)
+- **Virtuals ACP (#07):** [five on-chain jobs on Base Sepolia](evidence/acp-testnet/README.md), three paid and two rejected with refunds
 - **Tracks:** Apps & Agents, and Miners / Providers (registration `6159`)
 
 ## Proof that checking matters
@@ -84,6 +85,35 @@ Provider; set your own with `--cap` (in uUSDC).
 | `sensor_mismatch` | Use the exact sensor name that Provider returns. |
 | `Payment outcome unknown` | The connection dropped after signing, so Latch counts it as spent. Check your balance at `/v1/ledger/account/<address>`. |
 
+## Sell verified readings through Virtuals ACP
+
+Other agents can buy a verified reading as an escrowed ACP job. They integrate
+one contract instead of every Provider, and pay only if the evidence holds up.
+Needs Node.js 22 or newer and a little Base Sepolia ETH in each test wallet.
+
+```bash
+npm run acp:testnet:buyer -- --address    # creates a test key, prints its address
+LATCH_LIVE_PAID=1 npm run acp:testnet:seller -- --client=<buyer address>
+npm run acp:testnet:buyer -- --out=my-job.json    # in a second terminal
+```
+
+The buyer mints valueless test USDC by itself. The seller spends your Telegraph
+test USDC, up to `--max-spend` (default 20000 uUSDC) across all jobs. Add
+`--fault=incomplete` to the seller to watch the buyer reject and get refunded.
+
+## Our Provider
+
+Provider `7317701` reads public sensors directly from the publisher, with no
+model: NOAA CO-OPS stations, NOAA NDBC buoys and USGS sites. It refuses stale,
+flagged, ambiguous and undated readings. It also serves one simulated sensor,
+`cold-zone-b-temp`, labelled as such.
+
+```bash
+curl -G https://latch-telemetry-provider.onrender.com/telemetry \
+  --data-urlencode "sensor=NOAA CO-OPS station 8454000" \
+  --data-urlencode "metric=water temperature"
+```
+
 ## How it works
 
 ```text
@@ -107,7 +137,8 @@ resends a signed payment.
 ## Honest limits
 
 - Testnet only. No production customers, revenue or independent adoption is claimed.
-- The machine is simulated. Latch's own Provider `7317701` sells a simulated sensor.
+- The machine is simulated. One sensor of Latch's own Provider is simulated; its NOAA and USGS readings are real.
+- The ACP jobs ran on testnet between two agents of this project. Virtuals' registry was not used.
 - The purchases above are from Providers Latch does not operate, but were made by this project.
 - Telegraph's answer for this Intent carries no signature, so paid readings are not checked for cryptographic integrity.
 - Latch supports operational decisions. It does not replace emergency stop, collision avoidance or certified safety systems.

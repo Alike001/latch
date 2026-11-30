@@ -126,6 +126,12 @@ Provider-outage and revoked-spend scenarios. `Alike001` maintains the project.
 - Latencies come from a handful of runs; the 2026-11-22 run took 42.608 seconds,
   not a service-level benchmark.
 
+### Commercial use case #07 (Virtuals ACP)
+
+Five real jobs on Virtuals' public ACP contract on Base Sepolia. Three were
+verified and paid; a replayed and an incomplete delivery were rejected and
+refunded. Evidence and limits: `evidence/acp-testnet/README.md`.
+
 ## Entry 2 — Miners / Providers
 
 ### Track and Intent
@@ -141,8 +147,8 @@ Provider-outage and revoked-spend scenarios. `Alike001` maintains the project.
 
 Latch Telemetry Provider supplies canonical machine telemetry for Telegraph's
 telemetry Intent and refuses unsupported or untrustworthy requests instead of
-guessing. Its current public capability is the explicitly simulated
-`cold-zone-b-temp` / `temperature` sensor. Successful answers include sensor,
+guessing. It reads NOAA CO-OPS stations, NOAA NDBC buoys and USGS sites directly
+from the publisher, plus one explicitly simulated sensor, `cold-zone-b-temp`. Successful answers include sensor,
 metric, finite value, unit and observation time, plus source, sequence and
 integrity metadata from the Provider API.
 
@@ -182,9 +188,9 @@ Expected refusal behavior:
 
 ### Accurate limitations
 
-- The current public source is a simulated cold-chain sensor, not physical
-  production telemetry.
-- The Provider serves one sensor/metric capability today.
+- NOAA and USGS readings are real and unsigned; `cold-zone-b-temp` is simulated.
+- The registered YAML description predates the real sensors and still mentions
+  only the simulated one. Its hash is fixed by registration 6159.
 - Same-project Apps consumption is disclosed and not presented as independent
   demand.
 - No production SLA, customer revenue or independent adoption is claimed.
