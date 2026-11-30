@@ -123,7 +123,7 @@ Return to the landing-page proof band or briefly show the repository runbook.
 
 ### Narration
 
-> Latch currently passes TypeScript validation, 77 tests and seven deterministic
+> Latch currently passes TypeScript validation, 100 tests and seven deterministic
 > fixtures. The public repository includes the reviewer runbook, independent
 > test guide and preserved evidence. The machine and sensor are simulated, the
 > payment is testnet, and no production customer claim is made. Latch proves one

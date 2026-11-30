@@ -252,7 +252,8 @@ Post only after reviewing the links and deciding the public/showcase wording:
 >
 > Live registration `6159` is active with no rejection or retry. Unknown sensors
 > return `404 sensor_not_shareable`; unsupported metrics return
-> `422 metric_not_supported`. TypeScript, 77 tests and seven fixtures pass.
+> `422 metric_not_supported`. TypeScript, 100 tests and seven fixtures pass
+> in the latest local verification.
 >
 > Evaluator registration `243` passed transport/runtime but ordered only 9/15
 > public pairs correctly, below the 70% floor. It was rejected and deregistered.

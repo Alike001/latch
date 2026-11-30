@@ -27,10 +27,10 @@
         <div class="hero-copy">
           <p class="section-index"><span class="status-light"></span> TELEGRAPH SEASON II / MISSION 11 / ROUTE 2</p>
           <h1>A machine can buy a signal.<br><em>Latch decides whether to trust it.</em></h1>
-          <p class="hero-lede">When machines lose trusted telemetry, Latch buys the signal. It checks identity, freshness, integrity, and meaning before the result can change an autonomous task.</p>
+          <p class="hero-lede">When machines lose trusted telemetry, Latch buys the signal. It checks identity, freshness, and meaning against policy before the result can change an autonomous task.</p>
           <div class="hero-actions">
             <a class="button button-primary button-link" href="/control-room">Run the interactive demo</a>
-            <a class="text-action" href="#evidence">Inspect the live proof <span>↓</span></a>
+            <a class="text-action" href="#evidence">Inspect the paid proof <span>↓</span></a>
           </div>
           <p class="boundary-note"><strong>Operational intelligence only.</strong> Local emergency stop, collision avoidance, and certified machine safety remain authoritative.</p>
         </div>
@@ -44,7 +44,7 @@
             <div><span>01</span><p><strong>Local signal unavailable</strong><small>Decision: REBUY</small></p><b class="signal-warn">DETECTED</b></div>
             <div><span>02</span><p><strong>Spend authority</strong><small>$0.01 ceiling · 2 attempts</small></p><b>APPROVED</b></div>
             <div><span>03</span><p><strong>Telegraph acquisition</strong><small>Engine provider 7317701</small></p><b>PAID</b></div>
-            <div><span>04</span><p><strong>Evidence Gate</strong><small>Identity · value · time · integrity</small></p><b>PASSED</b></div>
+            <div><span>04</span><p><strong>Evidence Gate</strong><small>Identity · value · time · policy</small></p><b>PASSED</b></div>
             <div class="active"><span>05</span><p><strong>Machine task</strong><small>Evidence accepted</small></p><b>CONTINUE</b></div>
           </div>
           <div class="instrument-receipt"><span>SEPOLIA RECEIPT</span><code>0xc4767a0a…cf56258</code></div>
@@ -55,7 +55,7 @@
         <div><span>PAID RECOVERY</span><strong>$0.01 test USDC</strong><small>Preserved Sepolia receipt</small></div>
         <div><span>MINER REGISTRATION</span><strong>6159</strong><small>Active · no rejection</small></div>
         <div><span>ENGINE PROVIDER</span><strong>7317701</strong><small>Reachable · compatible</small></div>
-        <div><span>INDEPENDENT CHECK</span><strong>77 / 77</strong><small>Tests passing</small></div>
+        <div><span>LOCAL VERIFICATION</span><strong>PASSING</strong><small>Typecheck · tests · fixtures</small></div>
       </section>
 
       <section class="system-section" id="system">
@@ -67,8 +67,8 @@
         <div class="system-flow">
           <article><span>01 / DETECT</span><h3>Find the gap</h3><p>Local telemetry is unavailable, stale, semantically wrong, or fails integrity policy.</p></article>
           <article><span>02 / AUTHORIZE</span><h3>Bound the spend</h3><p>Check revocation, purchase ceiling, attempt limit, and total session exposure.</p></article>
-          <article><span>03 / ACQUIRE</span><h3>Buy through Telegraph</h3><p>Request the missing intelligence from an independently operated Provider.</p></article>
-          <article><span>04 / VERIFY</span><h3>Interrogate the result</h3><p>Validate sensor, metric, unit, value, time, freshness, plausibility, and integrity.</p></article>
+          <article><span>03 / ACQUIRE</span><h3>Buy through Telegraph</h3><p>Request the missing intelligence from a registered remote Provider.</p></article>
+          <article><span>04 / VERIFY</span><h3>Interrogate the result</h3><p>Validate sensor, metric, unit, value, time, freshness, plausibility, and integrity when required.</p></article>
           <article><span>05 / DECIDE</span><h3>Change machine state</h3><p>CONTINUE, REBUY, HOLD, or ESCALATE—and preserve the evidence behind it.</p></article>
         </div>
       </section>
