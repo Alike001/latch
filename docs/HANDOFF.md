@@ -3169,3 +3169,5 @@ publicly accessible upload for submission.
 - Added the MIT license and a committed lockfile. CI uses `npm ci`.
 - Earlier demo videos are superseded: they show the old proof card, and about
   0:23-0:24 of the Clear-Voice copy shows 77/77 tests and an integrity claim.
+- Current demo video: `/home/ali/Desktop/Latch-Hackathon-Demo-Final.mp4` with a
+  matching `.srt`. It needs owner review and a public upload.

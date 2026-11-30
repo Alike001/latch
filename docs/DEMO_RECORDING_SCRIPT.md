@@ -1,5 +1,9 @@
 # Latch demo recording script
 
+> Superseded on 2026-11-30. The current video is about 2:20, built from
+> screenshots of the live app and recorded evidence, with captions and
+> synthetic narration. The script below describes the earlier recording.
+
 Target length: **3 minutes 20 seconds**. Hard limit: **5 minutes**.
 
 This is an authentic browser walkthrough, not a rendered product film. Use the
