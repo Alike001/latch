@@ -16,10 +16,11 @@ Replace bracketed placeholders before using the official form.
 - Repository: `https://github.com/Alike001/latch`
 - Reviewer app: `https://latch-control-room.onrender.com`
 - Provider: `https://latch-telemetry-provider.onrender.com`
-- Demo: `[DEMO_URL]`
+- Demo: https://youtu.be/3nqQF0UCptU
 - Public updates: https://github.com/telegraphprotocol/bounties/issues/199
   (2026-11-21, 11-24, 11-25, 11-28 and 11-30)
 - X thread: https://x.com/IamAlikeX/status/2127430088027455896
+- X demo post: https://x.com/IamAlikeX/status/2127482642740261193
 - Network: Ethereum Sepolia / Telegraph testnet
 - Bounties repository star: verified for `Alike001` on 2026-11-25
 - Showcase permission: `[PUBLIC_ASSET_PERMISSION]`
@@ -226,7 +227,7 @@ under a rule Telegraph changed on 2026-11-30. Scores:
 - [x] Miner requalified, serving real sensors, monitored every five minutes
 - [x] Bounties repository star for `Alike001`
 - [x] Public updates on separate dates and an X thread
-- [ ] Publish the 2-5 minute demo and fill `[DEMO_URL]`
+- [x] Publish the 2-5 minute demo (2:36): https://youtu.be/3nqQF0UCptU
 - [ ] Fill contact and permission fields
 - [x] Submit the app listing on Anjoman (awaiting review)
 - [ ] Submit Apps & Agents on the official H2 website

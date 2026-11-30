@@ -23,7 +23,7 @@ Everything below is the earlier audit. Where it differs from
 | Team/contact, track, project, mission or Intent | Partial | Tracks, Mission 11 and Intent are complete; final contact value is still required. |
 | Working or reviewer-access link | Complete | `https://latch-control-room.onrender.com` and the public Provider are live. |
 | GitHub account that starred bounties | Complete | `Alike001`; star previously verified. |
-| 2–5 minute demo | Prepared locally; review and upload pending | The current 3:07 MP4 with clearer narration and captions is at `/home/ali/Desktop/Latch-Hackathon-Demo-Clear-Voice.mp4`. It has not been uploaded; a public URL is still required. |
+| 2–5 minute demo | Published | https://youtu.be/3nqQF0UCptU (2:36, narrated, captioned). It replaces the earlier local MP4s. |
 | Beginner-friendly run instructions | Complete | `docs/SUBMISSION_RUNBOOK.md` and `docs/INDEPENDENT_TESTING.md`. |
 | Actual network, costs, limits and limitations | Complete | Sepolia/testnet, $0.01 historical spend, simulation boundaries and limitations are explicit. |
 | Real evidence | Complete | Receipt, signal, cost, latency, active registration, Provider endpoint, tests and refusal behavior are indexed in `evidence/README.md`. |

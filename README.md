@@ -15,6 +15,7 @@ prizes.
 
 | For judges | Link |
 | --- | --- |
+| Demo video (2:36) | [youtu.be/3nqQF0UCptU](https://youtu.be/3nqQF0UCptU) |
 | Live app, free, no wallet | [latch-control-room.onrender.com/control-room](https://latch-control-room.onrender.com/control-room) (the first load can take a minute) |
 | Live Provider | [latch-telemetry-provider.onrender.com/health](https://latch-telemetry-provider.onrender.com/health), registration `6159` |
 | Apps & Agents evidence | [six runs through the spending policy](evidence/paid-runs/README.md) |
