@@ -35,24 +35,24 @@
           <p class="boundary-note"><strong>Operational intelligence only.</strong> Local emergency stop, collision avoidance, and certified machine safety remain authoritative.</p>
         </div>
 
-        <div class="hero-instrument" aria-label="Verified Latch recovery proof">
-          <div class="instrument-titlebar"><span>RECOVERY / task-cold-chain-live-001</span><strong><i></i> VERIFIED PROOF</strong></div>
+        <div class="hero-instrument" aria-label="Recorded Latch paid recovery">
+          <div class="instrument-titlebar"><span>PAID RUN 06 / 2026-11-30</span><strong><i></i> RECORDED PROOF</strong></div>
           <div class="instrument-machine">
-            <span class="machine-glyph">C7</span><span><strong>Move frozen shipment</strong><small>Cold Zone B → Outbound Dock</small></span><b>RUNNING</b>
+            <span class="machine-glyph">06</span><span><strong>NOAA station 8454000</strong><small>Water temperature · simulated controller</small></span><b>RUNNING</b>
           </div>
           <div class="instrument-sequence">
-            <div><span>01</span><p><strong>Local signal unavailable</strong><small>Decision: REBUY</small></p><b class="signal-warn">DETECTED</b></div>
-            <div><span>02</span><p><strong>Spend authority</strong><small>$0.01 ceiling · 2 attempts</small></p><b>APPROVED</b></div>
-            <div><span>03</span><p><strong>Telegraph acquisition</strong><small>Engine provider 7317701</small></p><b>PAID</b></div>
-            <div><span>04</span><p><strong>Evidence Gate</strong><small>Identity · value · time · policy</small></p><b>PASSED</b></div>
+            <div><span>01</span><p><strong>Reading missing</strong><small>Decision: REBUY</small></p><b class="signal-warn">DETECTED</b></div>
+            <div><span>02</span><p><strong>Spend authority</strong><small>$0.01 ceiling · $0.02 cap · 2 Providers</small></p><b>APPROVED</b></div>
+            <div><span>03</span><p><strong>Provider 302 paid</strong><small>"10 °C - approximate" · no observation time</small></p><b class="signal-warn">REJECTED</b></div>
+            <div><span>04</span><p><strong>Provider 7317615 paid</strong><small>9.5 °C · 09:12 UTC · matches NOAA</small></p><b>PASSED</b></div>
             <div class="active"><span>05</span><p><strong>Machine task</strong><small>Evidence accepted</small></p><b>CONTINUE</b></div>
           </div>
-          <div class="instrument-receipt"><span>SEPOLIA RECEIPT</span><code>0xc4767a0a…cf56258</code></div>
+          <div class="instrument-receipt"><span>SEPOLIA RECEIPT</span><code>0x7245c702…0e47a</code></div>
         </div>
       </section>
 
       <section class="proof-band" id="evidence" aria-label="Verified project evidence">
-        <div><span>PAID RECOVERY</span><strong>$0.01 test USDC</strong><small>Preserved Sepolia receipt</small></div>
+        <div><span>PAID RECOVERY</span><strong>$0.02 test USDC</strong><small>2 Providers · 13 seconds · Sepolia</small></div>
         <div><span>MINER REGISTRATION</span><strong>6159</strong><small>Active · no rejection</small></div>
         <div><span>ENGINE PROVIDER</span><strong>7317701</strong><small>Reachable · compatible</small></div>
         <div><span>LOCAL VERIFICATION</span><strong>PASSING</strong><small>Typecheck · tests · fixtures</small></div>
@@ -90,7 +90,7 @@
           <p>We are submitting only the tracks with complete, reproducible evidence. Evaluator research is preserved but is not represented as qualified work.</p>
         </div>
         <div class="contribution-grid">
-          <article><span>APPS &amp; AGENTS</span><b>01</b><h3>Autonomous recovery buyer</h3><p>Detects missing telemetry, enforces spend authority, purchases through Telegraph, verifies the result, and changes the machine task.</p><footer><strong>PROVED</strong><small>Paid recovery → Evidence Gate → CONTINUE</small></footer></article>
+          <article><span>APPS &amp; AGENTS</span><b>01</b><h3>Autonomous recovery buyer</h3><p>Detects missing telemetry, enforces spend authority, purchases through Telegraph, verifies the result, and changes the machine task.</p><footer><strong>PROVED</strong><small>Paid → rejected → REBUY → CONTINUE</small></footer></article>
           <article><span>MINERS / PROVIDERS</span><b>02</b><h3>Canonical telemetry supply</h3><p>Serves the live SENSOR_TELEMETRY_VERIFY Intent and refuses stale, unsupported, malformed, or unverifiable input instead of guessing.</p><footer><strong>ACTIVE</strong><small>Registration 6159 · Engine provider 7317701</small></footer></article>
         </div>
       </section>

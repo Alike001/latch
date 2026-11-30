@@ -35,7 +35,7 @@ such.
 ```bash
 git clone https://github.com/Alike001/latch.git
 cd latch
-npm install
+npm ci
 npm run verify:independent
 ```
 

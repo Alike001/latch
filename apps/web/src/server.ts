@@ -4,6 +4,10 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import {
+  TelemetryRequestSchema,
+  evaluateTelemetry,
+} from "../../../packages/core/src/index.js";
+import {
   ControlRoomRuntime,
   type ControlRoomFault,
   type RecoveryMode,
@@ -44,18 +48,42 @@ function text(
   response.end(body);
 }
 
+const MAX_BODY_BYTES = 16 * 1024;
+
+class BadRequestError extends Error {}
+
 async function readJson(request: IncomingMessage): Promise<any> {
   const chunks: Buffer[] = [];
+  let size = 0;
 
   for await (const chunk of request) {
-    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+    const part = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+    size += part.length;
+
+    if (size > MAX_BODY_BYTES) {
+      throw new BadRequestError("Request body is too large");
+    }
+
+    chunks.push(part);
   }
 
   if (chunks.length === 0) {
     return {};
   }
 
-  return JSON.parse(Buffer.concat(chunks).toString("utf8"));
+  let body: unknown;
+
+  try {
+    body = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+  } catch {
+    throw new BadRequestError("Request body is not valid JSON");
+  }
+
+  if (typeof body !== "object" || body === null || Array.isArray(body)) {
+    throw new BadRequestError("Request body must be a JSON object");
+  }
+
+  return body;
 }
 
 export interface ControlRoomServerOptions {
@@ -169,6 +197,17 @@ class ControlRoomSessions {
 export async function startControlRoomServer(
   options: ControlRoomServerOptions = {},
 ) {
+  const host = options.host ?? "127.0.0.1";
+
+  // Live mode has no login and gives every new session its own budget, so it
+  // must never be reachable from another machine.
+  if (
+    options.liveTelegraphEnabled &&
+    !["127.0.0.1", "::1", "localhost"].includes(host)
+  ) {
+    throw new Error("Live Telegraph mode may only listen on localhost");
+  }
+
   const sessions = new ControlRoomSessions(
     options.runtimeFactory ??
       (() =>
@@ -273,12 +312,49 @@ export async function startControlRoomServer(
         return json(response, 200, await runtime().recover(mode));
       }
 
+      if (request.method === "POST" && url.pathname === "/api/evaluate") {
+        // Stateless and free: judges a caller-supplied response with the same
+        // Evidence Gate the controller uses.
+        const body = await readJson(request);
+        const policy = TelemetryRequestSchema.safeParse(body.request);
+
+        if (!policy.success) {
+          return json(response, 400, {
+            error: "invalid_request_policy",
+            message: policy.error.issues
+              .map((issue) => `${issue.path.join(".")}: ${issue.message}`)
+              .join("; "),
+          });
+        }
+
+        if (policy.data.requireIntegrity) {
+          return json(response, 400, {
+            error: "integrity_not_supported",
+            message: "Caller-supplied readings cannot be checked for integrity",
+          });
+        }
+
+        const decision = evaluateTelemetry(policy.data, body.reading, {
+          now: new Date(),
+          canRetry: false,
+        });
+
+        return json(response, 200, { decision, spentUusdc: 0 });
+      }
+
       if (request.method === "POST" && url.pathname === "/api/reset") {
         return json(response, 200, runtime().resetSession());
       }
 
       return json(response, 404, { error: "not_found" });
     } catch (error) {
+      if (error instanceof BadRequestError) {
+        return json(response, 400, {
+          error: "bad_request",
+          message: error.message,
+        });
+      }
+
       return json(response, 500, {
         error: "control_room_error",
         message: error instanceof Error ? error.message : String(error),
@@ -286,7 +362,6 @@ export async function startControlRoomServer(
     }
   });
 
-  const host = options.host ?? "127.0.0.1";
   const port = options.port ?? 4173;
 
   await new Promise<void>((resolve, reject) => {

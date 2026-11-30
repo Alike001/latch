@@ -1,5 +1,9 @@
 # Stage 1 Status
 
+> **Historical record from Stage 1.** Everything listed as not implemented
+> below has since been built or closed. For the current state read
+> `docs/SUBMISSION_READINESS.md`.
+
 ## Completed / being committed
 
 - Product name: Latch

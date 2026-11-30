@@ -97,6 +97,21 @@
             <div id="checks" class="gate-matrix empty-state">Run recovery to inspect evidence checks.</div>
           </section>
 
+          <section class="instrument-panel" aria-labelledby="try-title">
+            <div class="panel-heading">
+              <div>
+                <p class="section-index">TRY YOUR OWN INPUT / FREE</p>
+                <h2 id="try-title">Judge any response</h2>
+              </div>
+              <span id="try-result" class="state-chip">Not run</span>
+            </div>
+            <p class="panel-intro">Edit the policy and the Provider response, then run the same Evidence Gate. Nothing is bought.</p>
+            <label class="try-label" for="try-input">Policy and response (JSON)</label>
+            <textarea id="try-input" class="try-input" rows="16" spellcheck="false"></textarea>
+            <button id="try-run" class="button button-primary"><span>Evaluate response</span><small>No spend</small></button>
+            <div id="try-checks" class="gate-matrix empty-state" aria-live="polite">No input evaluated yet.</div>
+          </section>
+
           <section class="instrument-panel proof-panel" aria-labelledby="proof-title">
             <div class="panel-heading">
               <div>
@@ -110,7 +125,7 @@
               <summary>Inspect preserved live proof</summary>
               <div class="proof-ledger">
                 <div><span>Environment</span><strong>Sepolia testnet</strong></div>
-                <div><span>Amount</span><strong>$0.01 test USDC</strong></div>
+                <div><span>Amount</span><strong>$0.02 test USDC · 2 Providers</strong></div>
                 <div><span>Final decision</span><strong class="signal-good">CONTINUE</strong></div>
                 <div class="proof-hash"><span>Receipt hash</span><code id="historical-receipt">—</code></div>
               </div>

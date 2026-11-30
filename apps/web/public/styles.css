@@ -355,3 +355,8 @@ code { font-family: var(--mono); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+
+.try-label { display: block; margin-bottom: 8px; color: var(--muted); font: 10px var(--mono); }
+.try-input { display: block; width: 100%; margin-bottom: 14px; padding: 14px; resize: vertical; border: 1px solid var(--line); background: var(--ink); color: var(--text); font: 12px/1.5 var(--mono); }
+.try-input:focus-visible { outline: 2px solid var(--blue-bright); outline-offset: 2px; }
+#try-checks { margin-top: 18px; }

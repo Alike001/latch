@@ -16,7 +16,7 @@ collision-avoidance or certified machine-safety system.
 Use Node.js 20 or newer from the repository root:
 
 ```bash
-npm install
+npm ci
 npm run verify:independent
 ```
 

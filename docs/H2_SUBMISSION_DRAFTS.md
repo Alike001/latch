@@ -240,7 +240,7 @@ Post only after reviewing the links and deciding the public/showcase wording:
 >
 > Latch now has a reviewer-safe control room, a reproducible runbook and a live
 > active telemetry Provider. The preserved Sepolia run shows missing local
-> telemetry → spend check → $0.01 Telegraph escrow purchase from provider
+> telemetry → $0.01 price ceiling → $0.01 Telegraph escrow purchase from provider
 > `7317701` → Evidence Gate → `CONTINUE`. The same runtime fails closed for
 > revoked spending, exhausted Provider retries, stale data, wrong units and
 > failed integrity.

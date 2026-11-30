@@ -28,322 +28,450 @@
     {
       "id": "cold-chain-temperature::wrong_sensor",
       "fault": "wrong_sensor",
-      "scenario": "cold-chain-temperature"
+      "scenario": "cold-chain-temperature",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "cold-chain-temperature::wrong_metric",
       "fault": "wrong_metric",
-      "scenario": "cold-chain-temperature"
+      "scenario": "cold-chain-temperature",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "cold-chain-temperature::wrong_unit",
       "fault": "wrong_unit",
-      "scenario": "cold-chain-temperature"
+      "scenario": "cold-chain-temperature",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "cold-chain-temperature::non_numeric_value",
       "fault": "non_numeric_value",
-      "scenario": "cold-chain-temperature"
+      "scenario": "cold-chain-temperature",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 6
     },
     {
       "id": "cold-chain-temperature::implausible_value",
       "fault": "implausible_value",
-      "scenario": "cold-chain-temperature"
+      "scenario": "cold-chain-temperature",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "cold-chain-temperature::stale_timestamp",
       "fault": "stale_timestamp",
-      "scenario": "cold-chain-temperature"
+      "scenario": "cold-chain-temperature",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "cold-chain-temperature::future_timestamp",
       "fault": "future_timestamp",
-      "scenario": "cold-chain-temperature"
+      "scenario": "cold-chain-temperature",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 6
     },
     {
       "id": "cold-chain-temperature::missing_timestamp",
       "fault": "missing_timestamp",
-      "scenario": "cold-chain-temperature"
+      "scenario": "cold-chain-temperature",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 5
     },
     {
       "id": "pump-pressure::wrong_sensor",
       "fault": "wrong_sensor",
-      "scenario": "pump-pressure"
+      "scenario": "pump-pressure",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "pump-pressure::wrong_metric",
       "fault": "wrong_metric",
-      "scenario": "pump-pressure"
+      "scenario": "pump-pressure",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "pump-pressure::wrong_unit",
       "fault": "wrong_unit",
-      "scenario": "pump-pressure"
+      "scenario": "pump-pressure",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "pump-pressure::non_numeric_value",
       "fault": "non_numeric_value",
-      "scenario": "pump-pressure"
+      "scenario": "pump-pressure",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 6
     },
     {
       "id": "pump-pressure::implausible_value",
       "fault": "implausible_value",
-      "scenario": "pump-pressure"
+      "scenario": "pump-pressure",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "pump-pressure::stale_timestamp",
       "fault": "stale_timestamp",
-      "scenario": "pump-pressure"
+      "scenario": "pump-pressure",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "pump-pressure::future_timestamp",
       "fault": "future_timestamp",
-      "scenario": "pump-pressure"
+      "scenario": "pump-pressure",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 6
     },
     {
       "id": "pump-pressure::missing_timestamp",
       "fault": "missing_timestamp",
-      "scenario": "pump-pressure"
+      "scenario": "pump-pressure",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 5
     },
     {
       "id": "motor-vibration::wrong_sensor",
       "fault": "wrong_sensor",
-      "scenario": "motor-vibration"
+      "scenario": "motor-vibration",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "motor-vibration::wrong_metric",
       "fault": "wrong_metric",
-      "scenario": "motor-vibration"
+      "scenario": "motor-vibration",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "motor-vibration::wrong_unit",
       "fault": "wrong_unit",
-      "scenario": "motor-vibration"
+      "scenario": "motor-vibration",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "motor-vibration::non_numeric_value",
       "fault": "non_numeric_value",
-      "scenario": "motor-vibration"
+      "scenario": "motor-vibration",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 6
     },
     {
       "id": "motor-vibration::implausible_value",
       "fault": "implausible_value",
-      "scenario": "motor-vibration"
+      "scenario": "motor-vibration",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "motor-vibration::stale_timestamp",
       "fault": "stale_timestamp",
-      "scenario": "motor-vibration"
+      "scenario": "motor-vibration",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "motor-vibration::future_timestamp",
       "fault": "future_timestamp",
-      "scenario": "motor-vibration"
+      "scenario": "motor-vibration",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 6
     },
     {
       "id": "motor-vibration::missing_timestamp",
       "fault": "missing_timestamp",
-      "scenario": "motor-vibration"
+      "scenario": "motor-vibration",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 5
     },
     {
       "id": "greenhouse-humidity::wrong_sensor",
       "fault": "wrong_sensor",
-      "scenario": "greenhouse-humidity"
+      "scenario": "greenhouse-humidity",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "greenhouse-humidity::wrong_metric",
       "fault": "wrong_metric",
-      "scenario": "greenhouse-humidity"
+      "scenario": "greenhouse-humidity",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "greenhouse-humidity::wrong_unit",
       "fault": "wrong_unit",
-      "scenario": "greenhouse-humidity"
+      "scenario": "greenhouse-humidity",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "greenhouse-humidity::non_numeric_value",
       "fault": "non_numeric_value",
-      "scenario": "greenhouse-humidity"
+      "scenario": "greenhouse-humidity",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 6
     },
     {
       "id": "greenhouse-humidity::implausible_value",
       "fault": "implausible_value",
-      "scenario": "greenhouse-humidity"
+      "scenario": "greenhouse-humidity",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "greenhouse-humidity::stale_timestamp",
       "fault": "stale_timestamp",
-      "scenario": "greenhouse-humidity"
+      "scenario": "greenhouse-humidity",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "greenhouse-humidity::future_timestamp",
       "fault": "future_timestamp",
-      "scenario": "greenhouse-humidity"
+      "scenario": "greenhouse-humidity",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 6
     },
     {
       "id": "greenhouse-humidity::missing_timestamp",
       "fault": "missing_timestamp",
-      "scenario": "greenhouse-humidity"
+      "scenario": "greenhouse-humidity",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 5
     },
     {
       "id": "freezer-current::wrong_sensor",
       "fault": "wrong_sensor",
-      "scenario": "freezer-current"
+      "scenario": "freezer-current",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "freezer-current::wrong_metric",
       "fault": "wrong_metric",
-      "scenario": "freezer-current"
+      "scenario": "freezer-current",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "freezer-current::wrong_unit",
       "fault": "wrong_unit",
-      "scenario": "freezer-current"
+      "scenario": "freezer-current",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "freezer-current::non_numeric_value",
       "fault": "non_numeric_value",
-      "scenario": "freezer-current"
+      "scenario": "freezer-current",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 6
     },
     {
       "id": "freezer-current::implausible_value",
       "fault": "implausible_value",
-      "scenario": "freezer-current"
+      "scenario": "freezer-current",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "freezer-current::stale_timestamp",
       "fault": "stale_timestamp",
-      "scenario": "freezer-current"
+      "scenario": "freezer-current",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "freezer-current::future_timestamp",
       "fault": "future_timestamp",
-      "scenario": "freezer-current"
+      "scenario": "freezer-current",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 6
     },
     {
       "id": "freezer-current::missing_timestamp",
       "fault": "missing_timestamp",
-      "scenario": "freezer-current"
+      "scenario": "freezer-current",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 5
     },
     {
       "id": "conveyor-speed::wrong_sensor",
       "fault": "wrong_sensor",
-      "scenario": "conveyor-speed"
+      "scenario": "conveyor-speed",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "conveyor-speed::wrong_metric",
       "fault": "wrong_metric",
-      "scenario": "conveyor-speed"
+      "scenario": "conveyor-speed",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "conveyor-speed::wrong_unit",
       "fault": "wrong_unit",
-      "scenario": "conveyor-speed"
+      "scenario": "conveyor-speed",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "conveyor-speed::non_numeric_value",
       "fault": "non_numeric_value",
-      "scenario": "conveyor-speed"
+      "scenario": "conveyor-speed",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 6
     },
     {
       "id": "conveyor-speed::implausible_value",
       "fault": "implausible_value",
-      "scenario": "conveyor-speed"
+      "scenario": "conveyor-speed",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "conveyor-speed::stale_timestamp",
       "fault": "stale_timestamp",
-      "scenario": "conveyor-speed"
+      "scenario": "conveyor-speed",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "conveyor-speed::future_timestamp",
       "fault": "future_timestamp",
-      "scenario": "conveyor-speed"
+      "scenario": "conveyor-speed",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 6
     },
     {
       "id": "conveyor-speed::missing_timestamp",
       "fault": "missing_timestamp",
-      "scenario": "conveyor-speed"
+      "scenario": "conveyor-speed",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 5
     },
     {
       "id": "battery-voltage::wrong_sensor",
       "fault": "wrong_sensor",
-      "scenario": "battery-voltage"
+      "scenario": "battery-voltage",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "battery-voltage::wrong_metric",
       "fault": "wrong_metric",
-      "scenario": "battery-voltage"
+      "scenario": "battery-voltage",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "battery-voltage::wrong_unit",
       "fault": "wrong_unit",
-      "scenario": "battery-voltage"
+      "scenario": "battery-voltage",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "battery-voltage::non_numeric_value",
       "fault": "non_numeric_value",
-      "scenario": "battery-voltage"
+      "scenario": "battery-voltage",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 6
     },
     {
       "id": "battery-voltage::implausible_value",
       "fault": "implausible_value",
-      "scenario": "battery-voltage"
+      "scenario": "battery-voltage",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "battery-voltage::stale_timestamp",
       "fault": "stale_timestamp",
-      "scenario": "battery-voltage"
+      "scenario": "battery-voltage",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "battery-voltage::future_timestamp",
       "fault": "future_timestamp",
-      "scenario": "battery-voltage"
+      "scenario": "battery-voltage",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 6
     },
     {
       "id": "battery-voltage::missing_timestamp",
       "fault": "missing_timestamp",
-      "scenario": "battery-voltage"
+      "scenario": "battery-voltage",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 5
     },
     {
       "id": "tank-level::wrong_sensor",
       "fault": "wrong_sensor",
-      "scenario": "tank-level"
+      "scenario": "tank-level",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "tank-level::wrong_metric",
       "fault": "wrong_metric",
-      "scenario": "tank-level"
+      "scenario": "tank-level",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "tank-level::wrong_unit",
       "fault": "wrong_unit",
-      "scenario": "tank-level"
+      "scenario": "tank-level",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "tank-level::non_numeric_value",
       "fault": "non_numeric_value",
-      "scenario": "tank-level"
+      "scenario": "tank-level",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 6
     },
     {
       "id": "tank-level::implausible_value",
       "fault": "implausible_value",
-      "scenario": "tank-level"
+      "scenario": "tank-level",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "tank-level::stale_timestamp",
       "fault": "stale_timestamp",
-      "scenario": "tank-level"
+      "scenario": "tank-level",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 7
     },
     {
       "id": "tank-level::future_timestamp",
       "fault": "future_timestamp",
-      "scenario": "tank-level"
+      "scenario": "tank-level",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 6
     },
     {
       "id": "tank-level::missing_timestamp",
       "fault": "missing_timestamp",
-      "scenario": "tank-level"
+      "scenario": "tank-level",
+      "chosen_reference_score": 8,
+      "rejected_reference_score": 5
     }
   ]
 }

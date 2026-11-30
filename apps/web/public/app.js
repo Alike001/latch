@@ -270,5 +270,42 @@ qs("#revoke").addEventListener("click", () => mutate("/api/spend", { authorized:
 qs("#reset").addEventListener("click", () => mutate("/api/reset", {}));
 qsa("[data-fault]").forEach((button) => button.addEventListener("click", () => mutate("/api/fault", { fault: button.dataset.fault })));
 
+qs("#try-input").value = JSON.stringify({
+  request: {
+    sensor: "USGS site 01646500",
+    metric: "gage height",
+    acceptedUnits: ["ft"],
+    maxAgeSeconds: 7200,
+    plausibleRange: { min: 0, max: 30 },
+  },
+  reading: {
+    sensor: "USGS site 01646500",
+    metric: "gage height",
+    value: 5.22,
+    unit: "ft",
+    observedAt: new Date(Date.now() - 20 * 60 * 1000).toISOString(),
+  },
+}, null, 2);
+
+qs("#try-run").addEventListener("click", async () => {
+  const pill = qs("#try-result");
+  const checks = qs("#try-checks");
+  try {
+    const input = JSON.parse(qs("#try-input").value);
+    const { decision } = await api("/api/evaluate", { method: "POST", body: JSON.stringify(input) });
+    pill.textContent = decision.action;
+    pill.className = `state-chip ${tone(decision.action)}`;
+    checks.className = "gate-matrix";
+    checks.innerHTML = decision.checks.map((check) => `
+      <div class="gate-check"><span>${esc(check.key.replaceAll("_", " "))}</span><strong class="${check.ok ? "ok" : "no"}">${check.ok ? "PASS" : esc(check.reason || "FAIL")}</strong></div>
+    `).join("");
+  } catch (error) {
+    pill.textContent = "INVALID";
+    pill.className = "state-chip bad";
+    checks.className = "gate-matrix empty-state";
+    checks.textContent = error.message;
+  }
+});
+
 refresh();
 setInterval(() => { if (!busy) refresh(); }, 3000);

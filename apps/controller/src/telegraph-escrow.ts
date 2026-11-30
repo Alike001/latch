@@ -8,6 +8,7 @@ import {
   TelegraphPurchaseRecordSchema,
   type TelemetryRequest,
 } from "../../../packages/core/src/index.js";
+import { PaymentNotReleasedError } from "./acquisition-error.js";
 import type {
   TelemetryAcquirer,
   TelemetryAcquisitionResult,
@@ -145,8 +146,10 @@ function isoTimestamp(value: unknown, fallback: Date): string {
 function telemetryResult(body: any): TelemetryAcquisitionResult["reading"] {
   const result = body?.result;
 
+  // Paid but unusable. Returning null lets the Evidence Gate reject it while
+  // the purchase record is still preserved and counted.
   if (typeof result !== "object" || result === null) {
-    throw new Error("Telegraph response did not contain telemetry result fields");
+    return null;
   }
 
   return {
@@ -157,6 +160,34 @@ function telemetryResult(body: any): TelemetryAcquisitionResult["reading"] {
     observedAt: result.observed_at,
     source: `telegraph:${body?.miner_id ?? "unknown"}`,
   };
+}
+
+function billedUusdc(
+  body: any,
+  receipt: unknown,
+  signedUusdc: number,
+): number {
+  const receiptAmount =
+    typeof receipt === "object" && receipt !== null
+      ? (receipt as Record<string, unknown>).amount_uusdc
+      : undefined;
+
+  if (
+    (typeof receiptAmount === "string" && /^\d+$/.test(receiptAmount)) ||
+    typeof receiptAmount === "number"
+  ) {
+    const amount = Number(receiptAmount);
+
+    if (Number.isSafeInteger(amount) && amount >= 0) {
+      return amount;
+    }
+  }
+
+  const cost = body?.cost_usd;
+
+  return typeof cost === "number" && Number.isFinite(cost) && cost >= 0
+    ? Math.round(cost * 1_000_000)
+    : signedUusdc;
 }
 
 function authorizationMessage(
@@ -178,7 +209,7 @@ function authorizationMessage(
 /**
  * Creates the Stage 7 live Telegraph acquisition adapter.
  *
- * This adapter is deliberately pinned to one miner and one $0.01 ceiling.
+ * This adapter is deliberately pinned to one miner and one price ceiling.
  * It never auto-routes across multiple miners and never falls back to wallet
  * x402 settlement. The local signer proves intent for the Telegraph escrow
  * challenge with EIP-191; the private key is never returned or logged.
@@ -188,7 +219,9 @@ export function createPinnedTelegraphEscrowAcquirer(
 ): TelemetryAcquirer {
   const nodeUrl = (options.nodeUrl ?? DEFAULT_NODE).replace(/\/+$/, "");
   const minerId = options.minerId ?? DEFAULT_MINER_ID;
-  const providerSlug = options.providerSlug ?? DEFAULT_PROVIDER_SLUG;
+  const providerSlug =
+    options.providerSlug ??
+    (minerId === DEFAULT_MINER_ID ? DEFAULT_PROVIDER_SLUG : undefined);
   const maxPriceUusdc =
     options.maxPriceUusdc ?? DEFAULT_MAX_PRICE_UUSDC;
   const fetchImpl = options.fetchImpl ?? fetch;
@@ -209,7 +242,6 @@ export function createPinnedTelegraphEscrowAcquirer(
         sensor: request.sensor,
         metric: request.metric,
       },
-      max_budget_usdc: maxPriceUusdc,
     };
 
     const send = (headers: Record<string, string> = {}) =>
@@ -224,12 +256,30 @@ export function createPinnedTelegraphEscrowAcquirer(
         signal: AbortSignal.timeout(120_000),
       });
 
-    const first = await send();
-    const firstBody = await readJson(first);
+    // The quote is unsigned and free, so a dropped connection may be retried.
+    // The signed request below is never resent.
+    const quote = async (retriesLeft: number): Promise<[Response, any]> => {
+      try {
+        const response = await send();
+        return [response, await readJson(response)];
+      } catch (error) {
+        if (retriesLeft === 0) {
+          throw error;
+        }
+
+        return quote(retriesLeft - 1);
+      }
+    };
+    const [first, firstBody] = await quote(2);
 
     if (first.status !== 402) {
+      const reason =
+        typeof firstBody === "object" && firstBody !== null
+          ? firstBody.message ?? firstBody.error
+          : undefined;
+
       throw new Error(
-        `Expected Telegraph escrow challenge, got HTTP ${first.status}`,
+        `Expected Telegraph escrow challenge, got HTTP ${first.status}${reason ? `: ${String(reason)}` : ""}`,
       );
     }
 
@@ -260,6 +310,16 @@ export function createPinnedTelegraphEscrowAcquirer(
       throw new Error("Telegraph escrow challenge has no message to sign");
     }
 
+    // The signature commits to the template, so the template must state the
+    // same amount the ceiling was checked against.
+    const signedAmount = template.match(/Amount:\s*(\d+)\s*uUSDC/)?.[1];
+
+    if (Number(signedAmount) !== priceUusdc) {
+      throw new Error(
+        `Telegraph asks to sign ${signedAmount ?? "an unstated amount"} but quoted ${priceUusdc} uUSDC`,
+      );
+    }
+
     const challengeTime = Math.floor(now().getTime() / 1000);
     const authorization = {
       from: options.signer.address,
@@ -282,44 +342,70 @@ export function createPinnedTelegraphEscrowAcquirer(
       },
     };
 
-    const paid = await send({
-      "X-PAYMENT": Buffer.from(JSON.stringify(envelope)).toString("base64"),
-    });
-    const paidBody = await readJson(paid);
+    let paid: Response;
+    let paidBody: any;
 
-    if (!paid.ok) {
-      const reason =
-        typeof paidBody === "object" && paidBody !== null
-          ? paidBody.reason ?? paidBody.error ?? paidBody.message
-          : paidBody;
-
-      throw new Error(
-        `Telegraph paid ask failed with HTTP ${paid.status}${reason ? `: ${String(reason)}` : ""}`,
+    try {
+      paid = await send({
+        "X-PAYMENT": Buffer.from(JSON.stringify(envelope)).toString("base64"),
+      });
+      paidBody = await readJson(paid);
+    } catch (error) {
+      // The authorization may have been accepted before the connection failed.
+      throw new PaymentNotReleasedError(
+        `Payment outcome unknown after the signed ask was sent: ${error instanceof Error ? error.message : String(error)}`,
+        { chargedUusdc: priceUusdc, certainty: "uncertain" },
       );
     }
 
+    const receipt = paymentReceipt(paid);
+
+    if (!paid.ok) {
+      const isNodeError = typeof paidBody === "object" && paidBody !== null;
+      const reason = isNodeError
+        ? paidBody.reason ?? paidBody.error ?? paidBody.message
+        : paidBody;
+      const message = `Telegraph paid ask failed with HTTP ${paid.status}${reason ? `: ${String(reason).slice(0, 200)}` : ""}`;
+
+      // Telegraph does not bill a failed ask, and such a reply has no receipt.
+      // A 5xx that is not the node's own JSON came from a proxy and proves
+      // nothing about billing.
+      if (receipt !== undefined || (paid.status >= 500 && !isNodeError)) {
+        throw new PaymentNotReleasedError(message, {
+          chargedUusdc: billedUusdc(paidBody, receipt, priceUusdc),
+          certainty: receipt !== undefined ? "charged" : "uncertain",
+        });
+      }
+
+      throw new Error(message);
+    }
+
     const purchasedAt = isoTimestamp(paidBody?.timestamp, now());
-    const billedUusdc =
-      Number.isFinite(Number(paidBody?.cost_usd))
-        ? Math.round(Number(paidBody.cost_usd) * 1_000_000)
-        : priceUusdc;
+    const answeredBy = String(paidBody?.miner_id ?? minerId);
 
     const purchase = TelegraphPurchaseRecordSchema.parse({
-      intent: String(paidBody?.intent ?? INTENT),
-      providerId: String(paidBody?.miner_id ?? minerId),
-      providerSlug,
-      priceUusdc: billedUusdc,
+      intent: String(paidBody?.intent || INTENT),
+      providerId: answeredBy || minerId,
+      providerSlug: providerSlug || undefined,
+      priceUusdc: billedUusdc(paidBody, receipt, priceUusdc),
       latencyMs: Number.isFinite(Number(paidBody?.duration_ms))
         ? Math.max(0, Math.round(Number(paidBody.duration_ms)))
         : 0,
       signalId:
-        typeof paidBody?.signal_hash === "string"
+        typeof paidBody?.signal_hash === "string" && paidBody.signal_hash
           ? paidBody.signal_hash
           : undefined,
       paymentRail: "escrow",
-      paymentReceipt: paymentReceipt(paid),
+      paymentReceipt: receipt,
       purchasedAt,
     });
+
+    if (answeredBy !== minerId) {
+      throw new PaymentNotReleasedError(
+        `Asked Provider ${minerId} but ${answeredBy} answered`,
+        { chargedUusdc: purchase.priceUusdc, certainty: "charged", purchase },
+      );
+    }
 
     return {
       reading: telemetryResult(paidBody),

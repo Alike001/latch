@@ -123,7 +123,6 @@ describe("Stage 7 Telegraph escrow adapter", () => {
         sensor: "cold-zone-b-temp",
         metric: "temperature",
       },
-      max_budget_usdc: 10000,
     });
 
     expect(signMessage).toHaveBeenCalledTimes(1);

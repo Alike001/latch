@@ -212,3 +212,66 @@ describe("Stage 9 control-room HTTP surface", () => {
     }
   });
 });
+
+describe("public control-room safety", () => {
+  const request = {
+    sensor: "s",
+    metric: "m",
+    acceptedUnits: ["C"],
+    maxAgeSeconds: 60,
+    plausibleRange: { min: 0, max: 10 },
+  };
+
+  async function post(path: string, body: string) {
+    const running = await startControlRoomServer({ port: 0 });
+
+    try {
+      const response = await fetch(`http://127.0.0.1:${running.port}${path}`, {
+        method: "POST",
+        body,
+      });
+      return { status: response.status, body: (await response.json()) as any };
+    } finally {
+      await running.close();
+    }
+  }
+
+  it("judges a caller-supplied reading with the real Evidence Gate", async () => {
+    const reading = {
+      sensor: "s",
+      metric: "m",
+      value: 5,
+      unit: "C",
+      observedAt: new Date(Date.now() - 1_000).toISOString(),
+    };
+    const good = await post("/api/evaluate", JSON.stringify({ request, reading }));
+    const bad = await post(
+      "/api/evaluate",
+      JSON.stringify({ request, reading: { value: 10.2 } }),
+    );
+
+    expect(good.body.decision.action).toBe("CONTINUE");
+    expect(bad.body.decision.action).toBe("HOLD");
+    expect(good.body.spentUusdc).toBe(0);
+  });
+
+  it.each([
+    ["malformed JSON", "/api/fault", "{bad"],
+    ["a null body", "/api/fault", "null"],
+    ["an oversized body", "/api/fault", JSON.stringify({ x: "x".repeat(20_000) })],
+    ["an invalid policy", "/api/evaluate", "{}"],
+    [
+      "an unverifiable integrity demand",
+      "/api/evaluate",
+      JSON.stringify({ request: { ...request, requireIntegrity: true } }),
+    ],
+  ])("answers 400 to %s", async (_name, path, body) => {
+    expect((await post(path, body)).status).toBe(400);
+  });
+
+  it("refuses to expose live spending beyond localhost", async () => {
+    await expect(
+      startControlRoomServer({ host: "0.0.0.0", port: 0, liveTelegraphEnabled: true }),
+    ).rejects.toThrow("only listen on localhost");
+  });
+});

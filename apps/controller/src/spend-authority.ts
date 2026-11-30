@@ -10,6 +10,7 @@ import {
   type TelemetryReading,
   type TelemetryRequest,
 } from "../../../packages/core/src/index.js";
+import { PaymentNotReleasedError } from "./acquisition-error.js";
 import type {
   ControllerClock,
   ControllerContext,
@@ -49,8 +50,9 @@ function capabilityKey(request: TelemetryRequest): string {
  * Mutable session-scoped spend authority.
  *
  * Reservations are taken before an acquisition starts so concurrent recovery
- * attempts cannot both pass the same session cap. Failed acquisition attempts
- * release the reserved money but still consume an attempt.
+ * attempts cannot both pass the same session cap. A failure that cannot have
+ * been billed releases the reserved money. A failure that was or may have been
+ * billed is counted as spent. Both consume an attempt.
  */
 export class SpendAuthoritySession {
   readonly policy: SpendPolicy;
@@ -357,7 +359,16 @@ export async function recoverTaskTelemetryWithSpendAuthority(
     try {
       acquisition = await input.acquire(request);
     } catch (error) {
-      input.authority.release(reservation);
+      if (error instanceof PaymentNotReleasedError) {
+        input.authority.settle(reservation, error.chargedUusdc);
+
+        if (error.purchase) {
+          purchases.push(error.purchase);
+        }
+      } else {
+        input.authority.release(reservation);
+      }
+
       acquisitionErrors.push(
         error instanceof Error ? error.message : String(error),
       );

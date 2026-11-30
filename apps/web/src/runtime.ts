@@ -75,8 +75,8 @@ export interface ControlRoomState {
     result: BoundedRecoveryResult;
   } | null;
   historicalLiveProof: {
-    providerId: "7317701";
-    amountUusdc: 10000;
+    providerId: string;
+    amountUusdc: number;
     receiptHash: string;
     signalId: string;
     finalDecision: "CONTINUE";
@@ -161,12 +161,13 @@ export class ControlRoomRuntime {
       },
       latestRecovery: this.latestRecovery,
       historicalLiveProof: {
-        providerId: "7317701",
-        amountUusdc: 10_000,
+        // Accepted purchase of evidence/paid-runs/06; amount covers both asks.
+        providerId: "7317615",
+        amountUusdc: 20_000,
         receiptHash:
-          "0xc4767a0ad9c19d0900a55b2eaff5f921616bec9f6647467837ef24b86cf56258",
+          "0x7245c702ed968db643f8654fbf3763ed6c88774910948fbc583996c930e0e47a",
         signalId:
-          "0xf44ccf4f86719dbd2621d782581e7316be90c56e44b967694b04937f53ae057b",
+          "0x6fe498f68a7fa7405d049ebc74d16beccf67cccd9637d47930f7592b64a47f24",
         finalDecision: "CONTINUE",
       },
       events: [...this.events].reverse(),

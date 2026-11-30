@@ -18,7 +18,7 @@ jobs:
         with:
           node-version: 24
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Audit core dependencies
         run: npm audit --omit=optional --audit-level=high
