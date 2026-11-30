@@ -1,3 +1,5 @@
+import "../packages/core/src/network.js";
+
 import { readFileSync, writeFileSync } from "node:fs";
 
 import {

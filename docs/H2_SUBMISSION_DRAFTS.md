@@ -287,3 +287,14 @@ Post only after reviewing the links and deciding the public/showcase wording:
 - [ ] Fill contact and permission fields
 - [ ] Submit Apps & Agents entry through the official H2 website
 - [ ] Submit Miners / Providers entry through the official H2 website
+
+### Evaluation disclosure (Provider entry)
+
+This project uploaded 40 evaluation rows on 2026-11-22, active from epoch 40.
+Eight concern `cold-zone-b-temp`, the Provider's own sensor and, until
+2026-11-30, the only sensor it could answer for. Its rank 1 in epoch 53 (score
+0.5) and rank 2 in epoch 76 (0.0839) are therefore not claimed as independent
+quality. Rank 2 in epoch 37 (0.9356) predates activation of those rows. In most
+other epochs it answered 404 and scored 0, and it was disqualified at epoch 78
+under a rule Telegraph changed on 2026-11-30. Scores:
+`https://devnode.telegraphprotocol.com/scores?miner=latch-telemetry&intent=SENSOR_TELEMETRY_VERIFY_GENERAL`

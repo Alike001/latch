@@ -140,6 +140,16 @@ describe("payment accounting", () => {
     expect(h.signed).toHaveLength(1);
   });
 
+  it("counts a proxy error as spent even when it is JSON", async () => {
+    const h = harness(
+      () => new Response(JSON.stringify({ error: "origin", status: 520 }), { status: 520 }),
+      { cap: 10_000 },
+    );
+
+    expect((await h.run()).spendState.spentUusdc).toBe(10_000);
+    expect(h.signed).toHaveLength(1);
+  });
+
   it("releases money when Telegraph itself refuses the ask without a receipt", async () => {
     const h = harness((id) =>
       id === "1"

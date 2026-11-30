@@ -1,0 +1,247 @@
+{
+  "event": "latch_paid_recovery",
+  "network": "ethereum-sepolia-telegraph-testnet",
+  "simulated": {
+    "machine": true,
+    "telegraphPurchase": false
+  },
+  "startedAt": "2026-11-30T12:18:22.377Z",
+  "finishedAt": "2026-11-30T12:18:26.727Z",
+  "payer": "0x95dC03c1F3937341aEa4943fC5376085fDffBEba",
+  "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+  "providersInOrder": [
+    "7317701"
+  ],
+  "request": {
+    "sensor": "NOAA CO-OPS station 8454000",
+    "metric": "water temperature",
+    "acceptedUnits": [
+      "°C"
+    ],
+    "maxAgeSeconds": 1800,
+    "plausibleRange": {
+      "min": -5,
+      "max": 40
+    },
+    "requireIntegrity": false
+  },
+  "localReading": null,
+  "spendPolicy": {
+    "maxPerPurchaseUusdc": 10000,
+    "maxAttemptsPerCapability": 1,
+    "maxSessionSpendUusdc": 10000,
+    "authorized": true
+  },
+  "asks": [
+    {
+      "providerId": "7317701",
+      "startedAt": "2026-11-30T12:18:22.407Z",
+      "reading": {
+        "sensor": "NOAA CO-OPS station 8454000",
+        "metric": "water temperature",
+        "value": 9.3,
+        "unit": "°C",
+        "observedAt": "2026-11-30T12:12:00.000Z",
+        "source": "telegraph:7317701"
+      },
+      "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x595828a8d9cc54ae4c8bdfc7dd097cd58bd5613b7b8517e5ba05e2a4398af4bb",
+      "wallClockMs": 4317
+    }
+  ],
+  "result": {
+    "task": {
+      "id": "task-1796041102377",
+      "machineId": "controller-cli",
+      "name": "Continue only with trusted water temperature",
+      "state": "RUNNING",
+      "requiredTelemetry": [
+        {
+          "sensor": "NOAA CO-OPS station 8454000",
+          "metric": "water temperature"
+        }
+      ]
+    },
+    "localDecision": {
+      "accepted": false,
+      "checks": [
+        {
+          "key": "availability",
+          "ok": false,
+          "reason": "telemetry_unavailable"
+        }
+      ],
+      "action": "REBUY"
+    },
+    "acquisitionAttempted": true,
+    "attemptsUsed": 1,
+    "acquisitionErrors": [],
+    "purchases": [
+      {
+        "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+        "providerId": "7317701",
+        "providerSlug": "latch-telemetry",
+        "priceUusdc": 10000,
+        "latencyMs": 302,
+        "signalId": "0x595828a8d9cc54ae4c8bdfc7dd097cd58bd5613b7b8517e5ba05e2a4398af4bb",
+        "paymentRail": "escrow",
+        "paymentReceipt": {
+          "receipt_hash": "0xdd6e2f564317d5a99e9156f023b9d7e5ede7fd589feb267ac91518dc23366c7f",
+          "rail": "escrow",
+          "payer": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+          "miner": "6159",
+          "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 86,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1796041106
+        },
+        "purchasedAt": "2026-11-30T12:18:24.018Z"
+      }
+    ],
+    "providerDecisions": [
+      {
+        "accepted": true,
+        "checks": [
+          {
+            "key": "availability",
+            "ok": true
+          },
+          {
+            "key": "sensor",
+            "ok": true
+          },
+          {
+            "key": "metric",
+            "ok": true
+          },
+          {
+            "key": "unit",
+            "ok": true
+          },
+          {
+            "key": "value",
+            "ok": true
+          },
+          {
+            "key": "future_timestamp",
+            "ok": true
+          },
+          {
+            "key": "freshness",
+            "ok": true
+          },
+          {
+            "key": "plausibility",
+            "ok": true
+          },
+          {
+            "key": "integrity",
+            "ok": true,
+            "reason": "integrity_not_required"
+          }
+        ],
+        "action": "CONTINUE"
+      }
+    ],
+    "spendState": {
+      "authorized": true,
+      "spentUusdc": 10000,
+      "reservedUusdc": 0,
+      "attemptsByCapability": {
+        "NOAA CO-OPS station 8454000::water temperature": 1
+      }
+    },
+    "finalDecision": {
+      "accepted": true,
+      "checks": [
+        {
+          "key": "availability",
+          "ok": true
+        },
+        {
+          "key": "sensor",
+          "ok": true
+        },
+        {
+          "key": "metric",
+          "ok": true
+        },
+        {
+          "key": "unit",
+          "ok": true
+        },
+        {
+          "key": "value",
+          "ok": true
+        },
+        {
+          "key": "future_timestamp",
+          "ok": true
+        },
+        {
+          "key": "freshness",
+          "ok": true
+        },
+        {
+          "key": "plausibility",
+          "ok": true
+        },
+        {
+          "key": "integrity",
+          "ok": true,
+          "reason": "integrity_not_required"
+        }
+      ],
+      "action": "CONTINUE"
+    }
+  },
+  "ledgerBefore": {
+    "active_root": {
+      "balance": "330000",
+      "charged": "70000",
+      "credited": "0",
+      "cutoff": 1796031840,
+      "epoch_id": 85,
+      "seq": 85
+    },
+    "address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+    "available": "300000",
+    "balance": "330000",
+    "bond_holds": "0",
+    "charge_limit": "1000000000",
+    "charged": "70000",
+    "charged_this_block": "30000",
+    "credited": "0",
+    "deposited": "400000",
+    "request": {
+      "status": "none"
+    },
+    "unbilled": "30000",
+    "withdrawn": "0"
+  },
+  "ledgerAfter": {
+    "active_root": {
+      "balance": "330000",
+      "charged": "70000",
+      "credited": "0",
+      "cutoff": 1796031840,
+      "epoch_id": 85,
+      "seq": 85
+    },
+    "address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+    "available": "290000",
+    "balance": "330000",
+    "bond_holds": "0",
+    "charge_limit": "1000000000",
+    "charged": "70000",
+    "charged_this_block": "40000",
+    "credited": "0",
+    "deposited": "400000",
+    "request": {
+      "status": "none"
+    },
+    "unbilled": "40000",
+    "withdrawn": "0"
+  }
+}

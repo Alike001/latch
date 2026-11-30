@@ -1,0 +1,135 @@
+{
+  "event": "latch_paid_recovery",
+  "network": "ethereum-sepolia-telegraph-testnet",
+  "simulated": {
+    "machine": true,
+    "telegraphPurchase": false
+  },
+  "startedAt": "2026-11-30T12:18:30.175Z",
+  "finishedAt": "2026-11-30T12:19:17.238Z",
+  "payer": "0x95dC03c1F3937341aEa4943fC5376085fDffBEba",
+  "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+  "providersInOrder": [
+    "7317701"
+  ],
+  "request": {
+    "sensor": "NOAA NDBC station 44013",
+    "metric": "wind speed",
+    "acceptedUnits": [
+      "m/s"
+    ],
+    "maxAgeSeconds": 7200,
+    "plausibleRange": {
+      "min": 0,
+      "max": 75
+    },
+    "requireIntegrity": false
+  },
+  "localReading": null,
+  "spendPolicy": {
+    "maxPerPurchaseUusdc": 10000,
+    "maxAttemptsPerCapability": 1,
+    "maxSessionSpendUusdc": 10000,
+    "authorized": true
+  },
+  "asks": [
+    {
+      "providerId": "7317701",
+      "startedAt": "2026-11-30T12:18:30.204Z",
+      "error": "Telegraph paid ask failed with HTTP 520",
+      "wallClockMs": 47033
+    }
+  ],
+  "result": {
+    "task": {
+      "id": "task-1796041110175",
+      "machineId": "controller-cli",
+      "name": "Continue only with trusted wind speed",
+      "state": "HOLD",
+      "requiredTelemetry": [
+        {
+          "sensor": "NOAA NDBC station 44013",
+          "metric": "wind speed"
+        }
+      ]
+    },
+    "localDecision": {
+      "accepted": false,
+      "checks": [
+        {
+          "key": "availability",
+          "ok": false,
+          "reason": "telemetry_unavailable"
+        }
+      ],
+      "action": "REBUY"
+    },
+    "acquisitionAttempted": true,
+    "attemptsUsed": 1,
+    "acquisitionErrors": [
+      "Telegraph paid ask failed with HTTP 520"
+    ],
+    "purchases": [],
+    "providerDecisions": [
+      {
+        "accepted": false,
+        "checks": [
+          {
+            "key": "availability",
+            "ok": false,
+            "reason": "telemetry_unavailable"
+          }
+        ],
+        "action": "HOLD"
+      }
+    ],
+    "spendState": {
+      "authorized": true,
+      "spentUusdc": 0,
+      "reservedUusdc": 0,
+      "attemptsByCapability": {
+        "NOAA NDBC station 44013::wind speed": 1
+      }
+    },
+    "spendBlock": {
+      "allowed": false,
+      "reason": "attempt_limit_exhausted"
+    },
+    "finalDecision": {
+      "accepted": false,
+      "checks": [
+        {
+          "key": "availability",
+          "ok": false,
+          "reason": "telemetry_unavailable"
+        }
+      ],
+      "action": "HOLD"
+    }
+  },
+  "ledgerBefore": {
+    "active_root": {
+      "balance": "330000",
+      "charged": "70000",
+      "credited": "0",
+      "cutoff": 1796031840,
+      "epoch_id": 85,
+      "seq": 85
+    },
+    "address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+    "available": "290000",
+    "balance": "330000",
+    "bond_holds": "0",
+    "charge_limit": "1000000000",
+    "charged": "70000",
+    "charged_this_block": "40000",
+    "credited": "0",
+    "deposited": "400000",
+    "request": {
+      "status": "none"
+    },
+    "unbilled": "40000",
+    "withdrawn": "0"
+  },
+  "ledgerAfter": null
+}

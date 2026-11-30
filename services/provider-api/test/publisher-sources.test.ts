@@ -9,19 +9,17 @@ function coops(t = "2026-11-30 10:12", f = "0,0,0", id = "8454000", v = "9.5") {
   return JSON.stringify({ metadata: { id }, data: [{ t, v, f }] });
 }
 
-function usgs(series = 1, value = "5.21", dateTime = "2026-11-30T05:00:00.000-05:00") {
+function usgs(count = 1, value: string | null = "5.21", unit = "ft") {
   return JSON.stringify({
-    value: {
-      timeSeries: Array.from({ length: series }, () => ({
-        sourceInfo: { siteCode: [{ value: "01646500" }] },
-        variable: {
-          variableCode: [{ value: "00065" }],
-          unit: { unitCode: "ft" },
-          noDataValue: -999999,
-        },
-        values: [{ value: [{ value, dateTime }] }],
-      })),
-    },
+    features: Array.from({ length: count }, () => ({
+      properties: {
+        monitoring_location_id: "USGS-01646500",
+        parameter_code: "00065",
+        unit_of_measure: unit,
+        value,
+        time: "2026-11-30T10:00:00+00:00",
+      },
+    })),
   });
 }
 
@@ -61,17 +59,28 @@ describe("publisher sources", () => {
   it.each([
     ["a stale reading", COOPS, "water temperature", coops("2026-11-30 09:00"), 409],
     ["a future reading", COOPS, "water temperature", coops("2026-11-30 11:00"), 409],
-    ["a flagged reading", COOPS, "water temperature", coops(undefined, "1,0,0"), 503],
-    ["another station's data", COOPS, "water temperature", coops(undefined, undefined, "1234567"), 503],
-    ["an empty value", COOPS, "water temperature", coops(undefined, undefined, undefined, ""), 503],
-    ["a publisher error document", COOPS, "water temperature", '{"error":{"message":"x"}}', 503],
-    ["ambiguous instruments", "USGS 01646500", "gage height", usgs(2), 503],
-    ["a no-data marker", "USGS 01646500", "gage height", usgs(1, "-999999"), 503],
+    ["a flagged reading", COOPS, "water temperature", coops(undefined, "1,0,0"), 404],
+    ["another station's data", COOPS, "water temperature", coops(undefined, undefined, "1234567"), 404],
+    ["an empty value", COOPS, "water temperature", coops(undefined, undefined, undefined, ""), 404],
+    ["a publisher error document", COOPS, "water temperature", '{"error":{"message":"x"}}', 404],
+    ["ambiguous instruments", "USGS 01646500", "gage height", usgs(2), 404],
+    ["an empty USGS value", "USGS 01646500", "gage height", usgs(1, null), 404],
+    ["an unknown USGS site", "USGS 01646500", "gage height", usgs(0), 404],
+    ["an unexpected unit", "USGS 01646500", "gage height", usgs(1, "5.21", "m"), 404],
     ["a metric it does not serve", COOPS, "humidity", coops(), 422],
     ["an inherited property name", COOPS, "constructor", coops(), 422],
     ["an unknown sensor", "robot-7", "temperature", coops(), 404],
   ])("refuses %s", async (_name, sensor, metric, text, status) => {
     await expect(sources(text).api.query(sensor, metric)).rejects.toMatchObject({ status });
+  });
+
+  it("separates a publisher outage from a missing reading", async () => {
+    await expect(
+      sources("", 500).api.query(COOPS, "water temperature"),
+    ).rejects.toMatchObject({ status: 503 });
+    await expect(
+      sources("", 404).api.query("NDBC 00000", "sea temperature"),
+    ).rejects.toMatchObject({ status: 404 });
   });
 
   it("does not let a sensor name change the requested URL", () => {

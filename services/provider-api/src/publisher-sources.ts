@@ -73,30 +73,26 @@ function coops(product: string, unit: string) {
 
 function usgs(parameter: string, unit: string) {
   return (station: string) => ({
-    url: `https://waterservices.usgs.gov/nwis/iv/?format=json&sites=${station}&parameterCd=${parameter}&siteStatus=all`,
+    url: `https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-continuous/items?f=json&monitoring_location_id=USGS-${station}&parameter_code=${parameter}`,
     parse: (text: string): Reading => {
-      const all = JSON.parse(text).value?.timeSeries;
-      const series = all?.[0];
+      const features = JSON.parse(text).features;
+      const reading = features?.[0]?.properties;
 
       // Several instruments for one quantity is ambiguous, so refuse.
       if (
-        all?.length !== 1 ||
-        series.values?.length !== 1 ||
-        series.sourceInfo?.siteCode?.[0]?.value !== station ||
-        series.variable?.variableCode?.[0]?.value !== parameter ||
-        series.variable?.unit?.unitCode !== unit
+        features?.length !== 1 ||
+        reading?.monitoring_location_id !== `USGS-${station}` ||
+        reading.parameter_code !== parameter ||
+        reading.unit_of_measure !== unit
       ) {
         throw new Error(MALFORMED);
       }
 
-      const point = series.values[0].value?.at(-1);
-      const value = finite(point?.value);
-
-      if (value === series.variable.noDataValue) {
-        throw new Error(MALFORMED);
-      }
-
-      return { value, unit, observedAt: instant(point.dateTime) };
+      return {
+        value: finite(reading.value),
+        unit,
+        observedAt: instant(reading.time),
+      };
     },
   });
 }
@@ -163,8 +159,8 @@ const SOURCES: Source[] = [
     maxAgeSeconds: 7_200,
     metrics: {
       "gage height": usgs("00065", "ft"),
-      discharge: usgs("00060", "ft3/s"),
-      "water temperature": usgs("00010", "deg C"),
+      discharge: usgs("00060", "ft^3/s"),
+      "water temperature": usgs("00010", "degC"),
     },
   },
 ];
@@ -225,7 +221,7 @@ export class PublisherSources {
       throw new ProviderError(
         503,
         "publisher_unavailable",
-        `${source.publisher} did not return a usable dated reading`,
+        `${source.publisher} could not be reached`,
       );
     }
 
@@ -264,7 +260,19 @@ export class PublisherSources {
     url: string;
     parse: (text: string) => Reading;
   }): Promise<Reading> {
-    return request.parse(await this.text(request.url));
+    const text = await this.text(request.url);
+
+    // The publisher answered but has no usable reading for this question. That
+    // is a 404. An unreachable publisher stays a 503.
+    try {
+      return request.parse(text);
+    } catch {
+      throw new ProviderError(
+        404,
+        "reading_not_available",
+        "The publisher has no usable dated reading for this sensor and metric",
+      );
+    }
   }
 
   /** Caches the publisher document, shared by every metric read from it. */
@@ -306,6 +314,14 @@ export class PublisherSources {
       headers: { "User-Agent": "latch-telemetry-provider" },
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
+
+    if ([400, 404].includes(response.status)) {
+      throw new ProviderError(
+        404,
+        "reading_not_available",
+        "The publisher does not know this sensor",
+      );
+    }
 
     if (!response.ok || !response.body) {
       throw new Error(`publisher answered HTTP ${response.status}`);

@@ -1,3 +1,5 @@
+import "../packages/core/src/network.js";
+
 import { writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { isAddress } from "viem";

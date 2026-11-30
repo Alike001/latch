@@ -3182,3 +3182,15 @@ publicly accessible upload for submission.
 - Use case #07 ran on Base Sepolia: jobs 490-492 completed, 493-494 rejected.
   No app-dev sign-in was used or bypassed. Keys: `~/.config/latch/acp-testnet`.
 - The Telegraph escrow is empty ($0) and needs the faucet before new paid runs.
+
+## 2026-11-30 Miner disqualification and recovery
+
+- `miner-status?miner=latch-telemetry` said disqualified after 404 answers.
+  Earlier notes that no ranking existed were wrong.
+- Fixed before requalifying: USGS source, 404 instead of 503 when a publisher
+  has no reading, and Node's 250 ms connect limit.
+- Recovery is `requalifyMiner(6159, "SENSOR_TELEMETRY_VERIFY_GENERAL")` from the
+  owner wallet on the Diamond. Do not use the dashboard Edit button: it issues a
+  new registration ID. Keep the YAML byte-identical.
+- Disclose the eight self-uploaded evaluation rows about our own sensor. Do not
+  claim epoch 53 or 76 ranks as independent quality.

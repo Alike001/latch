@@ -1,0 +1,158 @@
+{
+  "event": "latch_paid_recovery",
+  "network": "ethereum-sepolia-telegraph-testnet",
+  "simulated": {
+    "machine": true,
+    "telegraphPurchase": false
+  },
+  "startedAt": "2026-11-30T12:20:45.707Z",
+  "finishedAt": "2026-11-30T12:21:09.854Z",
+  "payer": "0x95dC03c1F3937341aEa4943fC5376085fDffBEba",
+  "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+  "providersInOrder": [
+    "7317701"
+  ],
+  "request": {
+    "sensor": "NOAA CO-OPS station 0000000",
+    "metric": "water temperature",
+    "acceptedUnits": [
+      "°C"
+    ],
+    "maxAgeSeconds": 1800,
+    "plausibleRange": {
+      "min": -5,
+      "max": 40
+    },
+    "requireIntegrity": false
+  },
+  "localReading": null,
+  "spendPolicy": {
+    "maxPerPurchaseUusdc": 10000,
+    "maxAttemptsPerCapability": 1,
+    "maxSessionSpendUusdc": 10000,
+    "authorized": true
+  },
+  "asks": [
+    {
+      "providerId": "7317701",
+      "startedAt": "2026-11-30T12:20:45.744Z",
+      "error": "Telegraph paid ask failed with HTTP 500: upstream call failed: status 503: {\"ok\":false,\"error\":{\"code\":\"publisher_unavailable\",\"message\":\"NOAA CO-OPS did not return a usable dated reading\"}}",
+      "wallClockMs": 24109
+    }
+  ],
+  "result": {
+    "task": {
+      "id": "task-1796041245707",
+      "machineId": "controller-cli",
+      "name": "Continue only with trusted water temperature",
+      "state": "HOLD",
+      "requiredTelemetry": [
+        {
+          "sensor": "NOAA CO-OPS station 0000000",
+          "metric": "water temperature"
+        }
+      ]
+    },
+    "localDecision": {
+      "accepted": false,
+      "checks": [
+        {
+          "key": "availability",
+          "ok": false,
+          "reason": "telemetry_unavailable"
+        }
+      ],
+      "action": "REBUY"
+    },
+    "acquisitionAttempted": true,
+    "attemptsUsed": 1,
+    "acquisitionErrors": [
+      "Telegraph paid ask failed with HTTP 500: upstream call failed: status 503: {\"ok\":false,\"error\":{\"code\":\"publisher_unavailable\",\"message\":\"NOAA CO-OPS did not return a usable dated reading\"}}"
+    ],
+    "purchases": [],
+    "providerDecisions": [
+      {
+        "accepted": false,
+        "checks": [
+          {
+            "key": "availability",
+            "ok": false,
+            "reason": "telemetry_unavailable"
+          }
+        ],
+        "action": "HOLD"
+      }
+    ],
+    "spendState": {
+      "authorized": true,
+      "spentUusdc": 0,
+      "reservedUusdc": 0,
+      "attemptsByCapability": {
+        "NOAA CO-OPS station 0000000::water temperature": 1
+      }
+    },
+    "spendBlock": {
+      "allowed": false,
+      "reason": "attempt_limit_exhausted"
+    },
+    "finalDecision": {
+      "accepted": false,
+      "checks": [
+        {
+          "key": "availability",
+          "ok": false,
+          "reason": "telemetry_unavailable"
+        }
+      ],
+      "action": "HOLD"
+    }
+  },
+  "ledgerBefore": {
+    "active_root": {
+      "balance": "330000",
+      "charged": "70000",
+      "credited": "0",
+      "cutoff": 1796031840,
+      "epoch_id": 85,
+      "seq": 85
+    },
+    "address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+    "available": "290000",
+    "balance": "330000",
+    "bond_holds": "0",
+    "charge_limit": "1000000000",
+    "charged": "70000",
+    "charged_this_block": "40000",
+    "credited": "0",
+    "deposited": "400000",
+    "request": {
+      "status": "none"
+    },
+    "unbilled": "40000",
+    "withdrawn": "0"
+  },
+  "ledgerAfter": {
+    "active_root": {
+      "balance": "330000",
+      "charged": "70000",
+      "credited": "0",
+      "cutoff": 1796031840,
+      "epoch_id": 85,
+      "seq": 85
+    },
+    "address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+    "available": "290000",
+    "balance": "330000",
+    "bond_holds": "0",
+    "charge_limit": "1000000000",
+    "charged": "70000",
+    "charged_this_block": "40000",
+    "credited": "0",
+    "deposited": "400000",
+    "request": {
+      "status": "none"
+    },
+    "unbilled": "40000",
+    "withdrawn": "0"
+  }
+}

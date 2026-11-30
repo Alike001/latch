@@ -1,3 +1,5 @@
+import "../packages/core/src/network.js";
+
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 import { homedir } from "node:os";

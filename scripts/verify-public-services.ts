@@ -1,3 +1,5 @@
+import "../packages/core/src/network.js";
+
 const DEFAULT_WEB_ORIGIN = "https://latch-control-room.onrender.com";
 const DEFAULT_PROVIDER_ORIGIN =
   "https://latch-telemetry-provider.onrender.com";

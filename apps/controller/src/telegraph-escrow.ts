@@ -372,9 +372,15 @@ export function createPinnedTelegraphEscrowAcquirer(
       const message = `Telegraph paid ask failed with HTTP ${paid.status}${reason ? `: ${String(reason).slice(0, 200)}` : ""}`;
 
       // Telegraph does not bill a failed ask, and such a reply has no receipt.
-      // A 5xx that is not the node's own JSON came from a proxy and proves
-      // nothing about billing.
-      if (receipt !== undefined || (paid.status >= 500 && !isNodeError)) {
+      // A 5xx that is not the node's own error came from a proxy and proves
+      // nothing about billing. Proxies can also answer in JSON, so only the
+      // node's documented 500 and 503 with an `error` text are trusted.
+      const isNodeFailure =
+        isNodeError &&
+        typeof paidBody.error === "string" &&
+        (paid.status === 500 || paid.status === 503);
+
+      if (receipt !== undefined || (paid.status >= 500 && !isNodeFailure)) {
         throw new PaymentNotReleasedError(message, {
           chargedUusdc: billedUusdc(paidBody, receipt, priceUusdc),
           certainty: receipt !== undefined ? "charged" : "uncertain",

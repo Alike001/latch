@@ -1,3 +1,5 @@
+import "../packages/core/src/network.js";
+
 import { readFileSync, statSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
