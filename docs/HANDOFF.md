@@ -3115,3 +3115,19 @@ registry. Ask Virtuals DevRel or the Telegraph administrator for the supported
 public testnet flow or authorized access. Keep the existing standard-environment
 identities separate. No testnet agent, job, escrow or new Telegraph payment was
 created by this check.
+
+On 2026-11-30, the Mission 11 Apps/Miner demo was recorded as a 3:07 narrated
+MP4 with embedded captions at
+`/home/ali/Desktop/Latch-Hackathon-Demo-Prepared.mp4`; a separate SRT is at
+`/home/ali/Desktop/Latch-Hackathon-Demo.srt`. It shows safe simulation
+`CONTINUE`, preserved real Sepolia payment evidence, spend-revoked `HOLD`, the
+active Miner and live Provider responses. Recording made no new paid request.
+GitHub's evidence page failed during capture, so that portion was replaced
+with the same public-safe summary from its raw GitHub URL. The voice is locally
+synthetic narration. The opening and closing use a local preview of a factual
+landing-page copy fix in commit `53de26e`: no stale `77 / 77` count and no
+misleading `INDEPENDENT CHECK` label. The public Render landing page still has
+the old wording until the change is deployed. The video has not been uploaded
+or published, and local `main` has not been pushed; obtain the owner's approval
+before pushing because the session explicitly prohibited an unauthorized push.
+Keep the independent-tester request separate from local tests.
