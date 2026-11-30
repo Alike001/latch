@@ -3131,3 +3131,15 @@ the old wording until the change is deployed. The video has not been uploaded
 or published, and local `main` has not been pushed; obtain the owner's approval
 before pushing because the session explicitly prohibited an unauthorized push.
 Keep the independent-tester request separate from local tests.
+
+Later on 2026-11-30, the owner approved pushing local `main`. Commits through
+`6186505` reached `origin/main`; the corrected landing-page copy is live on
+Render. The first CI run failed because the new optional Virtuals SDK brought
+upstream dependency advisories. Commit `6186505` scoped the blocking audit to
+core dependencies, pinned the patched `ws` version in the optional SDK tree,
+and documented the remaining upstream ACP advisories. CI passed on that commit;
+local typecheck, 100 tests and seven fixtures passed, and `npm run verify:public`
+passed all five read-only app/Provider checks after Render finished deploying.
+The prepared video matches the deployed landing page. It still needs owner
+review and upload to obtain a public submission URL. The independent tester
+remains outstanding, and Virtuals #07 has no completed funded job.

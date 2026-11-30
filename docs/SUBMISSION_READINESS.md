@@ -23,12 +23,12 @@ Deadline: **2026-12-01 23:59 UTC**.
 ## Track readiness
 
 The prepared video records the deployed control room and Provider, plus the
-preserved public Telegraph receipt. Its opening and closing use the locally
-corrected landing-page copy from commit `53de26e`. That copy is **not yet
-deployed**: the public landing page still says `77 / 77` and labels local tests
-an `INDEPENDENT CHECK`. Review and deploy the copy fix before publishing the
-prepared video as the current public walkthrough. No paid request was made for
-the recording, and no video upload or Git push has occurred.
+preserved public Telegraph receipt. Its opening and closing show the corrected
+landing-page copy from commit `53de26e`, now deployed to Render. On 2026-11-30,
+the public page showed `LOCAL VERIFICATION`, GitHub CI passed for commit
+`6186505`, and the read-only public app/Provider verification passed. Review
+and upload the prepared video to obtain a public submission URL. No paid
+request was made for the recording; no video upload has occurred.
 
 Reliability refresh on 2026-11-28: `npm run verify:independent` passed 91 tests,
 typecheck and all seven fixtures. The new read-only `npm run verify:public`
