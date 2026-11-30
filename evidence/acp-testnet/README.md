@@ -32,6 +32,10 @@ buyer reads offering → createJob (requirement on-chain) → seller setBudget
 The buyer takes the purchase record from Telegraph's node, not from the seller,
 and requires it to be newer than the funding transaction.
 
+Telegraph's ranked route chose Provider 7612 for jobs 490 and 491. For job 492
+the ranked ask failed on the network before payment, and the seller failed over
+to Provider 7317615.
+
 ## Economics per completed job (test units)
 
 Buyer pays 0.05 and gets back a 0.0025 evaluator fee. Seller receives 0.047 and
