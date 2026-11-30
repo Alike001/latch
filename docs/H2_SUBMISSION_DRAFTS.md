@@ -41,14 +41,15 @@ controller checks its spending authority, buys replacement telemetry through
 Telegraph, validates sensor identity, metric, unit, value, timestamp, freshness
 and plausibility, then chooses `CONTINUE`, `REBUY`, `HOLD` or `ESCALATE`.
 
-The working Sepolia testnet run started with unavailable local telemetry,
-autonomously purchased `cold-zone-b-temp` temperature telemetry from pinned
-Telegraph Engine provider `7317701` for `10000` uUSDC, recorded `42608` ms
-latency and an escrow receipt, passed the Evidence Gate and returned the machine
-task to `RUNNING` with decision `CONTINUE`. Failure paths are equally visible:
-network failure ends at `HOLD`, Provider retries are bounded, revoked spending
-prevents acquisition, and stale, wrong-unit or integrity-failed readings are
-rejected.
+On 2026-11-30 six recorded runs went through the session spend authority, buying
+real NOAA and USGS readings from Providers Latch does not operate. In run 06
+Latch paid Provider 302, rejected its undated "10 °C - approximate" answer,
+re-bought from Provider 7317615, accepted 9.5 °C at 09:12 UTC (matching NOAA),
+and returned CONTINUE for $0.02 test USDC in 13 seconds. Other runs end at HOLD
+after an unbilled Provider failure, ESCALATE on a stale reading, and HOLD with
+spending revoked. Reviewers can run any sensor, metric and Provider with
+`npm run recover`. An earlier run on 2026-11-22 bought from Latch's own Provider
+under a price ceiling only.
 
 The cold-chain machine and sensor are clearly labelled simulations. Telegraph
 registration, routing, payment, signal and receipt evidence are real testnet
@@ -73,17 +74,16 @@ controller does not own or directly integrate.
 Today an integrator either builds every bilateral sensor integration, pauses for
 manual verification, or trusts a plausible response. Latch provides a uniform
 paid recovery path with explicit cost, bounded retries and field-level evidence
-checks. The demonstrated testnet purchase cost $0.01; the observed end-to-end
-latency was 42.608 seconds. No production speed or customer-savings claim is
-made.
+checks. Observed on testnet: $0.01 and 4-9 seconds per answered ask from Providers
+outside this project. No customer-savings claim is made.
 
 #### 3. What does it do today?
 
 It detects missing or invalid telemetry, enforces spend authorization and caps,
-makes a pinned Telegraph escrow purchase, validates the canonical response and
-changes the task decision. A real testnet run preserved the Intent, provider,
-cost, latency, signal ID, escrow receipt and final `CONTINUE` outcome. The safe
-reviewer deployment reproduces the policy and failure paths without spending.
+makes Telegraph escrow purchases, validates each answer and re-buys from a
+different Provider when one fails. Six recorded runs preserve inputs, raw
+answers, cost, latency, signals and receipts. Total spent: $0.06 test USDC. The
+safe reviewer deployment reproduces the policy and failure paths without spending.
 
 #### 4. Why would someone adopt it?
 
@@ -96,7 +96,7 @@ security/safety review.
 #### 5. How can someone try it?
 
 Open the reviewer control room or clone the public repository and run
-`npm install`, `npm run verify:independent`, then `npm run start:web`. The
+`npm ci`, `npm run verify:independent`, then `npm run start:web`. The
 independent-testing guide covers missing, stale, wrong-unit, corrupt-integrity,
 Provider-outage and revoked-spend scenarios. `Alike001` maintains the project.
 
@@ -104,8 +104,8 @@ Provider-outage and revoked-spend scenarios. `Alike001` maintains the project.
 
 - Runbook: `docs/SUBMISSION_RUNBOOK.md`
 - Independent testing: `docs/INDEPENDENT_TESTING.md`
-- Paid success evidence:
-  `evidence/stage7-paid-recovery-summary.json`
+- Paid runs, raw answers and receipts: `evidence/paid-runs/README.md`
+- First paid run: `evidence/stage7-paid-recovery-summary.json`
 - Phase 2 checkpoint: `evidence/phase2-submission-lock.json`
 - Telegraph signal:
   `https://devnode.telegraphprotocol.com/engine/v1/signal/0xf44ccf4f86719dbd2621d782581e7316be90c56e44b967694b04937f53ae057b`
@@ -118,11 +118,12 @@ Provider-outage and revoked-spend scenarios. `Alike001` maintains the project.
 
 - Testnet, not production or paid customer usage.
 - No independent adoption is claimed until a third-party report exists.
-- Machine and sensor are simulated.
+- The machine is simulated. Latch's own Provider sensor is simulated; the
+  2026-11-30 readings are real.
 - The canonical paid response did not expose the simulator signature, so the
   paid run records `integrity_not_required` rather than claiming cryptographic
   verification it could not perform.
-- The observed 42.608-second latency is evidence from one successful paid run,
+- Latencies come from a handful of runs; the 2026-11-22 run took 42.608 seconds,
   not a service-level benchmark.
 
 ## Entry 2 — Miners / Providers

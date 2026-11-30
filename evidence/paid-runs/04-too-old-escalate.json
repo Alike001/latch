@@ -1,0 +1,229 @@
+{
+  "event": "latch_paid_recovery",
+  "network": "ethereum-sepolia-telegraph-testnet",
+  "simulated": {
+    "machine": true,
+    "telegraphPurchase": false
+  },
+  "startedAt": "2026-11-30T09:20:35.709Z",
+  "finishedAt": "2026-11-30T09:20:41.958Z",
+  "payer": "0x95dC03c1F3937341aEa4943fC5376085fDffBEba",
+  "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+  "providersInOrder": [
+    "7317615"
+  ],
+  "request": {
+    "sensor": "NOAA NDBC station 44013",
+    "metric": "sea temperature",
+    "acceptedUnits": [
+      "°C"
+    ],
+    "maxAgeSeconds": 60,
+    "plausibleRange": {
+      "min": -5,
+      "max": 40
+    },
+    "requireIntegrity": false
+  },
+  "localReading": null,
+  "spendPolicy": {
+    "maxPerPurchaseUusdc": 10000,
+    "maxAttemptsPerCapability": 1,
+    "maxSessionSpendUusdc": 10000,
+    "authorized": true
+  },
+  "asks": [
+    {
+      "providerId": "7317615",
+      "startedAt": "2026-11-30T09:20:35.735Z",
+      "reading": {
+        "sensor": "NOAA NDBC station 44013",
+        "metric": "sea temperature",
+        "value": 10.7,
+        "unit": "°C",
+        "observedAt": "2026-11-30T08:30:00.000Z",
+        "source": "telegraph:7317615"
+      },
+      "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xe0c3bd3b2de380c9beca6a2d75e7ed192e7f45c21464088c8ead3eac90c1e065",
+      "wallClockMs": 6220
+    }
+  ],
+  "result": {
+    "task": {
+      "id": "task-1796030435709",
+      "machineId": "controller-cli",
+      "name": "Continue only with trusted sea temperature",
+      "state": "ESCALATED",
+      "requiredTelemetry": [
+        {
+          "sensor": "NOAA NDBC station 44013",
+          "metric": "sea temperature"
+        }
+      ]
+    },
+    "localDecision": {
+      "accepted": false,
+      "checks": [
+        {
+          "key": "availability",
+          "ok": false,
+          "reason": "telemetry_unavailable"
+        }
+      ],
+      "action": "REBUY"
+    },
+    "acquisitionAttempted": true,
+    "attemptsUsed": 1,
+    "acquisitionErrors": [],
+    "purchases": [
+      {
+        "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+        "providerId": "7317615",
+        "priceUusdc": 10000,
+        "latencyMs": 179,
+        "signalId": "0xe0c3bd3b2de380c9beca6a2d75e7ed192e7f45c21464088c8ead3eac90c1e065",
+        "paymentRail": "escrow",
+        "paymentReceipt": {
+          "receipt_hash": "0xafa1295538c8465984256163daeb9057ee1822763ff32d91c80470aec0408721",
+          "rail": "escrow",
+          "payer": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+          "miner": "6040",
+          "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 85,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1796030441
+        },
+        "purchasedAt": "2026-11-30T09:20:38.846Z"
+      }
+    ],
+    "providerDecisions": [
+      {
+        "accepted": false,
+        "checks": [
+          {
+            "key": "availability",
+            "ok": true
+          },
+          {
+            "key": "sensor",
+            "ok": true
+          },
+          {
+            "key": "metric",
+            "ok": true
+          },
+          {
+            "key": "unit",
+            "ok": true
+          },
+          {
+            "key": "value",
+            "ok": true
+          },
+          {
+            "key": "future_timestamp",
+            "ok": true
+          },
+          {
+            "key": "freshness",
+            "ok": false,
+            "reason": "telemetry_stale"
+          },
+          {
+            "key": "plausibility",
+            "ok": true
+          },
+          {
+            "key": "integrity",
+            "ok": true,
+            "reason": "integrity_not_required"
+          }
+        ],
+        "action": "ESCALATE"
+      }
+    ],
+    "spendState": {
+      "authorized": true,
+      "spentUusdc": 10000,
+      "reservedUusdc": 0,
+      "attemptsByCapability": {
+        "NOAA NDBC station 44013::sea temperature": 1
+      }
+    },
+    "spendBlock": {
+      "allowed": false,
+      "reason": "attempt_limit_exhausted"
+    },
+    "finalDecision": {
+      "accepted": false,
+      "checks": [
+        {
+          "key": "availability",
+          "ok": true
+        },
+        {
+          "key": "sensor",
+          "ok": true
+        },
+        {
+          "key": "metric",
+          "ok": true
+        },
+        {
+          "key": "unit",
+          "ok": true
+        },
+        {
+          "key": "value",
+          "ok": true
+        },
+        {
+          "key": "future_timestamp",
+          "ok": true
+        },
+        {
+          "key": "freshness",
+          "ok": false,
+          "reason": "telemetry_stale"
+        },
+        {
+          "key": "plausibility",
+          "ok": true
+        },
+        {
+          "key": "integrity",
+          "ok": true,
+          "reason": "integrity_not_required"
+        }
+      ],
+      "action": "ESCALATE"
+    }
+  },
+  "ledgerBefore": null,
+  "ledgerAfter": {
+    "active_root": {
+      "balance": "90000",
+      "charged": "10000",
+      "credited": "0",
+      "cutoff": 1796021028,
+      "epoch_id": 84,
+      "seq": 84
+    },
+    "address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+    "available": "50000",
+    "balance": "90000",
+    "bond_holds": "0",
+    "charge_limit": "1000000000",
+    "charged": "10000",
+    "charged_this_block": "40000",
+    "credited": "0",
+    "deposited": "100000",
+    "request": {
+      "status": "none"
+    },
+    "unbilled": "40000",
+    "withdrawn": "0"
+  }
+}

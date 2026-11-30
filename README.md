@@ -1,164 +1,126 @@
 # Latch
 
-**Trusted signals before machines move.**
+**A machine can buy a missing reading. Latch decides whether to trust it.**
 
-Latch is a software-only machine intelligence recovery layer being built for **Telegraph / Anjoman Season II — Mission 11: Autonomous Systems, Route 2 (Machines trade telemetry)**.
+Latch is a recovery layer for autonomous machines. When a required reading is
+missing or stale, the controller buys a replacement through
+[Telegraph](https://anjoman.ai/docs) within a fixed budget, checks the answer
+field by field, and then decides: **CONTINUE**, **REBUY** from a different
+Provider, **HOLD**, or **ESCALATE**.
 
-When an autonomous controller lacks a trusted operational reading, Latch buys the missing telemetry through Telegraph, validates the returned evidence, and then decides whether the machine should **CONTINUE, REBUY, HOLD, or ESCALATE**.
+Built for Telegraph Season II,
+[Mission 11: Autonomous Systems](https://github.com/telegraphprotocol/bounties/issues/199),
+Route 2 (machines trade telemetry). This is a hackathon entry competing for
+prizes.
 
-## One real operator pain
+- **Try it:** [latch-control-room.onrender.com/control-room](https://latch-control-room.onrender.com/control-room) (free, no wallet; the first load can take a minute)
+- **Evidence:** [six recorded runs, with receipts and raw answers](evidence/paid-runs/README.md)
+- **Tracks:** Apps & Agents, and Miners / Providers (registration `6159`)
 
-Imagine a cold-chain operator moving frozen medicine through a warehouse run by
-another company. The autonomous cart reaches a zone where the temperature feed
-it needs is unavailable or stale. Today the operator has three bad choices:
+## Proof that checking matters
 
-1. continue and risk moving the shipment through an unsafe environment;
-2. stop the workflow and wait for a person to investigate; or
-3. build and maintain a custom integration for every warehouse, sensor vendor
-   and data owner the fleet may encounter.
+On 2026-11-30 Latch paid Provider 302 for the water temperature at NOAA station
+8454000. The [paid answer](https://devnode.telegraphprotocol.com/engine/v1/signal/0x2075065bbd0c212b31a02fb7c64d9ac48a08017ec9045fdcd6f735d2d8ad7937)
+was "10 °C - approximate current water temperature", with no observation time.
 
-Latch gives the controller a fourth option. Within an operator-approved budget,
-it buys the missing reading through Telegraph, checks the sensor identity,
-metric, unit, value, observation time, freshness, plausible range and integrity,
-then records one explicit decision:
+Latch rejected it and bought again from a different operator. That
+[answer](https://devnode.telegraphprotocol.com/engine/v1/signal/0x6fe498f68a7fa7405d049ebc74d16beccf67cccd9637d47930f7592b64a47f24)
+was 9.5 °C at 09:12 UTC, exactly what NOAA reports. The task continued. Both
+purchases cost $0.02 in test USDC and took 13 seconds.
 
-- **CONTINUE** when the evidence is trustworthy;
-- **REBUY** when policy permits another attempt;
-- **HOLD** when the evidence or spending authority is insufficient; or
-- **ESCALATE** when a human must take over.
+HTTP 200 and a payment receipt are not permission for a machine to act.
 
-The customer is not paying to read its own sensor. The value appears when a
-machine crosses an operator, vendor or site boundary and needs intelligence it
-does not already own or directly integrate.
+## Who it is for
 
-## Why Latch exists
+Operators of fleets that cross sites, vendors or owners. A cart moving frozen
+medicine through someone else's warehouse may need a temperature it has no
+sensor for. Today it continues blind, stops for a human, or needs a custom
+integration with every site. Latch adds a fourth option with a known price and
+an explicit decision.
 
-While validating Telegraph's live telemetry market, we independently checked USGS station `01646500`.
+## Try it without a wallet
 
-Ground truth at the test time:
-
-- Metric: gage height
-- Value: **2.70 ft**
-- Observed: `2026-11-21T05:50:00-05:00`
-
-A paid request to the top-ranked telemetry Provider returned **10.2** and did not provide usable sensor identity, unit, or observation timestamp. A specialist USGS Provider (`sen-usgs`, miner `170064`) was active/scored but returned HTTP 503 through a pinned Engine Ask before payment.
-
-Latch is built around the principle that **HTTP 200 is not permission for a machine to act**.
-
-## Product flow
-
-```text
-Machine task
-→ required telemetry unavailable/stale
-→ check spending authority
-→ paid Telegraph request
-→ Provider response
-→ Evidence Gate
-→ CONTINUE / REBUY / HOLD / ESCALATE
-→ preserve cost, latency, receipt and decision evidence
-```
-
-## Qualifying contributions
-
-Latch currently has two distinct working contributions from one system:
-
-- **Apps & Agents:** the autonomous recovery buyer;
-- **Miners / Providers:** the canonical telemetry Provider, registration `6159`
-  / Engine provider `7317701`.
-
-Evaluator research and failure evidence are preserved, but the rejected 9/15
-adapter is not presented as a qualifying submission.
-
-## Commercial extension in progress
-
-Latch is officially taking on **Commercial Use Case #07 — Virtuals: Telegraph
-Intelligence Marketplace for ACP**. The intended flow reuses Latch rather than
-creating another app:
-
-```text
-Virtuals ACP client creates a verified-telemetry job
-→ ACP escrow funds the job
-→ Latch purchases specialist intelligence through Telegraph
-→ Latch runs the Evidence Gate
-→ ACP deliverable returns the result + Telegraph receipt + decision evidence
-→ client completes or rejects the job
-```
-
-The strict job contract and fail-closed Virtuals ACP lifecycle preparation are
-implemented and covered by the repository test suite. The buyer, seller and
-`$0.01` `verifiedTelemetry` offering are registered as pre-graduated EconomyOS
-agents. A qualifying demonstration still requires the currently supported
-restricted-signer path, a funded job and a completed result alongside the
-existing real Telegraph testnet evidence. The adapter refuses to guess a chain
-or manufacture success when either payment or evidence is missing.
-
-## Safety boundary
-
-Latch does **not** replace collision avoidance, emergency stop, certified functional safety, or other local machine-safety systems. Telegraph intelligence is used for operational task continuation and recovery.
-
-## Try Latch safely
-
-Public reviewer preview: **[latch-control-room.onrender.com](https://latch-control-room.onrender.com)**
-
-The preview runs on Render's free tier. It sleeps after 15 minutes without
-inbound traffic and can take about one minute to wake on the next request.
-Because preview sessions are held in memory, a sleep, restart, or redeploy
-resets the current browser scenario. This deployment is for reproducible
-review and does not enable live Telegraph spending or contain wallet secrets.
-
-Independent developers can run the complete failure lab without a wallet,
-private key, API key, or testnet funds:
+Needs Node.js 20 or newer.
 
 ```bash
-npm install
+git clone https://github.com/Alike001/latch.git
+cd latch
+npm ci
 npm run verify:independent
 npm run start:web
 ```
 
-Maintainers can also run a read-only production smoke check. It verifies the
-public UI, Provider health, canonical fresh telemetry and the private-sensor
-refusal boundary without initiating a Telegraph purchase:
+Open `http://127.0.0.1:4173/control-room`. Break a signal and run a recovery, or
+paste your own policy and response under **Judge any response**. This mode
+cannot spend anything.
+
+## Run it on your own input
+
+Without `--pay` this only asks for a quote. Nothing is signed or spent.
 
 ```bash
-npm run verify:public
+npm run recover -- --sensor="NOAA CO-OPS station 8454000" \
+  --metric="water temperature" --unit="°C" --range=-5:40 --max-age=1800 \
+  --miner=302 --miner=7317615
 ```
 
-Open `http://127.0.0.1:4173/control-room`. The default mode cannot spend real
-or testnet funds and never fabricates a Telegraph receipt. Follow the
-[independent testing guide](docs/INDEPENDENT_TESTING.md) to reproduce missing,
-stale, wrong-unit, corrupted-integrity, Provider-outage, and revoked-spend
-scenarios, then submit an **Independent test report** through GitHub Issues.
+Each `--miner` is asked once, in order. To buy for real on testnet:
 
-### How to become the independent tester
+1. `npm run wallet:create` makes a new test-only wallet and prints its address.
+2. Fund that address with Sepolia ETH and test USDC, then deposit the USDC:
+   [Telegraph's escrow guide](https://anjoman.ai/docs/using/escrow-inference#step-1-fund-your-escrow).
+3. Run the command again with `--pay`, and `--out=my-run.json` to keep the record.
 
-You do not need to know the project team. Open
-[independent tester request #17](https://github.com/Alike001/latch/issues/17),
-follow the linked guide from a fresh clone, and file an **Independent test
-report** using the repository issue form. Report failures and confusing steps
-honestly; a failed reproduction is useful evidence. Do not use live-payment mode
-or include secrets.
+**Cost:** $0.01 test USDC per answered ask. The default cap is $0.01 per listed
+Provider; set your own with `--cap` (in uUSDC).
 
-## Continuity
+**To see it fail closed:** add `--pay --revoked` (nothing is asked or signed), or
+`--max-age=1` to reject a real reading as stale.
 
-**AI agents and future chats must read `AGENTS.md` first, then `docs/HANDOFF.md` before changing scope or implementation.**
+| Problem | Meaning |
+| --- | --- |
+| `insufficient escrow` | Deposit test USDC. You were not charged. |
+| `no_compatible_miner` | That Provider cannot answer this request. Choose another. |
+| `sensor_mismatch` | Use the exact sensor name that Provider returns. |
+| `Payment outcome unknown` | The connection dropped after signing, so Latch counts it as spent. Check your balance at `/v1/ledger/account/<address>`. |
 
-The project is already committed to Mission 11 Route 2. Do not restart idea selection unless a documented hard blocker invalidates the current plan.
+## How it works
 
-## Current stage
+```text
+reading missing or untrusted
+→ spending allowed? (revocation, price ceiling, attempts, session cap)
+→ paid Telegraph request to one Provider
+→ Evidence Gate: sensor, metric, unit, value, time, freshness, plausible range
+→ CONTINUE / REBUY from the next Provider / HOLD / ESCALATE
+→ record of cost, latency, receipt, signal and decision
+```
 
-Mission 11 claim: **recorded** under `@Alike001`.
+Money is counted as spent unless Telegraph's answer shows it was not billed. A
+dropped connection after signing counts against the cap. The controller never
+resends a signed payment.
 
-Current build stage: **Apps & Agents paid autonomous recovery and the live
-Miner/Provider are working and locked for submission verification**.
+- `apps/controller`: spend authority, Telegraph payment, failover
+- `packages/core`: Evidence Gate and contracts
+- `apps/web`: control room
+- `services/provider-api`, `miner`: the registered Provider
 
-Paid proof: `SENSOR_TELEMETRY_VERIFY_GENERAL` → `cold-zone-b-temp` / `temperature` returned **-18.4 C** with all canonical fields accepted at a cost of **$0.01**.
+## Honest limits
 
-Evaluator status: registration `243` passed its public runtime but ordered only
-9/15 public pairs correctly, below the 70% floor. It was rejected and safely
-deregistered. Latch does not currently claim a qualifying Evaluator entry.
+- Testnet only. No production customers, revenue or independent adoption is claimed.
+- The machine is simulated. Latch's own Provider `7317701` sells a simulated sensor.
+- The purchases above are from Providers Latch does not operate, but were made by this project.
+- Telegraph's answer for this Intent carries no signature, so paid readings are not checked for cryptographic integrity.
+- Latch supports operational decisions. It does not replace emergency stop, collision avoidance or certified safety systems.
+- An evaluator adapter was tried, scored 9/15 and was withdrawn. It is not part of the entry.
 
-Next: **Complete the real Virtuals ACP integration without delaying the working
-Apps and Miner entries.** The public-safe reviewer path remains documented in
-the [submission verification runbook](docs/SUBMISSION_RUNBOOK.md), and the
-commercial-extension boundary is recorded in
-[`docs/COMMERCIAL_USE_CASE_STRATEGY.md`](docs/COMMERCIAL_USE_CASE_STRATEGY.md).
+## Help test it
+
+Follow the [independent testing guide](docs/INDEPENDENT_TESTING.md) and report
+what happened on [issue #17](https://github.com/Alike001/latch/issues/17).
+Failures and confusing steps are useful. To build something on the same network,
+start with the [Telegraph bounties](https://github.com/telegraphprotocol/bounties).
+
+Reviewer steps: [submission runbook](docs/SUBMISSION_RUNBOOK.md). Contributors
+and coding agents: read [AGENTS.md](AGENTS.md) first.
+
+MIT licensed. Maintained by [@Alike001](https://github.com/Alike001).

@@ -57,6 +57,13 @@ the purchase for a screenshot. It records:
 - escrow receipt hash and signal ID;
 - failed local evidence → paid purchase → Evidence Gate → `CONTINUE`.
 
+### New input
+
+`npm run recover` takes any sensor, metric, unit, range, age limit and ordered
+Provider list. Without `--pay` it only requests quotes. Setup, cost, failure
+examples and troubleshooting are in the README. In the hosted control room,
+**Judge any response** runs the Evidence Gate on a pasted policy and response.
+
 ## 3. Verify Miner / Provider live state
 
 Read the registration and public service without payment:

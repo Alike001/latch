@@ -47,3 +47,8 @@ Administrator guidance prioritizes reusable Apps & Agents work and the Tencent,
 ByteDance and Virtuals opportunities. Finish Latch first. The strongest adjacent
 candidate is Virtuals — Telegraph Intelligence Marketplace for ACP, but it may
 only be claimed after availability is confirmed and a real ACP integration works.
+
+## D014 — Payment accounting and cross-Provider REBUY
+A failure after a signed ask counts as spent unless Telegraph's answer shows it
+was not billed. REBUY asks the next configured Provider and never the same one
+twice. Live mode in the control room may listen on localhost only.

@@ -1,5 +1,9 @@
 # Stage 7 — Live paid Telegraph acquisition
 
+> Historical. This command predates the Stage 8 spend authority: it enforces
+> only a $0.01 price ceiling for one ask. Use `npm run recover`, documented in
+> the README, for new purchases.
+
 This stage connects the autonomous Latch controller to Telegraph's escrow-paid
 Engine path.
 

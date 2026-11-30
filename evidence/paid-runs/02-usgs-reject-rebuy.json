@@ -1,0 +1,242 @@
+{
+  "event": "latch_paid_recovery",
+  "network": "ethereum-sepolia-telegraph-testnet",
+  "simulated": {
+    "machine": true,
+    "telegraphPurchase": false
+  },
+  "startedAt": "2026-11-30T09:19:49.213Z",
+  "finishedAt": "2026-11-30T09:20:20.868Z",
+  "payer": "0x95dC03c1F3937341aEa4943fC5376085fDffBEba",
+  "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+  "providersInOrder": [
+    "302",
+    "7317615"
+  ],
+  "request": {
+    "sensor": "USGS site 01646500",
+    "metric": "gage height",
+    "acceptedUnits": [
+      "ft"
+    ],
+    "maxAgeSeconds": 7200,
+    "plausibleRange": {
+      "min": 0,
+      "max": 30
+    },
+    "requireIntegrity": false
+  },
+  "localReading": null,
+  "spendPolicy": {
+    "maxPerPurchaseUusdc": 10000,
+    "maxAttemptsPerCapability": 2,
+    "maxSessionSpendUusdc": 20000,
+    "authorized": true
+  },
+  "asks": [
+    {
+      "providerId": "302",
+      "startedAt": "2026-11-30T09:19:49.257Z",
+      "reading": {
+        "sensor": "USGS site 01646500",
+        "metric": "gage height",
+        "value": null,
+        "unit": "ft",
+        "observedAt": "10 ft",
+        "source": "telegraph:302"
+      },
+      "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x189b28486092aa670031f677673b64bca0a73defd34bdd394eea9acd37f9e71c",
+      "wallClockMs": 6016
+    },
+    {
+      "providerId": "7317615",
+      "startedAt": "2026-11-30T09:19:55.275Z",
+      "error": "Telegraph paid ask failed with HTTP 500: miner error false [source_unavailable_or_invalid]: Insufficient information. The public sensor source could not be reached.",
+      "wallClockMs": 25584
+    }
+  ],
+  "result": {
+    "task": {
+      "id": "task-1796030389213",
+      "machineId": "controller-cli",
+      "name": "Continue only with trusted gage height",
+      "state": "HOLD",
+      "requiredTelemetry": [
+        {
+          "sensor": "USGS site 01646500",
+          "metric": "gage height"
+        }
+      ]
+    },
+    "localDecision": {
+      "accepted": false,
+      "checks": [
+        {
+          "key": "availability",
+          "ok": false,
+          "reason": "telemetry_unavailable"
+        }
+      ],
+      "action": "REBUY"
+    },
+    "acquisitionAttempted": true,
+    "attemptsUsed": 2,
+    "acquisitionErrors": [
+      "Telegraph paid ask failed with HTTP 500: miner error false [source_unavailable_or_invalid]: Insufficient information. The public sensor source could not be reached."
+    ],
+    "purchases": [
+      {
+        "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+        "providerId": "302",
+        "priceUusdc": 10000,
+        "latencyMs": 1237,
+        "signalId": "0x189b28486092aa670031f677673b64bca0a73defd34bdd394eea9acd37f9e71c",
+        "paymentRail": "escrow",
+        "paymentReceipt": {
+          "receipt_hash": "0x5a34a8685c194793385875a720f018fd79f45417aa8b913138c6519e418b060d",
+          "rail": "escrow",
+          "payer": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+          "miner": "6204",
+          "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 85,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1796030394
+        },
+        "purchasedAt": "2026-11-30T09:19:53.208Z"
+      }
+    ],
+    "providerDecisions": [
+      {
+        "accepted": false,
+        "checks": [
+          {
+            "key": "availability",
+            "ok": true
+          },
+          {
+            "key": "sensor",
+            "ok": true
+          },
+          {
+            "key": "metric",
+            "ok": true
+          },
+          {
+            "key": "unit",
+            "ok": true
+          },
+          {
+            "key": "value",
+            "ok": false,
+            "reason": "value_not_finite_number"
+          },
+          {
+            "key": "future_timestamp",
+            "ok": false,
+            "reason": "observed_at_invalid"
+          },
+          {
+            "key": "freshness",
+            "ok": false,
+            "reason": "observed_at_invalid"
+          },
+          {
+            "key": "plausibility",
+            "ok": false,
+            "reason": "value_not_finite_number"
+          },
+          {
+            "key": "integrity",
+            "ok": true,
+            "reason": "integrity_not_required"
+          }
+        ],
+        "action": "REBUY"
+      },
+      {
+        "accepted": false,
+        "checks": [
+          {
+            "key": "availability",
+            "ok": false,
+            "reason": "telemetry_unavailable"
+          }
+        ],
+        "action": "HOLD"
+      }
+    ],
+    "spendState": {
+      "authorized": true,
+      "spentUusdc": 10000,
+      "reservedUusdc": 0,
+      "attemptsByCapability": {
+        "USGS site 01646500::gage height": 2
+      }
+    },
+    "spendBlock": {
+      "allowed": false,
+      "reason": "attempt_limit_exhausted"
+    },
+    "finalDecision": {
+      "accepted": false,
+      "checks": [
+        {
+          "key": "availability",
+          "ok": false,
+          "reason": "telemetry_unavailable"
+        }
+      ],
+      "action": "HOLD"
+    }
+  },
+  "ledgerBefore": {
+    "active_root": {
+      "balance": "90000",
+      "charged": "10000",
+      "credited": "0",
+      "cutoff": 1796021028,
+      "epoch_id": 84,
+      "seq": 84
+    },
+    "address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+    "available": "80000",
+    "balance": "90000",
+    "bond_holds": "0",
+    "charge_limit": "1000000000",
+    "charged": "10000",
+    "charged_this_block": "10000",
+    "credited": "0",
+    "deposited": "100000",
+    "request": {
+      "status": "none"
+    },
+    "unbilled": "10000",
+    "withdrawn": "0"
+  },
+  "ledgerAfter": {
+    "active_root": {
+      "balance": "90000",
+      "charged": "10000",
+      "credited": "0",
+      "cutoff": 1796021028,
+      "epoch_id": 84,
+      "seq": 84
+    },
+    "address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+    "available": "70000",
+    "balance": "90000",
+    "bond_holds": "0",
+    "charge_limit": "1000000000",
+    "charged": "10000",
+    "charged_this_block": "20000",
+    "credited": "0",
+    "deposited": "100000",
+    "request": {
+      "status": "none"
+    },
+    "unbilled": "20000",
+    "withdrawn": "0"
+  }
+}

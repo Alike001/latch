@@ -3154,3 +3154,18 @@ owner asked to leave Virtuals out of this video pending the administrator's
 reply, so no Virtuals segment was added. The earlier prepared MP4 remains a
 draft. The current video is local only and still needs owner review and a
 publicly accessible upload for submission.
+
+## 2026-11-30 submission hardening
+
+- Fixed: a paid ask with an unusable body, or a connection dropped after
+  signing, used to release its budget reservation and could be paid twice while
+  recording $0.
+- Added `npm run recover` (any sensor and Providers, dry run by default),
+  `npm run wallet:create`, cross-Provider REBUY and the free **Judge any
+  response** panel. Live control-room mode is restricted to localhost.
+- Six recorded runs are in `evidence/paid-runs/` ($0.06 test USDC).
+- Corrected: the 2026-11-22 purchase ran before Stage 8 and enforced a price
+  ceiling, not the session spend authority. Earlier text implied otherwise.
+- Added the MIT license and a committed lockfile. CI uses `npm ci`.
+- Earlier demo videos are superseded: they show the old proof card, and about
+  0:23-0:24 of the Clear-Voice copy shows 77/77 tests and an integrity claim.

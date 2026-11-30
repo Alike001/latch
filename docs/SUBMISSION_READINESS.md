@@ -5,6 +5,17 @@ Official source checked on 2026-11-25:
 
 Deadline: **2026-12-01 23:59 UTC**.
 
+## Remaining before submission (updated 2026-11-30)
+
+1. Upload the new demo video and add its public URL here and in the drafts.
+2. Outside tester: awaiting a genuine report on issue #17.
+3. Fill in contact, showcase and buyer-introduction choices.
+4. Share the work with developers outside the project thread, with hackathon disclosure.
+5. Submit both entries on the official H2 website and keep the confirmations.
+
+Everything below is the earlier audit. Where it differs from
+`evidence/paid-runs/README.md`, the newer evidence applies.
+
 ## Official deliverables
 
 | Requirement | Status | Latch evidence / remaining input |
