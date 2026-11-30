@@ -1,4 +1,5 @@
 import {
+  PublisherSources,
   SensorTelemetryProvider,
   startProviderServer,
 } from "./index.js";
@@ -86,6 +87,7 @@ async function main(): Promise<void> {
   const running = await startProviderServer(provider, {
     host: "0.0.0.0",
     port: parsePort(process.env.PORT),
+    publishers: new PublisherSources(),
   });
 
   console.log(

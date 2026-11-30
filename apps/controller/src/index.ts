@@ -179,4 +179,5 @@ export async function recoverTaskTelemetry(
 
 export * from "./acquisition-error.js";
 export * from "./failover.js";
+export * from "./outcome.js";
 export * from "./spend-authority.js";

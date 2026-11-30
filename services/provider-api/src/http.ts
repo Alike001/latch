@@ -12,6 +12,8 @@ import {
   type SensorTelemetryProvider,
 } from "./provider.js";
 
+import type { PublisherSources } from "./publisher-sources.js";
+
 interface ErrorBody {
   ok: false;
   error: {
@@ -51,8 +53,9 @@ function singleQueryParam(
 
 export function createProviderRequestHandler(
   provider: SensorTelemetryProvider,
-): (request: IncomingMessage, response: ServerResponse) => void {
-  return (request, response) => {
+  publishers?: PublisherSources,
+): (request: IncomingMessage, response: ServerResponse) => Promise<void> {
+  return async (request, response) => {
     if (request.method !== "GET") {
       response.setHeader("allow", "GET");
       writeJson(response, 405, {
@@ -106,7 +109,13 @@ export function createProviderRequestHandler(
     }
 
     try {
-      writeJson(response, 200, provider.query(sensor, metric));
+      writeJson(
+        response,
+        200,
+        publishers?.handles(sensor)
+          ? await publishers.query(sensor, metric)
+          : provider.query(sensor, metric),
+      );
     } catch (error) {
       if (error instanceof ProviderError) {
         writeJson(response, error.status, {
@@ -141,11 +150,14 @@ export async function startProviderServer(
   options: {
     host?: string;
     port?: number;
+    publishers?: PublisherSources;
   } = {},
 ): Promise<RunningProviderServer> {
   const host = options.host ?? "127.0.0.1";
   const port = options.port ?? 0;
-  const server = createServer(createProviderRequestHandler(provider));
+  const server = createServer(
+    createProviderRequestHandler(provider, options.publishers),
+  );
 
   await new Promise<void>((resolve, reject) => {
     const onError = (error: Error) => {

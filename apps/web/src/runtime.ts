@@ -20,6 +20,7 @@ import {
   createPinnedTelegraphEscrowAcquirer,
   loadLocalTelegraphSigner,
 } from "../../controller/src/telegraph-escrow.js";
+import { explainOutcome, type RecoveryOutcome } from "../../controller/src/outcome.js";
 import type { TelemetryAcquirer } from "../../controller/src/index.js";
 
 const SENSOR = "cold-zone-b-temp";
@@ -73,10 +74,12 @@ export interface ControlRoomState {
     at: string;
     mode: RecoveryMode;
     result: BoundedRecoveryResult;
+    outcome: RecoveryOutcome;
   } | null;
   historicalLiveProof: {
     providerId: string;
     amountUusdc: number;
+    epochId: number;
     receiptHash: string;
     signalId: string;
     finalDecision: "CONTINUE";
@@ -164,6 +167,7 @@ export class ControlRoomRuntime {
         // Accepted purchase of evidence/paid-runs/06; amount covers both asks.
         providerId: "7317615",
         amountUusdc: 20_000,
+        epochId: 85,
         receiptHash:
           "0x7245c702ed968db643f8654fbf3763ed6c88774910948fbc583996c930e0e47a",
         signalId:
@@ -293,6 +297,7 @@ export class ControlRoomRuntime {
       at: this.now().toISOString(),
       mode,
       result,
+      outcome: explainOutcome(result),
     };
 
     const purchase = result.purchases.at(-1);

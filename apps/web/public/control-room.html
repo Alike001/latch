@@ -33,10 +33,11 @@
           <button id="recover-sim" class="button button-primary">
             <span>Run safe recovery</span><small>Simulation · no spend</small>
           </button>
-          <button id="recover-live" class="button button-live">
+          <button id="recover-live" class="button button-live" aria-describedby="live-reason">
             <span>Run live Telegraph</span><small>Testnet · up to $0.01</small>
           </button>
           <button id="reset" class="button button-quiet">Reset session</button>
+          <p id="live-reason" class="live-reason"></p>
         </div>
       </section>
 
@@ -50,6 +51,7 @@
           </div>
           <p id="sequence-summary" class="sequence-summary">System ready. Introduce a failure to begin.</p>
         </div>
+        <div id="outcome" class="outcome-banner" role="status" hidden></div>
         <div id="recovery-rail" class="recovery-rail"></div>
       </section>
 
@@ -124,10 +126,11 @@
             <details class="proof-drawer">
               <summary>Inspect preserved live proof</summary>
               <div class="proof-ledger">
-                <div><span>Environment</span><strong>Sepolia testnet</strong></div>
+                <div><span>Environment</span><strong>Ethereum Sepolia escrow (eip155:11155111)</strong></div>
                 <div><span>Amount</span><strong>$0.02 test USDC · 2 Providers</strong></div>
                 <div><span>Final decision</span><strong class="signal-good">CONTINUE</strong></div>
                 <div class="proof-hash"><span>Receipt hash</span><code id="historical-receipt">—</code></div>
+                <div class="proof-hash"><span>Verify</span><a id="receipt-link" target="_blank" rel="noopener">Ledger delivery proof ↗</a> · <a id="signal-link" target="_blank" rel="noopener">Purchased answer ↗</a><p class="proof-note">Telegraph quotes several rails, including x402 on Base Sepolia (eip155:84532). Latch pays from Ethereum Sepolia escrow, which settles per epoch, so the proof is a ledger record rather than one block-explorer transaction.</p></div>
               </div>
             </details>
           </section>
@@ -148,6 +151,7 @@
               <div><p class="section-index">FAILURE LAB</p><h2 id="fault-title">Choose a fault</h2></div>
               <span id="fault-status" class="console-status">Healthy</span>
             </div>
+            <p id="fault-detail" class="fault-detail" aria-live="polite">No faults active.</p>
             <div class="fault-list">
               <button data-fault="disconnect" class="fault-control"><span>01</span><p><strong>Disconnect telemetry</strong><small>Availability failure</small></p></button>
               <button data-fault="stale" class="fault-control"><span>02</span><p><strong>Age the reading</strong><small>10 minutes stale</small></p></button>

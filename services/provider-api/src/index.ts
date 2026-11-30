@@ -11,6 +11,8 @@ export type {
   TelemetrySnapshotSource,
 } from "./provider.js";
 
+export { PublisherSources } from "./publisher-sources.js";
+
 export {
   createProviderRequestHandler,
   startProviderServer,

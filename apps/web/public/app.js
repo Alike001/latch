@@ -94,8 +94,10 @@ function renderRecoveryRail(state) {
 
   if (result) {
     detect = [result.localDecision.accepted ? "Local accepted" : "Gap confirmed", result.localDecision.action, result.localDecision.accepted ? "done" : "warn"];
-    if (!result.acquisitionAttempted) {
-      acquire = ["Not attempted", result.spendBlock?.reason || "Acquisition blocked", "bad"];
+    if (result.localDecision.accepted) {
+      acquire = ["Not needed", "Local signal accepted", "done"];
+    } else if (!result.acquisitionAttempted) {
+      acquire = [recovery.outcome.kind === "spend_revoked" ? "Blocked: spend revoked" : "Blocked: budget used up", (result.spendBlock?.reason || "").replaceAll("_", " "), "bad"];
     } else if (result.purchases.length) {
       acquire = ["Telegraph paid", `${dollars(result.purchases.at(-1).priceUusdc)} · receipt preserved`, "done"];
     } else if (result.acquisitionErrors.length) {
@@ -103,8 +105,12 @@ function renderRecoveryRail(state) {
     } else {
       acquire = ["Remote simulated", "Policy exercised · zero real spend", "done"];
     }
-    verify = [decision.accepted ? "Evidence passed" : "Evidence rejected", `${decision.checks.filter((check) => check.ok).length} / ${decision.checks.length} checks passed`, decision.accepted ? "done" : "bad"];
-    decide = [decision.action, decision.reason || "Final machine decision", tone(decision.action) === "good" ? "done" : tone(decision.action)];
+    verify = recovery.outcome.kind === "spend_revoked" || recovery.outcome.kind === "budget_exhausted"
+      ? ["Not judged", "No remote evidence was requested", ""]
+      : recovery.outcome.kind === "provider_failed"
+        ? ["Not judged", "No Provider returned evidence", ""]
+        : [decision.accepted ? "Evidence passed" : "Evidence rejected", `${decision.checks.filter((check) => check.ok).length} / ${decision.checks.length} checks passed`, decision.accepted ? "done" : "bad"];
+    decide = [decision.action, recovery.outcome.title, tone(decision.action) === "good" ? "done" : tone(decision.action)];
   } else {
     detect = faulted ? ["Fault detected", state.telemetry.status, "warn"] : ["Monitoring", "Local signal healthy", "done"];
     acquire = ["Standing by", faulted && authorized ? "Ready for bounded recovery" : "No acquisition requested", faulted && authorized ? "active" : ""];
@@ -123,6 +129,13 @@ function renderRecoveryRail(state) {
     railStep("04", "VERIFY", ...verify),
     railStep("05", "DECIDE", ...decide),
   ].join("");
+
+  const banner = qs("#outcome");
+  banner.hidden = !result;
+  if (result) {
+    banner.className = `outcome-banner ${tone(decision.action)}`;
+    banner.innerHTML = `<strong>${esc(recovery.outcome.title)}</strong><span>${esc(recovery.outcome.detail)}</span>`;
+  }
 
   qs("#sequence-summary").textContent = result
     ? recovery.mode === "live"
@@ -180,7 +193,11 @@ function renderPurchase(state) {
     ];
     element.innerHTML = fields.map(([label, value]) => `<div class="purchase-field"><label>${esc(label)}</label><code>${esc(value)}</code></div>`).join("");
   }
-  qs("#historical-receipt").textContent = state.historicalLiveProof.receiptHash;
+  const proof = state.historicalLiveProof;
+  const node = "https://devnode.telegraphprotocol.com";
+  qs("#historical-receipt").textContent = proof.receiptHash;
+  qs("#receipt-link").href = `${node}/v1/blocks/${proof.epochId}/deliveries/${proof.receiptHash}`;
+  qs("#signal-link").href = `${node}/engine/v1/signal/${proof.signalId}`;
 }
 
 function renderSpend(state) {
@@ -215,7 +232,11 @@ function renderFaults(state) {
     button.setAttribute("aria-pressed", String(active));
   });
   const status = qs("#fault-status");
-  status.textContent = activeFaults.size ? `${activeFaults.size} active` : "Healthy";
+  status.textContent = activeFaults.size > 1 ? `Compound: ${activeFaults.size} faults` : activeFaults.size ? "1 active" : "Healthy";
+  const names = { disconnect: "telemetry disconnected", stale: "stale reading", wrong_unit: "wrong unit", corrupt_integrity: "broken integrity", provider_unavailable: "Provider down" };
+  qs("#fault-detail").textContent = activeFaults.size
+    ? `Active: ${[...activeFaults].map((fault) => names[fault]).join(" + ")}. A new signal fault replaces the last one; a Provider outage adds to it.`
+    : "No faults active.";
   status.className = `console-status ${activeFaults.size ? "bad" : ""}`;
 }
 
@@ -225,6 +246,9 @@ function render(state) {
   mode.textContent = state.product.liveTelegraphEnabled ? "LIVE TESTNET ENABLED" : "SAFE SIMULATION";
   mode.className = `system-badge ${state.product.liveTelegraphEnabled ? "live" : "sim"}`;
   qs("#recover-live").disabled = busy || !state.product.liveTelegraphEnabled;
+  qs("#live-reason").textContent = state.product.liveTelegraphEnabled
+    ? "Spends test USDC from this computer's own wallet."
+    : "Live purchase is off on this public page: it has no login, so anyone could spend the wallet. Run npm run recover with your own test wallet.";
 
   qs("#task-name").textContent = state.task.name;
   qs("#machine-id").textContent = state.task.machineId;

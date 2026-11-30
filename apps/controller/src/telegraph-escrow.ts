@@ -50,6 +50,8 @@ export interface PinnedTelegraphEscrowOptions {
   signer: TelegraphMessageSigner;
   nodeUrl?: string;
   minerId?: string;
+  /** Let Telegraph choose the Provider by rank instead of naming one. */
+  ranked?: boolean;
   providerSlug?: string;
   maxPriceUusdc?: number;
   fetchImpl?: FetchLike;
@@ -221,7 +223,7 @@ export function createPinnedTelegraphEscrowAcquirer(
   const minerId = options.minerId ?? DEFAULT_MINER_ID;
   const providerSlug =
     options.providerSlug ??
-    (minerId === DEFAULT_MINER_ID ? DEFAULT_PROVIDER_SLUG : undefined);
+    (!options.ranked && minerId === DEFAULT_MINER_ID ? DEFAULT_PROVIDER_SLUG : undefined);
   const maxPriceUusdc =
     options.maxPriceUusdc ?? DEFAULT_MAX_PRICE_UUSDC;
   const fetchImpl = options.fetchImpl ?? fetch;
@@ -235,7 +237,9 @@ export function createPinnedTelegraphEscrowAcquirer(
   }
 
   return async (request: TelemetryRequest) => {
-    const url = `${nodeUrl}/engine/v1/ask/${encodeURIComponent(minerId)}`;
+    const url = options.ranked
+      ? `${nodeUrl}/engine/v1/ask`
+      : `${nodeUrl}/engine/v1/ask/${encodeURIComponent(minerId)}`;
     const body = {
       intent: INTENT,
       params: {
@@ -381,7 +385,9 @@ export function createPinnedTelegraphEscrowAcquirer(
     }
 
     const purchasedAt = isoTimestamp(paidBody?.timestamp, now());
-    const answeredBy = String(paidBody?.miner_id ?? minerId);
+    const answeredBy = String(
+      paidBody?.miner_id ?? (options.ranked ? "unknown" : minerId),
+    );
 
     const purchase = TelegraphPurchaseRecordSchema.parse({
       intent: String(paidBody?.intent || INTENT),
@@ -400,7 +406,7 @@ export function createPinnedTelegraphEscrowAcquirer(
       purchasedAt,
     });
 
-    if (answeredBy !== minerId) {
+    if (!options.ranked && answeredBy !== minerId) {
       throw new PaymentNotReleasedError(
         `Asked Provider ${minerId} but ${answeredBy} answered`,
         { chargedUusdc: purchase.priceUusdc, certainty: "charged", purchase },
