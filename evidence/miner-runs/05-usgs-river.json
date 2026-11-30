@@ -1,0 +1,247 @@
+{
+  "event": "latch_paid_recovery",
+  "network": "ethereum-sepolia-telegraph-testnet",
+  "simulated": {
+    "machine": true,
+    "telegraphPurchase": false
+  },
+  "startedAt": "2026-11-30T12:49:09.051Z",
+  "finishedAt": "2026-11-30T12:49:27.500Z",
+  "payer": "0x95dC03c1F3937341aEa4943fC5376085fDffBEba",
+  "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+  "providersInOrder": [
+    "7317701"
+  ],
+  "request": {
+    "sensor": "USGS site 01646500",
+    "metric": "gage height",
+    "acceptedUnits": [
+      "ft"
+    ],
+    "maxAgeSeconds": 7200,
+    "plausibleRange": {
+      "min": 0,
+      "max": 30
+    },
+    "requireIntegrity": false
+  },
+  "localReading": null,
+  "spendPolicy": {
+    "maxPerPurchaseUusdc": 10000,
+    "maxAttemptsPerCapability": 1,
+    "maxSessionSpendUusdc": 10000,
+    "authorized": true
+  },
+  "asks": [
+    {
+      "providerId": "7317701",
+      "startedAt": "2026-11-30T12:49:09.088Z",
+      "reading": {
+        "sensor": "USGS site 01646500",
+        "metric": "gage height",
+        "value": 5.11,
+        "unit": "ft",
+        "observedAt": "2026-11-30T11:50:00.000Z",
+        "source": "telegraph:7317701"
+      },
+      "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x14bba30ef22f601e5f444e3c50b5195b0e806b1466aa6ef84b6f7102b75cf9c7",
+      "wallClockMs": 18408
+    }
+  ],
+  "result": {
+    "task": {
+      "id": "task-1796042949051",
+      "machineId": "controller-cli",
+      "name": "Continue only with trusted gage height",
+      "state": "RUNNING",
+      "requiredTelemetry": [
+        {
+          "sensor": "USGS site 01646500",
+          "metric": "gage height"
+        }
+      ]
+    },
+    "localDecision": {
+      "accepted": false,
+      "checks": [
+        {
+          "key": "availability",
+          "ok": false,
+          "reason": "telemetry_unavailable"
+        }
+      ],
+      "action": "REBUY"
+    },
+    "acquisitionAttempted": true,
+    "attemptsUsed": 1,
+    "acquisitionErrors": [],
+    "purchases": [
+      {
+        "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+        "providerId": "7317701",
+        "providerSlug": "latch-telemetry",
+        "priceUusdc": 10000,
+        "latencyMs": 958,
+        "signalId": "0x14bba30ef22f601e5f444e3c50b5195b0e806b1466aa6ef84b6f7102b75cf9c7",
+        "paymentRail": "escrow",
+        "paymentReceipt": {
+          "receipt_hash": "0x9936e351733e5134d2d91d326b8aec4a6e4258743fb4186608710dd30016764a",
+          "rail": "escrow",
+          "payer": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+          "miner": "6159",
+          "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 87,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1796042963
+        },
+        "purchasedAt": "2026-11-30T12:49:20.751Z"
+      }
+    ],
+    "providerDecisions": [
+      {
+        "accepted": true,
+        "checks": [
+          {
+            "key": "availability",
+            "ok": true
+          },
+          {
+            "key": "sensor",
+            "ok": true
+          },
+          {
+            "key": "metric",
+            "ok": true
+          },
+          {
+            "key": "unit",
+            "ok": true
+          },
+          {
+            "key": "value",
+            "ok": true
+          },
+          {
+            "key": "future_timestamp",
+            "ok": true
+          },
+          {
+            "key": "freshness",
+            "ok": true
+          },
+          {
+            "key": "plausibility",
+            "ok": true
+          },
+          {
+            "key": "integrity",
+            "ok": true,
+            "reason": "integrity_not_required"
+          }
+        ],
+        "action": "CONTINUE"
+      }
+    ],
+    "spendState": {
+      "authorized": true,
+      "spentUusdc": 10000,
+      "reservedUusdc": 0,
+      "attemptsByCapability": {
+        "USGS site 01646500::gage height": 1
+      }
+    },
+    "finalDecision": {
+      "accepted": true,
+      "checks": [
+        {
+          "key": "availability",
+          "ok": true
+        },
+        {
+          "key": "sensor",
+          "ok": true
+        },
+        {
+          "key": "metric",
+          "ok": true
+        },
+        {
+          "key": "unit",
+          "ok": true
+        },
+        {
+          "key": "value",
+          "ok": true
+        },
+        {
+          "key": "future_timestamp",
+          "ok": true
+        },
+        {
+          "key": "freshness",
+          "ok": true
+        },
+        {
+          "key": "plausibility",
+          "ok": true
+        },
+        {
+          "key": "integrity",
+          "ok": true,
+          "reason": "integrity_not_required"
+        }
+      ],
+      "action": "CONTINUE"
+    }
+  },
+  "ledgerBefore": {
+    "active_root": {
+      "balance": "330000",
+      "charged": "70000",
+      "credited": "0",
+      "cutoff": 1796031840,
+      "epoch_id": 85,
+      "seq": 85
+    },
+    "address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+    "available": "290000",
+    "balance": "290000",
+    "bond_holds": "0",
+    "charge_limit": "1000000000",
+    "charged": "110000",
+    "charged_this_block": "0",
+    "credited": "0",
+    "deposited": "400000",
+    "request": {
+      "status": "none"
+    },
+    "unbilled": "0",
+    "withdrawn": "0"
+  },
+  "ledgerAfter": {
+    "active_root": {
+      "balance": "330000",
+      "charged": "70000",
+      "credited": "0",
+      "cutoff": 1796031840,
+      "epoch_id": 85,
+      "seq": 85
+    },
+    "address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+    "available": "280000",
+    "balance": "290000",
+    "bond_holds": "0",
+    "charge_limit": "1000000000",
+    "charged": "110000",
+    "charged_this_block": "10000",
+    "credited": "0",
+    "deposited": "400000",
+    "request": {
+      "status": "none"
+    },
+    "unbilled": "10000",
+    "withdrawn": "0"
+  }
+}

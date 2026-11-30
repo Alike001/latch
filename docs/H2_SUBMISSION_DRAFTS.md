@@ -130,7 +130,14 @@ Provider-outage and revoked-spend scenarios. `Alike001` maintains the project.
 
 Five real jobs on Virtuals' public ACP contract on Base Sepolia. Three were
 verified and paid; a replayed and an incomplete delivery were rejected and
-refunded. Evidence and limits: `evidence/acp-testnet/README.md`.
+refunded. Every transaction hash, reproduction steps and limits:
+`evidence/acp-testnet/README.md`.
+
+Registry discovery limitation: Virtuals' testnet registry needs a sign-in at
+`app-dev.virtuals.io` that answered HTTP 401, so the buyer found the offering on
+the seller's endpoint. The sign-in was not bypassed. On 2026-11-30 the Telegraph
+administrator said in Discord that this satisfies the core objective of #07 and
+asked for the limitation to be documented. [DISCORD_LINK]
 
 ## Entry 2 — Miners / Providers
 
