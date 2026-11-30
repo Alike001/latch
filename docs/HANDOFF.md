@@ -3143,3 +3143,14 @@ passed all five read-only app/Provider checks after Render finished deploying.
 The prepared video matches the deployed landing page. It still needs owner
 review and upload to obtain a public submission URL. The independent tester
 remains outstanding, and Virtuals #07 has no completed funded job.
+
+After owner feedback on 2026-11-30, the demo narration was rewritten in plain
+language and regenerated with a clearer neural voice. The current review copy
+is `/home/ali/Desktop/Latch-Hackathon-Demo-Clear-Voice.mp4`, with matching
+`/home/ali/Desktop/Latch-Hackathon-Demo-Clear-Voice.srt`. It is 3:07 and keeps
+the same authentic controller, public proof and Provider footage. It explicitly
+distinguishes the free simulation from the real Sepolia testnet payment. The
+owner asked to leave Virtuals out of this video pending the administrator's
+reply, so no Virtuals segment was added. The earlier prepared MP4 remains a
+draft. The current video is local only and still needs owner review and a
+publicly accessible upload for submission.

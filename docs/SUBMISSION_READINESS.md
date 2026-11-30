@@ -12,7 +12,7 @@ Deadline: **2026-12-01 23:59 UTC**.
 | Team/contact, track, project, mission or Intent | Partial | Tracks, Mission 11 and Intent are complete; final contact value is still required. |
 | Working or reviewer-access link | Complete | `https://latch-control-room.onrender.com` and the public Provider are live. |
 | GitHub account that starred bounties | Complete | `Alike001`; star previously verified. |
-| 2–5 minute demo | Prepared locally; review and upload pending | A 3:07 narrated MP4 with captions is at `/home/ali/Desktop/Latch-Hackathon-Demo-Prepared.mp4`. It has not been uploaded; a public URL is still required. |
+| 2–5 minute demo | Prepared locally; review and upload pending | The current 3:07 MP4 with clearer narration and captions is at `/home/ali/Desktop/Latch-Hackathon-Demo-Clear-Voice.mp4`. It has not been uploaded; a public URL is still required. |
 | Beginner-friendly run instructions | Complete | `docs/SUBMISSION_RUNBOOK.md` and `docs/INDEPENDENT_TESTING.md`. |
 | Actual network, costs, limits and limitations | Complete | Sepolia/testnet, $0.01 historical spend, simulation boundaries and limitations are explicit. |
 | Real evidence | Complete | Receipt, signal, cost, latency, active registration, Provider endpoint, tests and refusal behavior are indexed in `evidence/README.md`. |
@@ -22,11 +22,12 @@ Deadline: **2026-12-01 23:59 UTC**.
 
 ## Track readiness
 
-The prepared video records the deployed control room and Provider, plus the
+The current prepared video records the deployed control room and Provider, plus the
 preserved public Telegraph receipt. Its opening and closing show the corrected
 landing-page copy from commit `53de26e`, now deployed to Render. On 2026-11-30,
 the public page showed `LOCAL VERIFICATION`, GitHub CI passed for commit
-`6186505`, and the read-only public app/Provider verification passed. Review
+`6186505`, and the read-only public app/Provider verification passed. The
+clearer narration does not include the unfinished Virtuals extension. Review
 and upload the prepared video to obtain a public submission URL. No paid
 request was made for the recording; no video upload has occurred.
 
