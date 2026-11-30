@@ -17,7 +17,9 @@ Replace bracketed placeholders before using the official form.
 - Reviewer app: `https://latch-control-room.onrender.com`
 - Provider: `https://latch-telemetry-provider.onrender.com`
 - Demo: `[DEMO_URL]`
-- Recording script: `docs/DEMO_RECORDING_SCRIPT.md`
+- Public updates: https://github.com/telegraphprotocol/bounties/issues/199
+  (2026-11-21, 11-24, 11-25, 11-28 and 11-30)
+- X thread: https://x.com/IamAlikeX/status/2127430088027455896
 - Network: Ethereum Sepolia / Telegraph testnet
 - Bounties repository star: verified for `Alike001` on 2026-11-25
 - Showcase permission: `[PUBLIC_ASSET_PERMISSION]`
@@ -135,9 +137,7 @@ refunded. Every transaction hash, reproduction steps and limits:
 
 Registry discovery limitation: Virtuals' testnet registry needs a sign-in at
 `app-dev.virtuals.io` that answered HTTP 401, so the buyer found the offering on
-the seller's endpoint. The sign-in was not bypassed. On 2026-11-30 the Telegraph
-administrator said in Discord that this satisfies the core objective of #07 and
-asked for the limitation to be documented. [DISCORD_LINK]
+the seller's endpoint. The sign-in was not bypassed.
 
 ## Entry 2 — Miners / Providers
 
@@ -170,6 +170,9 @@ adoption.
 
 ```bash
 curl -sS https://latch-telemetry-provider.onrender.com/health
+curl -sS -G https://latch-telemetry-provider.onrender.com/telemetry \
+  --data-urlencode 'sensor=NOAA CO-OPS station 8454000' \
+  --data-urlencode 'metric=water temperature'
 curl -sS 'https://latch-telemetry-provider.onrender.com/telemetry?sensor=cold-zone-b-temp&metric=temperature'
 curl -i -sS 'https://latch-telemetry-provider.onrender.com/telemetry?sensor=unknown-sensor&metric=temperature'
 curl -i -sS 'https://latch-telemetry-provider.onrender.com/telemetry?sensor=cold-zone-b-temp&metric=humidity'
@@ -190,6 +193,9 @@ Expected refusal behavior:
 - Provider tests: `services/provider-api/test/provider-api.test.ts`
 - Paid consumption evidence:
   `evidence/stage7-paid-recovery-summary.json`
+- Paid checks with real sensors, including failures: `evidence/miner-runs/README.md`
+- Requalification: Sepolia transaction
+  `0xe99d3ca228e49ddf304484ce5a46db382bcc2c850f9ea5caf2538fd9d21970f7`
 - Phase 2 live checkpoint: `evidence/phase2-submission-lock.json`
 - Reviewer runbook: `docs/SUBMISSION_RUNBOOK.md`
 
@@ -202,99 +208,6 @@ Expected refusal behavior:
   demand.
 - No production SLA, customer revenue or independent adoption is claimed.
 
-## Demo script — approximately 3 minutes 30 seconds
-
-### 0:00–0:25 — Problem and boundary
-
-Show the landing page. Say: “Latch is a Mission 11 Route 2 recovery layer. It
-buys missing operational telemetry; it does not replace local emergency or
-collision safety. The machine shown here is simulated.”
-
-### 0:25–1:05 — Working app with a new safe input
-
-Open the control room and use the on-screen 90-second guide. Reset the session,
-choose **Disconnect telemetry**, then choose **Run safe recovery**. Follow the
-five-stage rail from Detect through Decide: point out `REBUY`, authorized bounded
-acquisition, the Evidence Gate result and final `CONTINUE`. State that this safe
-reviewer run spends zero and creates no Telegraph receipt.
-
-### 1:05–1:45 — Real Telegraph integration evidence
-
-Open **Inspect preserved live proof** in the control room, then open
-`evidence/stage7-paid-recovery-summary.json` for the complete record. Show Miner
-registration `6159`, Engine provider `7317701`, `10000` uUSDC cost, `42608` ms
-latency, signal ID, escrow receipt, accepted Evidence Gate and final `CONTINUE`.
-Explain that the real purchase was preserved rather than repeated for the video.
-
-### 1:45–2:20 — Break it
-
-Reset, disconnect telemetry, revoke spending and run recovery. Show that no
-acquisition occurs and the task ends at `HOLD`. If time permits, show Provider
-unavailable exhausting two attempts and ending at `HOLD`.
-
-### 2:20–2:55 — Provider track
-
-Open the live registration `6159`, Provider `/health`, and one direct canonical
-telemetry response. Then request an unknown sensor and show the `404`
-`sensor_not_shareable` refusal. State that the paid Apps run consumed this same
-registered Provider through Telegraph.
-
-### 2:55–3:30 — Reproduce and limitations
-
-Show `docs/SUBMISSION_RUNBOOK.md` and the one-command verification. Close with
-the honest boundaries: Sepolia/testnet, simulated machine/sensor, one Provider
-capability, no production customer or independent adoption claim yet.
-
-## Third public progress update draft
-
-Post only after reviewing the links and deciding the public/showcase wording:
-
-> `/progress Update 3 — Latch Apps and Miner tracks are locked; Evaluator is a
-> documented no-go for this submission.`
->
-> Latch now has a reviewer-safe control room, a reproducible runbook and a live
-> active telemetry Provider. The preserved Sepolia run shows missing local
-> telemetry → $0.01 price ceiling → $0.01 Telegraph escrow purchase from provider
-> `7317701` → Evidence Gate → `CONTINUE`. The same runtime fails closed for
-> revoked spending, exhausted Provider retries, stale data, wrong units and
-> failed integrity.
->
-> Apps reviewer: https://latch-control-room.onrender.com/control-room
-> Provider: https://latch-telemetry-provider.onrender.com
-> Repository: https://github.com/Alike001/latch
-> Signal: https://devnode.telegraphprotocol.com/engine/v1/signal/0xf44ccf4f86719dbd2621d782581e7316be90c56e44b967694b04937f53ae057b
->
-> Live registration `6159` is active with no rejection or retry. Unknown sensors
-> return `404 sensor_not_shareable`; unsupported metrics return
-> `422 metric_not_supported`. TypeScript, 100 tests and seven fixtures pass
-> in the latest local verification.
->
-> Evaluator registration `243` passed transport/runtime but ordered only 9/15
-> public pairs correctly, below the 70% floor. It was rejected and deregistered.
-> We will not re-register the same package or re-upload the 40 pool rows. This
-> is an honest model-generalization failure, and Latch does not claim an
-> Evaluator entry.
->
-> Boundaries: testnet; simulated machine and sensor; same-project Provider
-> consumption; no production customer or independent adoption claim. We invite
-> an independent developer to follow `docs/INDEPENDENT_TESTING.md` and file the
-> repository's Independent Test Report issue.
-
-## Remaining submission checklist
-
-- [x] Apps purchase and receipt evidence
-- [x] Active registered Provider and live refusal behavior
-- [x] Required bounties repository star for `Alike001`
-- [x] Beginner-friendly runbook and safe public deployment
-- [x] Accurate testnet/simulation/adoption limitations
-- [x] Commit and push the final public-safe documentation after authorization
-- [x] Review and post the third progress update after authorization
-- [ ] Obtain one genuine independent test report; do not fabricate it
-- [ ] Record and publish the 2–5 minute demo
-- [ ] Fill contact and permission fields
-- [ ] Submit Apps & Agents entry through the official H2 website
-- [ ] Submit Miners / Providers entry through the official H2 website
-
 ### Evaluation disclosure (Provider entry)
 
 This project uploaded 40 evaluation rows on 2026-11-22, active from epoch 40.
@@ -305,3 +218,16 @@ quality. Rank 2 in epoch 37 (0.9356) predates activation of those rows. In most
 other epochs it answered 404 and scored 0, and it was disqualified at epoch 78
 under a rule Telegraph changed on 2026-11-30. Scores:
 `https://devnode.telegraphprotocol.com/scores?miner=latch-telemetry&intent=SENSOR_TELEMETRY_VERIFY_GENERAL`
+
+## Remaining submission checklist
+
+- [x] Apps purchases, cross-Provider REBUY and receipts
+- [x] Virtuals ACP jobs, transactions, reproduction steps and limits
+- [x] Miner requalified, serving real sensors, monitored every five minutes
+- [x] Bounties repository star for `Alike001`
+- [x] Public updates on separate dates and an X thread
+- [ ] Publish the 2-5 minute demo and fill `[DEMO_URL]`
+- [ ] Fill contact and permission fields
+- [x] Submit the app listing on Anjoman (awaiting review)
+- [ ] Submit Apps & Agents on the official H2 website
+- [ ] Submit Miners / Providers on the official H2 website

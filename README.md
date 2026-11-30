@@ -13,12 +13,53 @@ Built for Telegraph Season II,
 Route 2 (machines trade telemetry). This is a hackathon entry competing for
 prizes.
 
-- **Try it:** [latch-control-room.onrender.com/control-room](https://latch-control-room.onrender.com/control-room) (free, no wallet; the first load can take a minute)
-- **Evidence:** [six recorded runs, with receipts and raw answers](evidence/paid-runs/README.md)
-- **Virtuals ACP (#07):** [five on-chain jobs on Base Sepolia](evidence/acp-testnet/README.md), three paid and two rejected with refunds
-- **Tracks:** Apps & Agents, and Miners / Providers (registration `6159`)
+| For judges | Link |
+| --- | --- |
+| Live app, free, no wallet | [latch-control-room.onrender.com/control-room](https://latch-control-room.onrender.com/control-room) (the first load can take a minute) |
+| Live Provider | [latch-telemetry-provider.onrender.com/health](https://latch-telemetry-provider.onrender.com/health), registration `6159` |
+| Apps & Agents evidence | [six runs through the spending policy](evidence/paid-runs/README.md) |
+| Miners / Providers evidence | [seven paid checks, failures included](evidence/miner-runs/README.md) |
+| Virtuals ACP (use case #07) | [five on-chain jobs with all 30 transactions](evidence/acp-testnet/README.md) |
+| Reproduce it | [without a wallet](#try-it-without-a-wallet) or [with your own input](#run-it-on-your-own-input) |
+| Limits | [what is simulated and what is not claimed](#honest-limits) |
 
-## Proof that checking matters
+## The problem
+
+Autonomous machines increasingly work in places their operator does not own: a
+cart in another company's warehouse, a vehicle at a customer's site. A task can
+depend on a reading from a sensor someone else runs. When that reading is
+missing or stale, the operator has three bad options:
+
+1. **Continue blind** and risk acting on wrong conditions.
+2. **Stop and wait** for a person to find out.
+3. **Integrate every site and vendor in advance**, before knowing which reading
+   will be needed.
+
+Buying the reading on demand looks like the answer, but it creates a second
+problem: **a paid, successful response can still be wrong.** We bought answers
+that had no timestamp, no usable value, or described the wrong river. They
+arrived as HTTP 200, with a valid receipt. A machine that treats payment or a
+200 as proof will act on them.
+
+So two things are missing: a way for a machine to *get* the reading it lacks,
+and a way to *decide whether to trust it* before moving.
+
+## What Latch does about it
+
+| Problem | What Latch does | Proof |
+| --- | --- | --- |
+| The reading is missing | Buys it through Telegraph when the task needs it | [Run 01](evidence/paid-runs/01-noaa-buoy-continue.json): live NOAA buoy reading, $0.01 |
+| A paid answer can be wrong | Checks sensor, metric, unit, value, time, freshness and plausible range | [Run 02](evidence/paid-runs/02-usgs-reject-rebuy.json): wrong river, rejected |
+| One seller can fail | Buys again from a *different* Provider | [Run 06](evidence/paid-runs/06-noaa-tide-reject-rebuy-continue.json): rejected, re-bought, continued, $0.02 |
+| An agent could overspend | Price ceiling, attempt limit, session cap, instant revocation | [Run 05](evidence/paid-runs/05-revoked-hold.json): revoked, nothing asked |
+| A lost connection hides a payment | Counts it as spent and never resends a signed payment | [Payment tests](apps/controller/test/payment-accounting.test.ts) |
+| Buyers want a guarantee | Sells verified readings as escrowed ACP jobs, refunded if evidence fails | [Five jobs](evidence/acp-testnet/README.md): three paid, two refunded |
+| Supply can be unreliable | Runs a Provider that reads agencies directly and refuses instead of guessing | [Provider checks](evidence/miner-runs/README.md) |
+
+Telegraph is essential here. It gives one request format, one payment method and
+a public record of each answer across Providers the machine has never integrated.
+
+## One run, start to finish
 
 On 2026-11-30 Latch paid Provider 302 for the water temperature at NOAA station
 8454000. The [paid answer](https://devnode.telegraphprotocol.com/engine/v1/signal/0x2075065bbd0c212b31a02fb7c64d9ac48a08017ec9045fdcd6f735d2d8ad7937)
@@ -29,15 +70,19 @@ Latch rejected it and bought again from a different operator. That
 was 9.5 °C at 09:12 UTC, exactly what NOAA reports. The task continued. Both
 purchases cost $0.02 in test USDC and took 13 seconds.
 
-HTTP 200 and a payment receipt are not permission for a machine to act.
-
 ## Who it is for
 
-Operators of fleets that cross sites, vendors or owners. A cart moving frozen
-medicine through someone else's warehouse may need a temperature it has no
-sensor for. Today it continues blind, stops for a human, or needs a custom
-integration with every site. Latch adds a fourth option with a known price and
-an explicit decision.
+**User:** operators and integrators of fleets that cross sites, vendors or
+owners, such as cold-chain carts and field robots. **When:** each time a task
+reaches a place whose sensors they do not run.
+
+**Instead of:** one integration per site and vendor, or a stopped machine and a
+phone call. **Cost observed on testnet:** $0.01 per answered ask, 4 to 18
+seconds each on 2026-11-30 (an earlier run took 43). No savings claim is made,
+since no operator has used it yet.
+
+**Before production:** real machine adapters, Providers with service guarantees,
+signed readings, lower latency and an independent safety review.
 
 ## Try it without a wallet
 
@@ -138,13 +183,17 @@ resends a signed payment.
 
 - Testnet only. No production customers, revenue or independent adoption is claimed.
 - The machine is simulated. One sensor of Latch's own Provider is simulated; its NOAA and USGS readings are real.
-- The ACP jobs ran on testnet between two agents of this project. Virtuals' registry was not used.
+- The ACP jobs ran on testnet between two agents of this project. Virtuals' registry was not used, because its testnet sign-in answered HTTP 401.
+- Provider `7317701` was disqualified for refusing sensors it did not serve, and was requalified on 2026-11-30 after the fixes. This project uploaded 40 evaluation rows, eight about its own simulated sensor, so ranks that may come from them are not claimed as independent quality. Details: [submission text](docs/H2_SUBMISSION_DRAFTS.md#evaluation-disclosure-provider-entry).
 - The purchases above are from Providers Latch does not operate, but were made by this project.
 - Telegraph's answer for this Intent carries no signature, so paid readings are not checked for cryptographic integrity.
 - Latch supports operational decisions. It does not replace emergency stop, collision avoidance or certified safety systems.
 - An evaluator adapter was tried, scored 9/15 and was withdrawn. It is not part of the entry.
 
 ## Help test it
+
+Progress and results are posted in the [mission thread](https://github.com/telegraphprotocol/bounties/issues/199)
+and on [X](https://x.com/IamAlikeX/status/2127430088027455896).
 
 Follow the [independent testing guide](docs/INDEPENDENT_TESTING.md) and report
 what happened on [issue #17](https://github.com/Alike001/latch/issues/17).
