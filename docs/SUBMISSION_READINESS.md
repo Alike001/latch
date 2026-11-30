@@ -28,6 +28,20 @@ check passed the deployed control room, Provider health, canonical fresh
 integrity-verified telemetry and private-sensor refusal boundary. Evidence is
 preserved in `evidence/stage12-reliability/public-service-verification.json`.
 
+2026-11-30 recheck: `npm run verify:independent` passed typecheck, **100 tests**
+and all seven fixtures. The first `npm run verify:public` attempt reported the
+reviewer page unavailable; a direct HTTPS request returned HTTP 200 and the
+expected page, and the immediate second full public check passed all five
+checks. Treat the first result as a transient availability observation, not a
+confirmed application defect. Recheck the public link immediately before the
+recording and submission. No paid request was made during these checks.
+
+Virtuals Commercial Use Case #07 remains in progress. Its registered ACP
+offering requires Base mainnet USDC for funded escrow, while Latch's Telegraph
+purchase is on Ethereum Sepolia. The owner has no Base USDC and expected a
+testnet-only path, so no ACP funding or job is planned without a separate
+network and cost decision. Do not include a funded ACP claim in the H2 entry.
+
 ### Apps & Agents — ready except final human inputs
 
 - Working app: complete.
