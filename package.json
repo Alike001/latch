@@ -29,8 +29,15 @@
     "virtuals:buyer": "tsx scripts/run-virtuals-acp-buyer.ts"
   },
   "dependencies": {
-    "@virtuals-protocol/acp-node-v2": "0.1.15",
     "viem": "2.58.8"
+  },
+  "optionalDependencies": {
+    "@virtuals-protocol/acp-node-v2": "0.1.15"
+  },
+  "overrides": {
+    "@ethersproject/providers": {
+      "ws": "8.23.1"
+    }
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

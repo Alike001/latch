@@ -199,6 +199,12 @@ must not be treated as authority for the new embedded-wallet flow.
 
 ## Safety and truthfulness
 
+- The Virtuals SDK is an optional dependency because the deployed Latch app
+  and Provider do not use it. Its current upstream dependency tree has high
+  severity npm advisories with no published fix. CI audits the core dependency
+  set with `npm audit --omit=optional --audit-level=high`; this does not certify
+  the optional ACP runtime as vulnerability-free. Recheck `npm audit` and
+  upstream releases before operating an ACP seller for outside buyers.
 - OAuth and signer keys stay outside version control; the Node SDK runtime will
   read signer keys only from local process configuration.
 - No signer, OAuth token or wallet secret belongs in this repository.
