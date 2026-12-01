@@ -6,25 +6,25 @@ These are two distinct entries from one coherent system. Submit Apps & Agents
 for Mission 11 and Miners / Providers for
 `SENSOR_TELEMETRY_VERIFY_GENERAL`. Do not submit an Evaluator entry.
 
-Replace bracketed placeholders before using the official form.
+Official form: https://anjoman.ai/dashboard/submit (sign in required)
 
 ## Shared project details
 
 - Project: **Latch — trusted signals before machines move**
-- Team/contact: `[CONTACT]`
+- Team/contact: X `@IamAlikeX`, Discord `alike_001` (email given privately on the form)
 - GitHub account: `Alike001`
 - Repository: `https://github.com/Alike001/latch`
 - Reviewer app: `https://latch-control-room.onrender.com`
 - Provider: `https://latch-telemetry-provider.onrender.com`
 - Demo: https://youtu.be/3nqQF0UCptU
 - Public updates: https://github.com/telegraphprotocol/bounties/issues/199
-  (2026-11-21, 11-24, 11-25, 11-28 and 11-30)
+  (2026-11-21, 11-24, 11-25, 11-28, 11-30 and 12-01)
 - X thread: https://x.com/IamAlikeX/status/2127430088027455896
 - X demo post: https://x.com/IamAlikeX/status/2127482642740261193
 - Network: Ethereum Sepolia / Telegraph testnet
 - Bounties repository star: verified for `Alike001` on 2026-11-25
-- Showcase permission: `[PUBLIC_ASSET_PERMISSION]`
-- Buyer introductions: `[BUYER_INTRODUCTION_PERMISSION]`
+- Showcase permission: yes
+- Buyer introductions: yes
 
 ## Entry 1 — Apps & Agents
 
@@ -230,7 +230,8 @@ quality. Rank 2 in epoch 37 (0.9356) predates activation of those rows. In most
 other epochs it answered 404 and scored 0, and it was disqualified at epoch 78
 under a rule Telegraph changed on 2026-11-30. After requalification it scored 0
 (rank 7, refused a sensor) in epoch 89, 0.0799 (rank 6) in epoch 90 and 0.0785
-(rank 7) in epoch 91. The scored questions are not public, so these may also
+(rank 7) in epoch 91. In epoch 92, after the station-name fix was deployed, it
+scored 0 (rank 8, refused a sensor). The scored questions are not public, so these may also
 come from those rows. Scores:
 `https://devnode.telegraphprotocol.com/scores?miner=latch-telemetry&intent=SENSOR_TELEMETRY_VERIFY_GENERAL`
 
@@ -242,7 +243,7 @@ come from those rows. Scores:
 - [x] Bounties repository star for `Alike001`
 - [x] Public updates on separate dates and an X thread
 - [x] Publish the 2-5 minute demo (2:36): https://youtu.be/3nqQF0UCptU
-- [ ] Fill contact and permission fields
+- [x] Fill contact and permission fields
 - [x] Submit the app listing on Anjoman (awaiting review)
 - [ ] Submit Apps & Agents on the official H2 website
 - [ ] Submit Miners / Providers on the official H2 website
