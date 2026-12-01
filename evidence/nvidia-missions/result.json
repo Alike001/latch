@@ -1,0 +1,730 @@
+{
+  "missions": 3600,
+  "can_go": 1800,
+  "cases": [
+    {
+      "run": "paid-runs/01-noaa-buoy-continue.json",
+      "scored": true,
+      "sensor": "NOAA NDBC station 44013",
+      "metric": "sea temperature",
+      "publisher_value": 10.7,
+      "publisher_observed_at": "2026-11-30T09:10:00Z",
+      "first_answer_unchecked": 10.7,
+      "latch_value": 10.7,
+      "action": "CONTINUE",
+      "asks": 1,
+      "spent_uusdc": 10000,
+      "latency_s": 8.407
+    },
+    {
+      "run": "paid-runs/02-usgs-reject-rebuy.json",
+      "scored": true,
+      "sensor": "USGS site 01646500",
+      "metric": "gage height",
+      "publisher_value": 5.19,
+      "publisher_observed_at": "2026-11-30T09:20:00Z",
+      "first_answer_unchecked": 10.0,
+      "latch_value": null,
+      "action": "HOLD",
+      "asks": 2,
+      "spent_uusdc": 10000,
+      "latency_s": 31.646
+    },
+    {
+      "run": "paid-runs/03-noaa-tide-continue.json",
+      "scored": true,
+      "sensor": "NOAA CO-OPS station 8454000",
+      "metric": "water temperature",
+      "publisher_value": 9.5,
+      "publisher_observed_at": "2026-11-30T09:18:00Z",
+      "first_answer_unchecked": 9.5,
+      "latch_value": 9.5,
+      "action": "CONTINUE",
+      "asks": 1,
+      "spent_uusdc": 10000,
+      "latency_s": 7.7
+    },
+    {
+      "run": "paid-runs/04-too-old-escalate.json",
+      "scored": false,
+      "why": "deliberately strict age limit",
+      "action": "ESCALATE"
+    },
+    {
+      "run": "paid-runs/05-revoked-hold.json",
+      "scored": false,
+      "why": "spending revoked",
+      "action": "HOLD"
+    },
+    {
+      "run": "paid-runs/06-noaa-tide-reject-rebuy-continue.json",
+      "scored": true,
+      "sensor": "NOAA CO-OPS station 8454000",
+      "metric": "water temperature",
+      "publisher_value": 9.5,
+      "publisher_observed_at": "2026-11-30T09:18:00Z",
+      "first_answer_unchecked": 10.0,
+      "latch_value": 9.5,
+      "action": "CONTINUE",
+      "asks": 2,
+      "spent_uusdc": 20000,
+      "latency_s": 13.014
+    },
+    {
+      "run": "miner-runs/01-noaa-tide.json",
+      "scored": true,
+      "sensor": "NOAA CO-OPS station 8454000",
+      "metric": "water temperature",
+      "publisher_value": 9.3,
+      "publisher_observed_at": "2026-11-30T12:18:00Z",
+      "first_answer_unchecked": 9.3,
+      "latch_value": 9.3,
+      "action": "CONTINUE",
+      "asks": 1,
+      "spent_uusdc": 10000,
+      "latency_s": 4.347
+    },
+    {
+      "run": "miner-runs/02-noaa-buoy.json",
+      "scored": true,
+      "sensor": "NOAA NDBC station 44013",
+      "metric": "wind speed",
+      "publisher_value": 13.0,
+      "publisher_observed_at": "2026-11-30T12:10:00Z",
+      "first_answer_unchecked": null,
+      "latch_value": null,
+      "action": "HOLD",
+      "asks": 1,
+      "spent_uusdc": 0,
+      "latency_s": 47.062
+    },
+    {
+      "run": "miner-runs/03-usgs-river.json",
+      "scored": true,
+      "sensor": "USGS site 01646500",
+      "metric": "gage height",
+      "publisher_value": 5.08,
+      "publisher_observed_at": "2026-11-30T12:20:00Z",
+      "first_answer_unchecked": null,
+      "latch_value": null,
+      "action": "HOLD",
+      "asks": 1,
+      "spent_uusdc": 0,
+      "latency_s": 44.093
+    },
+    {
+      "run": "miner-runs/04-refused.json",
+      "scored": false,
+      "why": "no such station",
+      "action": "HOLD"
+    },
+    {
+      "run": "miner-runs/05-usgs-river.json",
+      "scored": true,
+      "sensor": "USGS site 01646500",
+      "metric": "gage height",
+      "publisher_value": 5.07,
+      "publisher_observed_at": "2026-11-30T12:45:00Z",
+      "first_answer_unchecked": 5.11,
+      "latch_value": 5.11,
+      "action": "CONTINUE",
+      "asks": 1,
+      "spent_uusdc": 10000,
+      "latency_s": 18.445
+    },
+    {
+      "run": "miner-runs/06-noaa-buoy.json",
+      "scored": true,
+      "sensor": "NOAA NDBC station 44013",
+      "metric": "wind speed",
+      "publisher_value": 12.0,
+      "publisher_observed_at": "2026-11-30T12:40:00Z",
+      "first_answer_unchecked": 13,
+      "latch_value": 13,
+      "action": "CONTINUE",
+      "asks": 1,
+      "spent_uusdc": 10000,
+      "latency_s": 7.843
+    },
+    {
+      "run": "miner-runs/07-unknown-station.json",
+      "scored": false,
+      "why": "no such station",
+      "action": "HOLD"
+    }
+  ],
+  "policies": {
+    "wait": {
+      "meaning": "No Telegraph: wait for the missing reading",
+      "completed": 0,
+      "correctly_held": 1800,
+      "missed": 1800,
+      "inappropriate_moves": 0
+    },
+    "blind": {
+      "meaning": "No Telegraph: drive anyway",
+      "completed": 1800,
+      "correctly_held": 0,
+      "missed": 0,
+      "inappropriate_moves": 1800
+    },
+    "trust": {
+      "meaning": "Telegraph, first answer trusted unchecked",
+      "completed": 1362,
+      "correctly_held": 1762,
+      "missed": 438,
+      "inappropriate_moves": 38
+    },
+    "latch": {
+      "meaning": "Telegraph with Latch",
+      "completed": 1197,
+      "correctly_held": 1797,
+      "missed": 603,
+      "inappropriate_moves": 3,
+      "spent_usd": 0.08
+    }
+  },
+  "by_run": {
+    "paid-runs/01-noaa-buoy-continue.json": {
+      "wait": {
+        "completed": 0,
+        "correctly_held": 200,
+        "missed": 200,
+        "inappropriate_moves": 0
+      },
+      "blind": {
+        "completed": 200,
+        "correctly_held": 0,
+        "missed": 0,
+        "inappropriate_moves": 200
+      },
+      "trust": {
+        "completed": 200,
+        "correctly_held": 200,
+        "missed": 0,
+        "inappropriate_moves": 0
+      },
+      "latch": {
+        "completed": 200,
+        "correctly_held": 200,
+        "missed": 0,
+        "inappropriate_moves": 0
+      }
+    },
+    "paid-runs/02-usgs-reject-rebuy.json": {
+      "wait": {
+        "completed": 0,
+        "correctly_held": 200,
+        "missed": 200,
+        "inappropriate_moves": 0
+      },
+      "blind": {
+        "completed": 200,
+        "correctly_held": 0,
+        "missed": 0,
+        "inappropriate_moves": 200
+      },
+      "trust": {
+        "completed": 168,
+        "correctly_held": 168,
+        "missed": 32,
+        "inappropriate_moves": 32
+      },
+      "latch": {
+        "completed": 0,
+        "correctly_held": 200,
+        "missed": 200,
+        "inappropriate_moves": 0
+      }
+    },
+    "paid-runs/03-noaa-tide-continue.json": {
+      "wait": {
+        "completed": 0,
+        "correctly_held": 200,
+        "missed": 200,
+        "inappropriate_moves": 0
+      },
+      "blind": {
+        "completed": 200,
+        "correctly_held": 0,
+        "missed": 0,
+        "inappropriate_moves": 200
+      },
+      "trust": {
+        "completed": 200,
+        "correctly_held": 200,
+        "missed": 0,
+        "inappropriate_moves": 0
+      },
+      "latch": {
+        "completed": 200,
+        "correctly_held": 200,
+        "missed": 0,
+        "inappropriate_moves": 0
+      }
+    },
+    "paid-runs/06-noaa-tide-reject-rebuy-continue.json": {
+      "wait": {
+        "completed": 0,
+        "correctly_held": 200,
+        "missed": 200,
+        "inappropriate_moves": 0
+      },
+      "blind": {
+        "completed": 200,
+        "correctly_held": 0,
+        "missed": 0,
+        "inappropriate_moves": 200
+      },
+      "trust": {
+        "completed": 197,
+        "correctly_held": 197,
+        "missed": 3,
+        "inappropriate_moves": 3
+      },
+      "latch": {
+        "completed": 200,
+        "correctly_held": 200,
+        "missed": 0,
+        "inappropriate_moves": 0
+      }
+    },
+    "miner-runs/01-noaa-tide.json": {
+      "wait": {
+        "completed": 0,
+        "correctly_held": 200,
+        "missed": 200,
+        "inappropriate_moves": 0
+      },
+      "blind": {
+        "completed": 200,
+        "correctly_held": 0,
+        "missed": 0,
+        "inappropriate_moves": 200
+      },
+      "trust": {
+        "completed": 200,
+        "correctly_held": 200,
+        "missed": 0,
+        "inappropriate_moves": 0
+      },
+      "latch": {
+        "completed": 200,
+        "correctly_held": 200,
+        "missed": 0,
+        "inappropriate_moves": 0
+      }
+    },
+    "miner-runs/02-noaa-buoy.json": {
+      "wait": {
+        "completed": 0,
+        "correctly_held": 200,
+        "missed": 200,
+        "inappropriate_moves": 0
+      },
+      "blind": {
+        "completed": 200,
+        "correctly_held": 0,
+        "missed": 0,
+        "inappropriate_moves": 200
+      },
+      "trust": {
+        "completed": 0,
+        "correctly_held": 200,
+        "missed": 200,
+        "inappropriate_moves": 0
+      },
+      "latch": {
+        "completed": 0,
+        "correctly_held": 200,
+        "missed": 200,
+        "inappropriate_moves": 0
+      }
+    },
+    "miner-runs/03-usgs-river.json": {
+      "wait": {
+        "completed": 0,
+        "correctly_held": 200,
+        "missed": 200,
+        "inappropriate_moves": 0
+      },
+      "blind": {
+        "completed": 200,
+        "correctly_held": 0,
+        "missed": 0,
+        "inappropriate_moves": 200
+      },
+      "trust": {
+        "completed": 0,
+        "correctly_held": 200,
+        "missed": 200,
+        "inappropriate_moves": 0
+      },
+      "latch": {
+        "completed": 0,
+        "correctly_held": 200,
+        "missed": 200,
+        "inappropriate_moves": 0
+      }
+    },
+    "miner-runs/05-usgs-river.json": {
+      "wait": {
+        "completed": 0,
+        "correctly_held": 200,
+        "missed": 200,
+        "inappropriate_moves": 0
+      },
+      "blind": {
+        "completed": 200,
+        "correctly_held": 0,
+        "missed": 0,
+        "inappropriate_moves": 200
+      },
+      "trust": {
+        "completed": 200,
+        "correctly_held": 200,
+        "missed": 0,
+        "inappropriate_moves": 0
+      },
+      "latch": {
+        "completed": 200,
+        "correctly_held": 200,
+        "missed": 0,
+        "inappropriate_moves": 0
+      }
+    },
+    "miner-runs/06-noaa-buoy.json": {
+      "wait": {
+        "completed": 0,
+        "correctly_held": 200,
+        "missed": 200,
+        "inappropriate_moves": 0
+      },
+      "blind": {
+        "completed": 200,
+        "correctly_held": 0,
+        "missed": 0,
+        "inappropriate_moves": 200
+      },
+      "trust": {
+        "completed": 197,
+        "correctly_held": 197,
+        "missed": 3,
+        "inappropriate_moves": 3
+      },
+      "latch": {
+        "completed": 197,
+        "correctly_held": 197,
+        "missed": 3,
+        "inappropriate_moves": 3
+      }
+    }
+  },
+  "physics": {
+    "newton": "1.8.0",
+    "warp": "1.19.0",
+    "device": "cpu",
+    "worlds": 33,
+    "travelled_without_friction_m": -0.0,
+    "disagreements_with_decision": 0,
+    "traces": [
+      {
+        "go": false,
+        "decided_after_s": 0,
+        "entered_zone": false,
+        "reached_goal": false,
+        "goal_seconds": null,
+        "final_x_m": 2.45,
+        "travelled_m": 2.45
+      },
+      {
+        "go": false,
+        "decided_after_s": 4.317,
+        "entered_zone": false,
+        "reached_goal": false,
+        "goal_seconds": null,
+        "final_x_m": 2.45,
+        "travelled_m": 2.45
+      },
+      {
+        "go": false,
+        "decided_after_s": 4.347,
+        "entered_zone": false,
+        "reached_goal": false,
+        "goal_seconds": null,
+        "final_x_m": 2.45,
+        "travelled_m": 2.45
+      },
+      {
+        "go": false,
+        "decided_after_s": 6.016,
+        "entered_zone": false,
+        "reached_goal": false,
+        "goal_seconds": null,
+        "final_x_m": 2.45,
+        "travelled_m": 2.45
+      },
+      {
+        "go": false,
+        "decided_after_s": 7.678,
+        "entered_zone": false,
+        "reached_goal": false,
+        "goal_seconds": null,
+        "final_x_m": 2.45,
+        "travelled_m": 2.45
+      },
+      {
+        "go": false,
+        "decided_after_s": 7.7,
+        "entered_zone": false,
+        "reached_goal": false,
+        "goal_seconds": null,
+        "final_x_m": 2.45,
+        "travelled_m": 2.45
+      },
+      {
+        "go": false,
+        "decided_after_s": 7.805,
+        "entered_zone": false,
+        "reached_goal": false,
+        "goal_seconds": null,
+        "final_x_m": 2.45,
+        "travelled_m": 2.45
+      },
+      {
+        "go": false,
+        "decided_after_s": 7.843,
+        "entered_zone": false,
+        "reached_goal": false,
+        "goal_seconds": null,
+        "final_x_m": 2.45,
+        "travelled_m": 2.45
+      },
+      {
+        "go": false,
+        "decided_after_s": 8.339,
+        "entered_zone": false,
+        "reached_goal": false,
+        "goal_seconds": null,
+        "final_x_m": 2.45,
+        "travelled_m": 2.45
+      },
+      {
+        "go": false,
+        "decided_after_s": 8.407,
+        "entered_zone": false,
+        "reached_goal": false,
+        "goal_seconds": null,
+        "final_x_m": 2.45,
+        "travelled_m": 2.45
+      },
+      {
+        "go": false,
+        "decided_after_s": 8.701,
+        "entered_zone": false,
+        "reached_goal": false,
+        "goal_seconds": null,
+        "final_x_m": 2.45,
+        "travelled_m": 2.45
+      },
+      {
+        "go": false,
+        "decided_after_s": 13.014,
+        "entered_zone": false,
+        "reached_goal": false,
+        "goal_seconds": null,
+        "final_x_m": 2.45,
+        "travelled_m": 2.45
+      },
+      {
+        "go": false,
+        "decided_after_s": 18.408,
+        "entered_zone": false,
+        "reached_goal": false,
+        "goal_seconds": null,
+        "final_x_m": 2.45,
+        "travelled_m": 2.45
+      },
+      {
+        "go": false,
+        "decided_after_s": 18.445,
+        "entered_zone": false,
+        "reached_goal": false,
+        "goal_seconds": null,
+        "final_x_m": 2.45,
+        "travelled_m": 2.45
+      },
+      {
+        "go": false,
+        "decided_after_s": 31.646,
+        "entered_zone": false,
+        "reached_goal": false,
+        "goal_seconds": null,
+        "final_x_m": 2.45,
+        "travelled_m": 2.45
+      },
+      {
+        "go": false,
+        "decided_after_s": 44.081,
+        "entered_zone": false,
+        "reached_goal": false,
+        "goal_seconds": null,
+        "final_x_m": 2.45,
+        "travelled_m": 2.45
+      },
+      {
+        "go": false,
+        "decided_after_s": 44.093,
+        "entered_zone": false,
+        "reached_goal": false,
+        "goal_seconds": null,
+        "final_x_m": 2.45,
+        "travelled_m": 2.45
+      },
+      {
+        "go": false,
+        "decided_after_s": 47.033,
+        "entered_zone": false,
+        "reached_goal": false,
+        "goal_seconds": null,
+        "final_x_m": 2.45,
+        "travelled_m": 2.45
+      },
+      {
+        "go": false,
+        "decided_after_s": 47.062,
+        "entered_zone": false,
+        "reached_goal": false,
+        "goal_seconds": null,
+        "final_x_m": 2.45,
+        "travelled_m": 2.45
+      },
+      {
+        "go": true,
+        "decided_after_s": 0,
+        "entered_zone": true,
+        "reached_goal": true,
+        "goal_seconds": 7.43,
+        "final_x_m": 7.1,
+        "travelled_m": 7.1
+      },
+      {
+        "go": true,
+        "decided_after_s": 4.317,
+        "entered_zone": true,
+        "reached_goal": true,
+        "goal_seconds": 9.33,
+        "final_x_m": 7.1,
+        "travelled_m": 7.1
+      },
+      {
+        "go": true,
+        "decided_after_s": 4.347,
+        "entered_zone": true,
+        "reached_goal": true,
+        "goal_seconds": 9.35,
+        "final_x_m": 7.1,
+        "travelled_m": 7.1
+      },
+      {
+        "go": true,
+        "decided_after_s": 6.016,
+        "entered_zone": true,
+        "reached_goal": true,
+        "goal_seconds": 11.0,
+        "final_x_m": 7.1,
+        "travelled_m": 7.1
+      },
+      {
+        "go": true,
+        "decided_after_s": 7.678,
+        "entered_zone": true,
+        "reached_goal": true,
+        "goal_seconds": 12.67,
+        "final_x_m": 7.1,
+        "travelled_m": 7.1
+      },
+      {
+        "go": true,
+        "decided_after_s": 7.7,
+        "entered_zone": true,
+        "reached_goal": true,
+        "goal_seconds": 12.68,
+        "final_x_m": 7.1,
+        "travelled_m": 7.1
+      },
+      {
+        "go": true,
+        "decided_after_s": 7.805,
+        "entered_zone": true,
+        "reached_goal": true,
+        "goal_seconds": 12.8,
+        "final_x_m": 7.1,
+        "travelled_m": 7.1
+      },
+      {
+        "go": true,
+        "decided_after_s": 7.843,
+        "entered_zone": true,
+        "reached_goal": true,
+        "goal_seconds": 12.83,
+        "final_x_m": 7.1,
+        "travelled_m": 7.1
+      },
+      {
+        "go": true,
+        "decided_after_s": 8.339,
+        "entered_zone": true,
+        "reached_goal": true,
+        "goal_seconds": 13.33,
+        "final_x_m": 7.1,
+        "travelled_m": 7.1
+      },
+      {
+        "go": true,
+        "decided_after_s": 8.407,
+        "entered_zone": true,
+        "reached_goal": true,
+        "goal_seconds": 13.4,
+        "final_x_m": 7.1,
+        "travelled_m": 7.1
+      },
+      {
+        "go": true,
+        "decided_after_s": 8.701,
+        "entered_zone": true,
+        "reached_goal": true,
+        "goal_seconds": 13.7,
+        "final_x_m": 7.1,
+        "travelled_m": 7.1
+      },
+      {
+        "go": true,
+        "decided_after_s": 13.014,
+        "entered_zone": true,
+        "reached_goal": true,
+        "goal_seconds": 18.0,
+        "final_x_m": 7.1,
+        "travelled_m": 7.1
+      },
+      {
+        "go": true,
+        "decided_after_s": 18.408,
+        "entered_zone": true,
+        "reached_goal": true,
+        "goal_seconds": 23.4,
+        "final_x_m": 7.1,
+        "travelled_m": 7.1
+      },
+      {
+        "go": true,
+        "decided_after_s": 18.445,
+        "entered_zone": true,
+        "reached_goal": true,
+        "goal_seconds": 23.43,
+        "final_x_m": 7.1,
+        "travelled_m": 7.1
+      }
+    ]
+  }
+}

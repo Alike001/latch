@@ -1,0 +1,431 @@
+{
+ "0x673e922a4f522beb39b5c53e9aed79de073e47ce92636b0aea5bd8f9f2e3bf0f": {
+  "mission": "A",
+  "signal": {
+   "signal_hash": "0x673e922a4f522beb39b5c53e9aed79de073e47ce92636b0aea5bd8f9f2e3bf0f",
+   "kind": "direct_result",
+   "signal": {
+    "id": "265154aa-a74d-44f8-b2b9-6e038270dfbb",
+    "signal_hash": "0x673e922a4f522beb39b5c53e9aed79de073e47ce92636b0aea5bd8f9f2e3bf0f",
+    "kind": "direct_result",
+    "wallet_address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+    "miner_slug": "latch-telemetry",
+    "subnet_id": "7317701",
+    "intent_id": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+    "result_id": "eb2e3cae-76fe-4761-8f3a-82b8f3c479c1",
+    "created_at": "2026-12-01T03:01:52.817159Z"
+   },
+   "payload": {
+    "intent_id": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+    "miner_slug": "latch-telemetry",
+    "subnet_id": "7317701",
+    "wallet_address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+    "request": "[intent] SENSOR_TELEMETRY_VERIFY_GENERAL → {\"metric\":\"water temperature\",\"sensor\":\"NOAA CO-OPS station 8454000\"}",
+    "response": {
+     "integrity": "not_required",
+     "metric": "water temperature",
+     "observed_at": "2026-12-01T02:54:00.000Z",
+     "sensor": "NOAA CO-OPS station 8454000",
+     "served_at": "2026-12-01T03:01:50.173Z",
+     "source": "NOAA CO-OPS",
+     "unit": "°C",
+     "value": 9.5
+    },
+    "timestamp": "2026-12-01T03:01:50.344875545Z"
+   },
+   "result": {
+    "id": "eb2e3cae-76fe-4761-8f3a-82b8f3c479c1",
+    "type": "direct",
+    "source": "user",
+    "status": "success",
+    "created_at": "2026-12-01T03:01:52.814534Z",
+    "signal_hash": "0x673e922a4f522beb39b5c53e9aed79de073e47ce92636b0aea5bd8f9f2e3bf0f",
+    "routing_mode": "auto",
+    "question": {
+     "hash": "d8864709e024455cd3bbe72109c47ef9937effc075f3dd7ff115dd8722bee18f",
+     "text": "[intent] SENSOR_TELEMETRY_VERIFY_GENERAL → {\"metric\":\"water temperature\",\"sensor\":\"NOAA CO-OPS station 8454000\"}",
+     "category": "",
+     "interest_score": 0,
+     "affected_pct": 0,
+     "audience_pct": 0,
+     "source_url": ""
+    },
+    "routing": {
+     "subnet_id": "7317701",
+     "subnet_name": "Latch Telemetry Provider",
+     "miner_slug": "latch-telemetry",
+     "reasoning": "Intent: miner latch-telemetry given by the caller\nMiner: input schema v3 mapped in code to GET /telemetry",
+     "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL"
+    },
+    "execution": {
+     "result": {
+      "integrity": "not_required",
+      "metric": "water temperature",
+      "observed_at": "2026-12-01T02:54:00.000Z",
+      "sensor": "NOAA CO-OPS station 8454000",
+      "served_at": "2026-12-01T03:01:50.173Z",
+      "source": "NOAA CO-OPS",
+      "unit": "°C",
+      "value": 9.5
+     },
+     "cost_usd": 0.01,
+     "duration_ms": 1566,
+     "timestamp": "2026-12-01T03:01:50.344875545Z"
+    }
+   },
+   "verification": {
+    "algorithm": "keccak256",
+    "commitment": "payload",
+    "verified": true
+   }
+  }
+ },
+ "0xef1d5191cf1ee536aaa9b238063ec0bc63ab8dafe215280036d12db9d772c7a2": {
+  "mission": "B",
+  "signal": {
+   "signal_hash": "0xef1d5191cf1ee536aaa9b238063ec0bc63ab8dafe215280036d12db9d772c7a2",
+   "kind": "direct_result",
+   "signal": {
+    "id": "59dfc816-3b51-4305-b1a3-080e9d6ddc24",
+    "signal_hash": "0xef1d5191cf1ee536aaa9b238063ec0bc63ab8dafe215280036d12db9d772c7a2",
+    "kind": "direct_result",
+    "wallet_address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+    "miner_slug": "latch-telemetry",
+    "subnet_id": "7317701",
+    "intent_id": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+    "result_id": "1b8eb059-988d-4bce-8004-dc0b598c2359",
+    "created_at": "2026-12-01T03:02:54.128116Z"
+   },
+   "payload": {
+    "intent_id": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+    "miner_slug": "latch-telemetry",
+    "subnet_id": "7317701",
+    "wallet_address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+    "request": "[intent] SENSOR_TELEMETRY_VERIFY_GENERAL → {\"metric\":\"water temperature\",\"sensor\":\"NOAA CO-OPS station 8454000\"}",
+    "response": {
+     "integrity": "not_required",
+     "metric": "water temperature",
+     "observed_at": "2026-12-01T02:54:00.000Z",
+     "sensor": "NOAA CO-OPS station 8454000",
+     "served_at": "2026-12-01T03:02:51.629Z",
+     "source": "NOAA CO-OPS",
+     "unit": "°C",
+     "value": 9.5
+    },
+    "timestamp": "2026-12-01T03:02:51.801506431Z"
+   },
+   "result": {
+    "id": "1b8eb059-988d-4bce-8004-dc0b598c2359",
+    "type": "direct",
+    "source": "user",
+    "status": "success",
+    "created_at": "2026-12-01T03:02:54.125047Z",
+    "signal_hash": "0xef1d5191cf1ee536aaa9b238063ec0bc63ab8dafe215280036d12db9d772c7a2",
+    "routing_mode": "auto",
+    "question": {
+     "hash": "d8864709e024455cd3bbe72109c47ef9937effc075f3dd7ff115dd8722bee18f",
+     "text": "[intent] SENSOR_TELEMETRY_VERIFY_GENERAL → {\"metric\":\"water temperature\",\"sensor\":\"NOAA CO-OPS station 8454000\"}",
+     "category": "",
+     "interest_score": 0,
+     "affected_pct": 0,
+     "audience_pct": 0,
+     "source_url": ""
+    },
+    "routing": {
+     "subnet_id": "7317701",
+     "subnet_name": "Latch Telemetry Provider",
+     "miner_slug": "latch-telemetry",
+     "reasoning": "Intent: miner latch-telemetry given by the caller\nMiner: input schema v3 mapped in code to GET /telemetry",
+     "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL"
+    },
+    "execution": {
+     "result": {
+      "integrity": "not_required",
+      "metric": "water temperature",
+      "observed_at": "2026-12-01T02:54:00.000Z",
+      "sensor": "NOAA CO-OPS station 8454000",
+      "served_at": "2026-12-01T03:02:51.629Z",
+      "source": "NOAA CO-OPS",
+      "unit": "°C",
+      "value": 9.5
+     },
+     "cost_usd": 0.01,
+     "duration_ms": 1342,
+     "timestamp": "2026-12-01T03:02:51.801506431Z"
+    }
+   },
+   "verification": {
+    "algorithm": "keccak256",
+    "commitment": "payload",
+    "verified": true
+   }
+  }
+ },
+ "0x8acbb5cf44b667bb992c832909180d6241faeee6cfde1fcb464a514382615f24": {
+  "mission": "C",
+  "signal": {
+   "signal_hash": "0x8acbb5cf44b667bb992c832909180d6241faeee6cfde1fcb464a514382615f24",
+   "kind": "direct_result",
+   "signal": {
+    "id": "ade4a10d-3a17-4095-bf04-9737e3d44124",
+    "signal_hash": "0x8acbb5cf44b667bb992c832909180d6241faeee6cfde1fcb464a514382615f24",
+    "kind": "direct_result",
+    "wallet_address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+    "miner_slug": "chainsight-oracle",
+    "subnet_id": "302",
+    "intent_id": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+    "result_id": "b96cc768-8fb2-4f02-8a58-53c27834b5ca",
+    "created_at": "2026-12-01T03:03:44.102185Z"
+   },
+   "payload": {
+    "intent_id": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+    "miner_slug": "chainsight-oracle",
+    "subnet_id": "302",
+    "wallet_address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+    "request": "[intent] SENSOR_TELEMETRY_VERIFY_GENERAL → {\"metric\":\"water temperature\",\"sensor\":\"NOAA CO-OPS station 8454000\"}",
+    "response": {
+     "answer": "5 °C - approximate current water temperature at NOAA CO‑OPS station 8454000.",
+     "signal": "5 °C - approximate current water temperature at NOAA CO‑OPS station 8454000."
+    },
+    "timestamp": "2026-12-01T03:03:42.821547043Z"
+   },
+   "result": {
+    "id": "b96cc768-8fb2-4f02-8a58-53c27834b5ca",
+    "type": "direct",
+    "source": "user",
+    "status": "success",
+    "created_at": "2026-12-01T03:03:44.099429Z",
+    "signal_hash": "0x8acbb5cf44b667bb992c832909180d6241faeee6cfde1fcb464a514382615f24",
+    "routing_mode": "auto",
+    "question": {
+     "hash": "d8864709e024455cd3bbe72109c47ef9937effc075f3dd7ff115dd8722bee18f",
+     "text": "[intent] SENSOR_TELEMETRY_VERIFY_GENERAL → {\"metric\":\"water temperature\",\"sensor\":\"NOAA CO-OPS station 8454000\"}",
+     "category": "",
+     "interest_score": 0,
+     "affected_pct": 0,
+     "audience_pct": 0,
+     "source_url": ""
+    },
+    "routing": {
+     "subnet_id": "302",
+     "subnet_name": "ChainSight — Universal Intelligence & Data Oracle",
+     "miner_slug": "chainsight-oracle",
+     "reasoning": "Intent: miner chainsight-oracle given by the caller\nMiner: The user is asking to verify sensor telemetry data for a specific sensor ('NOAA CO-OPS station 8454000') and metric ('water temperature'). The ChainSight miner's '/sensortel' endpoint is described as serving the 'SENSOR_TELEMETRY_VERIFY_GENERAL' intent and is suitable for checking IoT sensor telemetry value validity. The 'query' parameter is used to pass the sensor and metric information as a single string, as required by the endpoint's configuration.",
+     "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL"
+    },
+    "execution": {
+     "result": {
+      "answer": "5 °C - approximate current water temperature at NOAA CO‑OPS station 8454000.",
+      "signal": "5 °C - approximate current water temperature at NOAA CO‑OPS station 8454000."
+     },
+     "cost_usd": 0.01,
+     "duration_ms": 1362,
+     "timestamp": "2026-12-01T03:03:42.821547043Z"
+    }
+   },
+   "verification": {
+    "algorithm": "keccak256",
+    "commitment": "payload",
+    "verified": true
+   }
+  }
+ },
+ "0x22e47fc2f82339ce3c70f8e14e8189ef75bc13599c66e73909acbf952af71398": {
+  "mission": "C",
+  "signal": {
+   "signal_hash": "0x22e47fc2f82339ce3c70f8e14e8189ef75bc13599c66e73909acbf952af71398",
+   "kind": "direct_result",
+   "signal": {
+    "id": "6549139c-6114-426e-a63d-da4b431937ab",
+    "signal_hash": "0x22e47fc2f82339ce3c70f8e14e8189ef75bc13599c66e73909acbf952af71398",
+    "kind": "direct_result",
+    "wallet_address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+    "miner_slug": "zk-sensor-coastal",
+    "subnet_id": "7317615",
+    "intent_id": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+    "result_id": "34e950fd-ed5c-4114-b956-6bc9a82eea6a",
+    "created_at": "2026-12-01T03:03:48.483735Z"
+   },
+   "payload": {
+    "intent_id": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+    "miner_slug": "zk-sensor-coastal",
+    "subnet_id": "7317615",
+    "wallet_address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+    "request": "[intent] SENSOR_TELEMETRY_VERIFY_GENERAL → {\"metric\":\"water temperature\",\"sensor\":\"NOAA CO-OPS station 8454000\"}",
+    "response": {
+     "age_seconds": 586,
+     "as_of": "2026-12-01T03:03:46.213Z",
+     "attribution": "NOAA/NOS/CO-OPS federal data. No NOAA endorsement. Preserve datum and preliminary quality designations.",
+     "datum": null,
+     "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+     "license_url": "https://www.weather.gov/disclaimer",
+     "max_age_s": 1800,
+     "metric": "water temperature",
+     "model_used": false,
+     "observed_at": "2026-12-01T02:54:00.000Z",
+     "ok": true,
+     "quality_control": "publisher_tolerance_flags_zero",
+     "quality_flags": "0,0,0",
+     "raw_value": "9.5",
+     "retrieved_at": "2026-12-01T03:03:46.207Z",
+     "sensor": "NOAA CO-OPS station 8454000",
+     "source": "NOAA Center for Operational Oceanographic Products and Services",
+     "source_field": "v",
+     "source_product": "water_temperature",
+     "source_url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_temperature&station=8454000&date=latest&units=metric&time_zone=gmt&format=json&application=TelewireSensor",
+     "station_name": "Providence",
+     "summary": "9.5 °C. NOAA CO-OPS station 8454000 water temperature, observed 2026-12-01T02:54:00.000Z; NOAA publisher report, quality flags 0,0,0. Calibration is not independently verified. Source: https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_temperature&station=8454000&date=latest&units=metric&time_zone=gmt&format=json&application=TelewireSensor",
+     "unit": "°C",
+     "value": 9.5,
+     "verdict": "Reading reported",
+     "verification": "publisher_reported_not_independently_calibrated"
+    },
+    "timestamp": "2026-12-01T03:03:46.220471974Z"
+   },
+   "result": {
+    "id": "34e950fd-ed5c-4114-b956-6bc9a82eea6a",
+    "type": "direct",
+    "source": "user",
+    "status": "success",
+    "created_at": "2026-12-01T03:03:48.481089Z",
+    "signal_hash": "0x22e47fc2f82339ce3c70f8e14e8189ef75bc13599c66e73909acbf952af71398",
+    "routing_mode": "auto",
+    "question": {
+     "hash": "d8864709e024455cd3bbe72109c47ef9937effc075f3dd7ff115dd8722bee18f",
+     "text": "[intent] SENSOR_TELEMETRY_VERIFY_GENERAL → {\"metric\":\"water temperature\",\"sensor\":\"NOAA CO-OPS station 8454000\"}",
+     "category": "",
+     "interest_score": 0,
+     "affected_pct": 0,
+     "audience_pct": 0,
+     "source_url": ""
+    },
+    "routing": {
+     "subnet_id": "7317615",
+     "subnet_name": "ZK Publisher-backed Coastal and Sensor Observations",
+     "miner_slug": "zk-sensor-coastal",
+     "reasoning": "Intent: miner zk-sensor-coastal given by the caller\nMiner: input schema v3 mapped in code to GET /sensor-telemetry-verify",
+     "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL"
+    },
+    "execution": {
+     "result": {
+      "age_seconds": 586,
+      "as_of": "2026-12-01T03:03:46.213Z",
+      "attribution": "NOAA/NOS/CO-OPS federal data. No NOAA endorsement. Preserve datum and preliminary quality designations.",
+      "datum": null,
+      "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+      "license_url": "https://www.weather.gov/disclaimer",
+      "max_age_s": 1800,
+      "metric": "water temperature",
+      "model_used": false,
+      "observed_at": "2026-12-01T02:54:00.000Z",
+      "ok": true,
+      "quality_control": "publisher_tolerance_flags_zero",
+      "quality_flags": "0,0,0",
+      "raw_value": "9.5",
+      "retrieved_at": "2026-12-01T03:03:46.207Z",
+      "sensor": "NOAA CO-OPS station 8454000",
+      "source": "NOAA Center for Operational Oceanographic Products and Services",
+      "source_field": "v",
+      "source_product": "water_temperature",
+      "source_url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_temperature&station=8454000&date=latest&units=metric&time_zone=gmt&format=json&application=TelewireSensor",
+      "station_name": "Providence",
+      "summary": "9.5 °C. NOAA CO-OPS station 8454000 water temperature, observed 2026-12-01T02:54:00.000Z; NOAA publisher report, quality flags 0,0,0. Calibration is not independently verified. Source: https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_temperature&station=8454000&date=latest&units=metric&time_zone=gmt&format=json&application=TelewireSensor",
+      "unit": "°C",
+      "value": 9.5,
+      "verdict": "Reading reported",
+      "verification": "publisher_reported_not_independently_calibrated"
+     },
+     "cost_usd": 0.01,
+     "duration_ms": 1115,
+     "timestamp": "2026-12-01T03:03:46.220471974Z"
+    }
+   },
+   "verification": {
+    "algorithm": "keccak256",
+    "commitment": "payload",
+    "verified": true
+   }
+  }
+ },
+ "0xaee684f7d8dd0a6c7c09918cfa4babc78d02e5951735932682cdf4f069a89114": {
+  "mission": "D",
+  "signal": {
+   "signal_hash": "0xaee684f7d8dd0a6c7c09918cfa4babc78d02e5951735932682cdf4f069a89114",
+   "kind": "direct_result",
+   "signal": {
+    "id": "b49f27d0-18ec-4d54-89e2-c3f735e49606",
+    "signal_hash": "0xaee684f7d8dd0a6c7c09918cfa4babc78d02e5951735932682cdf4f069a89114",
+    "kind": "direct_result",
+    "wallet_address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+    "miner_slug": "latch-telemetry",
+    "subnet_id": "7317701",
+    "intent_id": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+    "result_id": "43bb9085-d28b-4103-94b2-efa5d5e7cbf4",
+    "created_at": "2026-12-01T03:04:31.243983Z"
+   },
+   "payload": {
+    "intent_id": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+    "miner_slug": "latch-telemetry",
+    "subnet_id": "7317701",
+    "wallet_address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+    "request": "[intent] SENSOR_TELEMETRY_VERIFY_GENERAL → {\"metric\":\"gage height\",\"sensor\":\"USGS site 01646500\"}",
+    "response": {
+     "integrity": "not_required",
+     "metric": "gage height",
+     "observed_at": "2026-12-01T02:50:00.000Z",
+     "sensor": "USGS site 01646500",
+     "served_at": "2026-12-01T03:04:28.564Z",
+     "source": "USGS NWIS",
+     "unit": "ft",
+     "value": 4.71
+    },
+    "timestamp": "2026-12-01T03:04:28.736553339Z"
+   },
+   "result": {
+    "id": "43bb9085-d28b-4103-94b2-efa5d5e7cbf4",
+    "type": "direct",
+    "source": "user",
+    "status": "success",
+    "created_at": "2026-12-01T03:04:31.240105Z",
+    "signal_hash": "0xaee684f7d8dd0a6c7c09918cfa4babc78d02e5951735932682cdf4f069a89114",
+    "routing_mode": "auto",
+    "question": {
+     "hash": "f403e1ccde73a90211817149dc5627a51646c663255519f238f1ee946881464e",
+     "text": "[intent] SENSOR_TELEMETRY_VERIFY_GENERAL → {\"metric\":\"gage height\",\"sensor\":\"USGS site 01646500\"}",
+     "category": "",
+     "interest_score": 0,
+     "affected_pct": 0,
+     "audience_pct": 0,
+     "source_url": ""
+    },
+    "routing": {
+     "subnet_id": "7317701",
+     "subnet_name": "Latch Telemetry Provider",
+     "miner_slug": "latch-telemetry",
+     "reasoning": "Intent: miner latch-telemetry given by the caller\nMiner: input schema v3 mapped in code to GET /telemetry",
+     "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL"
+    },
+    "execution": {
+     "result": {
+      "integrity": "not_required",
+      "metric": "gage height",
+      "observed_at": "2026-12-01T02:50:00.000Z",
+      "sensor": "USGS site 01646500",
+      "served_at": "2026-12-01T03:04:28.564Z",
+      "source": "USGS NWIS",
+      "unit": "ft",
+      "value": 4.71
+     },
+     "cost_usd": 0.01,
+     "duration_ms": 1635,
+     "timestamp": "2026-12-01T03:04:28.736553339Z"
+    }
+   },
+   "verification": {
+    "algorithm": "keccak256",
+    "commitment": "payload",
+    "verified": true
+   }
+  }
+ }
+}

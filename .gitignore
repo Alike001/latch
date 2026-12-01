@@ -10,3 +10,4 @@ coverage/
 .telegraph/
 
 vendor/
+__pycache__/

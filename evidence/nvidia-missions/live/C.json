@@ -1,0 +1,351 @@
+{
+  "mission": {
+    "rule": "at_most",
+    "limit": 15.0
+  },
+  "newton": "1.8.0",
+  "decided": {
+    "sim_s": 8.48,
+    "wall_s": 12.94,
+    "go": true
+  },
+  "controller_error": null,
+  "accepted_value": 9.5,
+  "physical_outcome": {
+    "entered_zone": true,
+    "reached_goal": true,
+    "goal_seconds": 13.47,
+    "final_x_m": 7.1,
+    "travelled_m": 7.1
+  },
+  "purchase_record": {
+    "event": "latch_paid_recovery",
+    "network": "ethereum-sepolia-telegraph-testnet",
+    "simulated": {
+      "machine": true,
+      "telegraphPurchase": false
+    },
+    "startedAt": "2026-12-01T03:03:38.876Z",
+    "finishedAt": "2026-12-01T03:03:48.719Z",
+    "payer": "0x95dC03c1F3937341aEa4943fC5376085fDffBEba",
+    "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+    "providersInOrder": [
+      "302",
+      "7317615"
+    ],
+    "request": {
+      "sensor": "NOAA CO-OPS station 8454000",
+      "metric": "water temperature",
+      "acceptedUnits": [
+        "°C"
+      ],
+      "maxAgeSeconds": 1800,
+      "plausibleRange": {
+        "min": -5,
+        "max": 40
+      },
+      "requireIntegrity": false
+    },
+    "localReading": null,
+    "spendPolicy": {
+      "maxPerPurchaseUusdc": 10000,
+      "maxAttemptsPerCapability": 2,
+      "maxSessionSpendUusdc": 20000,
+      "authorized": true
+    },
+    "asks": [
+      {
+        "providerId": "302",
+        "startedAt": "2026-12-01T03:03:38.885Z",
+        "reading": {
+          "sensor": null,
+          "metric": "water temperature",
+          "value": null,
+          "unit": "°C",
+          "observedAt": null,
+          "source": "telegraph:302"
+        },
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x8acbb5cf44b667bb992c832909180d6241faeee6cfde1fcb464a514382615f24",
+        "wallClockMs": 5455
+      },
+      {
+        "providerId": "7317615",
+        "startedAt": "2026-12-01T03:03:44.341Z",
+        "reading": {
+          "sensor": "NOAA CO-OPS station 8454000",
+          "metric": "water temperature",
+          "value": 9.5,
+          "unit": "°C",
+          "observedAt": "2026-12-01T02:54:00.000Z",
+          "source": "telegraph:7317615"
+        },
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x22e47fc2f82339ce3c70f8e14e8189ef75bc13599c66e73909acbf952af71398",
+        "wallClockMs": 4378
+      }
+    ],
+    "result": {
+      "task": {
+        "id": "task-1796094218876",
+        "machineId": "controller-cli",
+        "name": "Continue only with trusted water temperature",
+        "state": "RUNNING",
+        "requiredTelemetry": [
+          {
+            "sensor": "NOAA CO-OPS station 8454000",
+            "metric": "water temperature"
+          }
+        ]
+      },
+      "localDecision": {
+        "accepted": false,
+        "checks": [
+          {
+            "key": "availability",
+            "ok": false,
+            "reason": "telemetry_unavailable"
+          }
+        ],
+        "action": "REBUY"
+      },
+      "acquisitionAttempted": true,
+      "attemptsUsed": 2,
+      "acquisitionErrors": [],
+      "purchases": [
+        {
+          "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+          "providerId": "302",
+          "priceUusdc": 10000,
+          "latencyMs": 1362,
+          "signalId": "0x8acbb5cf44b667bb992c832909180d6241faeee6cfde1fcb464a514382615f24",
+          "paymentRail": "escrow",
+          "paymentReceipt": {
+            "receipt_hash": "0x1f4173810357f1da3f15bb92a787a9ed2eb98d7bd34a521bd22fb94d82c40758",
+            "rail": "escrow",
+            "payer": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+            "miner": "6204",
+            "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+            "amount_uusdc": "10000",
+            "epoch_id": 91,
+            "settlement": "epoch",
+            "chain": "telegraph",
+            "timestamp": 1796094224
+          },
+          "purchasedAt": "2026-12-01T03:03:42.821Z"
+        },
+        {
+          "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+          "providerId": "7317615",
+          "priceUusdc": 10000,
+          "latencyMs": 1115,
+          "signalId": "0x22e47fc2f82339ce3c70f8e14e8189ef75bc13599c66e73909acbf952af71398",
+          "paymentRail": "escrow",
+          "paymentReceipt": {
+            "receipt_hash": "0xf2879b423bad69469fa0b7c1701a25df9b11d6b32ab3cea4620057043461c3e4",
+            "rail": "escrow",
+            "payer": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+            "miner": "6040",
+            "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+            "amount_uusdc": "10000",
+            "epoch_id": 91,
+            "settlement": "epoch",
+            "chain": "telegraph",
+            "timestamp": 1796094228
+          },
+          "purchasedAt": "2026-12-01T03:03:46.220Z"
+        }
+      ],
+      "providerDecisions": [
+        {
+          "accepted": false,
+          "checks": [
+            {
+              "key": "availability",
+              "ok": true
+            },
+            {
+              "key": "sensor",
+              "ok": false,
+              "reason": "sensor_missing"
+            },
+            {
+              "key": "metric",
+              "ok": true
+            },
+            {
+              "key": "unit",
+              "ok": true
+            },
+            {
+              "key": "value",
+              "ok": false,
+              "reason": "value_not_finite_number"
+            },
+            {
+              "key": "future_timestamp",
+              "ok": false,
+              "reason": "observed_at_missing"
+            },
+            {
+              "key": "freshness",
+              "ok": false,
+              "reason": "observed_at_missing"
+            },
+            {
+              "key": "plausibility",
+              "ok": false,
+              "reason": "value_not_finite_number"
+            },
+            {
+              "key": "integrity",
+              "ok": true,
+              "reason": "integrity_not_required"
+            }
+          ],
+          "action": "REBUY"
+        },
+        {
+          "accepted": true,
+          "checks": [
+            {
+              "key": "availability",
+              "ok": true
+            },
+            {
+              "key": "sensor",
+              "ok": true
+            },
+            {
+              "key": "metric",
+              "ok": true
+            },
+            {
+              "key": "unit",
+              "ok": true
+            },
+            {
+              "key": "value",
+              "ok": true
+            },
+            {
+              "key": "future_timestamp",
+              "ok": true
+            },
+            {
+              "key": "freshness",
+              "ok": true
+            },
+            {
+              "key": "plausibility",
+              "ok": true
+            },
+            {
+              "key": "integrity",
+              "ok": true,
+              "reason": "integrity_not_required"
+            }
+          ],
+          "action": "CONTINUE"
+        }
+      ],
+      "spendState": {
+        "authorized": true,
+        "spentUusdc": 20000,
+        "reservedUusdc": 0,
+        "attemptsByCapability": {
+          "NOAA CO-OPS station 8454000::water temperature": 2
+        }
+      },
+      "finalDecision": {
+        "accepted": true,
+        "checks": [
+          {
+            "key": "availability",
+            "ok": true
+          },
+          {
+            "key": "sensor",
+            "ok": true
+          },
+          {
+            "key": "metric",
+            "ok": true
+          },
+          {
+            "key": "unit",
+            "ok": true
+          },
+          {
+            "key": "value",
+            "ok": true
+          },
+          {
+            "key": "future_timestamp",
+            "ok": true
+          },
+          {
+            "key": "freshness",
+            "ok": true
+          },
+          {
+            "key": "plausibility",
+            "ok": true
+          },
+          {
+            "key": "integrity",
+            "ok": true,
+            "reason": "integrity_not_required"
+          }
+        ],
+        "action": "CONTINUE"
+      }
+    },
+    "ledgerBefore": {
+      "active_root": {
+        "balance": "270000",
+        "charged": "130000",
+        "credited": "0",
+        "cutoff": 1796086056,
+        "epoch_id": 90,
+        "seq": 90
+      },
+      "address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+      "available": "250000",
+      "balance": "270000",
+      "bond_holds": "0",
+      "charge_limit": "1000000000",
+      "charged": "130000",
+      "charged_this_block": "20000",
+      "credited": "0",
+      "deposited": "400000",
+      "request": {
+        "status": "none"
+      },
+      "unbilled": "20000",
+      "withdrawn": "0"
+    },
+    "ledgerAfter": {
+      "active_root": {
+        "balance": "270000",
+        "charged": "130000",
+        "credited": "0",
+        "cutoff": 1796086056,
+        "epoch_id": 90,
+        "seq": 90
+      },
+      "address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+      "available": "230000",
+      "balance": "270000",
+      "bond_holds": "0",
+      "charge_limit": "1000000000",
+      "charged": "130000",
+      "charged_this_block": "40000",
+      "credited": "0",
+      "deposited": "400000",
+      "request": {
+        "status": "none"
+      },
+      "unbilled": "40000",
+      "withdrawn": "0"
+    }
+  }
+}

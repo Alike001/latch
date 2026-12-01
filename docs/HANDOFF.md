@@ -3194,3 +3194,11 @@ publicly accessible upload for submission.
   new registration ID. Keep the YAML byte-identical.
 - Disclose the eight self-uploaded evaluation rows about our own sensor. Do not
   claim epoch 53 or 76 ranks as independent quality.
+
+## 2026-12-01 use case #28 and Provider naming
+
+- `integrations/nvidia-newton/`: robot missions in Newton, with replay and live
+  purchases. Evidence: `evidence/nvidia-missions/`. Escrow left: $0.22.
+- Provider deployed at `d6b462e`: accepts common station names. YAML unchanged.
+- Miner scores after requalification: epochs 89 (0), 90 (0.0799), 91 (0.0785).
+- Remaining: contact and permission fields, one issue update, both official forms.

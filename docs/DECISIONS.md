@@ -52,3 +52,11 @@ only be claimed after availability is confirmed and a real ACP integration works
 A failure after a signed ask counts as spent unless Telegraph's answer shows it
 was not billed. REBUY asks the next configured Provider and never the same one
 twice. Live mode in the control room may listen on localhost only.
+
+## D015 — Commercial use case #28 (NVIDIA physical AI)
+Opened by the organizers on 2026-11-30. Its example, a warehouse machine that
+investigates missing equipment telemetry before continuing, is the existing
+Mission 11 product, so it adds an integration and changes no scope. Newton was
+chosen because it runs on CPU; Isaac Sim needs an RTX GPU. The other new use
+cases were not taken. Earlier evidence is reused unchanged. Expected judging
+value: a measured with/without-Telegraph comparison, which did not exist before.

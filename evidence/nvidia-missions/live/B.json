@@ -1,0 +1,268 @@
+{
+  "mission": {
+    "rule": "at_most",
+    "limit": 5.0
+  },
+  "newton": "1.8.0",
+  "decided": {
+    "sim_s": 5.35,
+    "wall_s": 10.31,
+    "go": false
+  },
+  "controller_error": null,
+  "accepted_value": 9.5,
+  "physical_outcome": {
+    "entered_zone": false,
+    "reached_goal": false,
+    "goal_seconds": null,
+    "final_x_m": 2.45,
+    "travelled_m": 2.45
+  },
+  "purchase_record": {
+    "event": "latch_paid_recovery",
+    "network": "ethereum-sepolia-telegraph-testnet",
+    "simulated": {
+      "machine": true,
+      "telegraphPurchase": false
+    },
+    "startedAt": "2026-12-01T03:02:49.212Z",
+    "finishedAt": "2026-12-01T03:02:54.362Z",
+    "payer": "0x95dC03c1F3937341aEa4943fC5376085fDffBEba",
+    "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+    "providersInOrder": [
+      "7317701"
+    ],
+    "request": {
+      "sensor": "NOAA CO-OPS station 8454000",
+      "metric": "water temperature",
+      "acceptedUnits": [
+        "°C"
+      ],
+      "maxAgeSeconds": 1800,
+      "plausibleRange": {
+        "min": -5,
+        "max": 40
+      },
+      "requireIntegrity": false
+    },
+    "localReading": null,
+    "spendPolicy": {
+      "maxPerPurchaseUusdc": 10000,
+      "maxAttemptsPerCapability": 1,
+      "maxSessionSpendUusdc": 10000,
+      "authorized": true
+    },
+    "asks": [
+      {
+        "providerId": "7317701",
+        "startedAt": "2026-12-01T03:02:49.223Z",
+        "reading": {
+          "sensor": "NOAA CO-OPS station 8454000",
+          "metric": "water temperature",
+          "value": 9.5,
+          "unit": "°C",
+          "observedAt": "2026-12-01T02:54:00.000Z",
+          "source": "telegraph:7317701"
+        },
+        "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xef1d5191cf1ee536aaa9b238063ec0bc63ab8dafe215280036d12db9d772c7a2",
+        "wallClockMs": 5139
+      }
+    ],
+    "result": {
+      "task": {
+        "id": "task-1796094169212",
+        "machineId": "controller-cli",
+        "name": "Continue only with trusted water temperature",
+        "state": "RUNNING",
+        "requiredTelemetry": [
+          {
+            "sensor": "NOAA CO-OPS station 8454000",
+            "metric": "water temperature"
+          }
+        ]
+      },
+      "localDecision": {
+        "accepted": false,
+        "checks": [
+          {
+            "key": "availability",
+            "ok": false,
+            "reason": "telemetry_unavailable"
+          }
+        ],
+        "action": "REBUY"
+      },
+      "acquisitionAttempted": true,
+      "attemptsUsed": 1,
+      "acquisitionErrors": [],
+      "purchases": [
+        {
+          "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+          "providerId": "7317701",
+          "providerSlug": "latch-telemetry",
+          "priceUusdc": 10000,
+          "latencyMs": 1342,
+          "signalId": "0xef1d5191cf1ee536aaa9b238063ec0bc63ab8dafe215280036d12db9d772c7a2",
+          "paymentRail": "escrow",
+          "paymentReceipt": {
+            "receipt_hash": "0xb560a9f7c2f93537d0a7c9a9ad4385761568c5c9cc3f55d855c167b74810f7d4",
+            "rail": "escrow",
+            "payer": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+            "miner": "6159",
+            "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+            "amount_uusdc": "10000",
+            "epoch_id": 91,
+            "settlement": "epoch",
+            "chain": "telegraph",
+            "timestamp": 1796094174
+          },
+          "purchasedAt": "2026-12-01T03:02:51.801Z"
+        }
+      ],
+      "providerDecisions": [
+        {
+          "accepted": true,
+          "checks": [
+            {
+              "key": "availability",
+              "ok": true
+            },
+            {
+              "key": "sensor",
+              "ok": true
+            },
+            {
+              "key": "metric",
+              "ok": true
+            },
+            {
+              "key": "unit",
+              "ok": true
+            },
+            {
+              "key": "value",
+              "ok": true
+            },
+            {
+              "key": "future_timestamp",
+              "ok": true
+            },
+            {
+              "key": "freshness",
+              "ok": true
+            },
+            {
+              "key": "plausibility",
+              "ok": true
+            },
+            {
+              "key": "integrity",
+              "ok": true,
+              "reason": "integrity_not_required"
+            }
+          ],
+          "action": "CONTINUE"
+        }
+      ],
+      "spendState": {
+        "authorized": true,
+        "spentUusdc": 10000,
+        "reservedUusdc": 0,
+        "attemptsByCapability": {
+          "NOAA CO-OPS station 8454000::water temperature": 1
+        }
+      },
+      "finalDecision": {
+        "accepted": true,
+        "checks": [
+          {
+            "key": "availability",
+            "ok": true
+          },
+          {
+            "key": "sensor",
+            "ok": true
+          },
+          {
+            "key": "metric",
+            "ok": true
+          },
+          {
+            "key": "unit",
+            "ok": true
+          },
+          {
+            "key": "value",
+            "ok": true
+          },
+          {
+            "key": "future_timestamp",
+            "ok": true
+          },
+          {
+            "key": "freshness",
+            "ok": true
+          },
+          {
+            "key": "plausibility",
+            "ok": true
+          },
+          {
+            "key": "integrity",
+            "ok": true,
+            "reason": "integrity_not_required"
+          }
+        ],
+        "action": "CONTINUE"
+      }
+    },
+    "ledgerBefore": {
+      "active_root": {
+        "balance": "270000",
+        "charged": "130000",
+        "credited": "0",
+        "cutoff": 1796086056,
+        "epoch_id": 90,
+        "seq": 90
+      },
+      "address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+      "available": "260000",
+      "balance": "270000",
+      "bond_holds": "0",
+      "charge_limit": "1000000000",
+      "charged": "130000",
+      "charged_this_block": "10000",
+      "credited": "0",
+      "deposited": "400000",
+      "request": {
+        "status": "none"
+      },
+      "unbilled": "10000",
+      "withdrawn": "0"
+    },
+    "ledgerAfter": {
+      "active_root": {
+        "balance": "270000",
+        "charged": "130000",
+        "credited": "0",
+        "cutoff": 1796086056,
+        "epoch_id": 90,
+        "seq": 90
+      },
+      "address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+      "available": "250000",
+      "balance": "270000",
+      "bond_holds": "0",
+      "charge_limit": "1000000000",
+      "charged": "130000",
+      "charged_this_block": "20000",
+      "credited": "0",
+      "deposited": "400000",
+      "request": {
+        "status": "none"
+      },
+      "unbilled": "20000",
+      "withdrawn": "0"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+name: NVIDIA Newton missions
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "integrations/nvidia-newton/**"
+      - ".github/workflows/nvidia-newton.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  missions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - run: pip install -r integrations/nvidia-newton/requirements.txt
+      - run: python -m unittest discover -s integrations/nvidia-newton -v
+      - run: python integrations/nvidia-newton/missions.py --out result.json
+      - run: cat result.json
+        if: always()

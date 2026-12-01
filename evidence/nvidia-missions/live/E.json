@@ -1,0 +1,156 @@
+{
+  "mission": {
+    "rule": "at_most",
+    "limit": 15.0
+  },
+  "newton": "1.8.0",
+  "decided": {
+    "sim_s": 1.97,
+    "wall_s": 3.62,
+    "go": false
+  },
+  "controller_error": null,
+  "accepted_value": null,
+  "physical_outcome": {
+    "entered_zone": false,
+    "reached_goal": false,
+    "goal_seconds": null,
+    "final_x_m": 2.45,
+    "travelled_m": 2.45
+  },
+  "purchase_record": {
+    "event": "latch_paid_recovery",
+    "network": "ethereum-sepolia-telegraph-testnet",
+    "simulated": {
+      "machine": true,
+      "telegraphPurchase": false
+    },
+    "startedAt": "2026-12-01T03:00:59.641Z",
+    "finishedAt": "2026-12-01T03:00:59.648Z",
+    "payer": "0x95dC03c1F3937341aEa4943fC5376085fDffBEba",
+    "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+    "providersInOrder": [
+      "7317701"
+    ],
+    "request": {
+      "sensor": "NOAA CO-OPS station 8454000",
+      "metric": "water temperature",
+      "acceptedUnits": [
+        "°C"
+      ],
+      "maxAgeSeconds": 1800,
+      "plausibleRange": {
+        "min": -5,
+        "max": 40
+      },
+      "requireIntegrity": false
+    },
+    "localReading": null,
+    "spendPolicy": {
+      "maxPerPurchaseUusdc": 10000,
+      "maxAttemptsPerCapability": 1,
+      "maxSessionSpendUusdc": 10000,
+      "authorized": false
+    },
+    "asks": [],
+    "result": {
+      "task": {
+        "id": "task-1796094059641",
+        "machineId": "controller-cli",
+        "name": "Continue only with trusted water temperature",
+        "state": "HOLD",
+        "requiredTelemetry": [
+          {
+            "sensor": "NOAA CO-OPS station 8454000",
+            "metric": "water temperature"
+          }
+        ]
+      },
+      "localDecision": {
+        "accepted": false,
+        "checks": [
+          {
+            "key": "availability",
+            "ok": false,
+            "reason": "telemetry_unavailable"
+          }
+        ],
+        "action": "HOLD"
+      },
+      "acquisitionAttempted": false,
+      "attemptsUsed": 0,
+      "acquisitionErrors": [],
+      "purchases": [],
+      "providerDecisions": [],
+      "spendState": {
+        "authorized": false,
+        "spentUusdc": 0,
+        "reservedUusdc": 0,
+        "attemptsByCapability": {}
+      },
+      "spendBlock": {
+        "allowed": false,
+        "reason": "spend_revoked"
+      },
+      "finalDecision": {
+        "accepted": false,
+        "checks": [
+          {
+            "key": "availability",
+            "ok": false,
+            "reason": "telemetry_unavailable"
+          }
+        ],
+        "action": "HOLD"
+      }
+    },
+    "ledgerBefore": {
+      "active_root": {
+        "balance": "270000",
+        "charged": "130000",
+        "credited": "0",
+        "cutoff": 1796086056,
+        "epoch_id": 90,
+        "seq": 90
+      },
+      "address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+      "available": "270000",
+      "balance": "270000",
+      "bond_holds": "0",
+      "charge_limit": "1000000000",
+      "charged": "130000",
+      "charged_this_block": "0",
+      "credited": "0",
+      "deposited": "400000",
+      "request": {
+        "status": "none"
+      },
+      "unbilled": "0",
+      "withdrawn": "0"
+    },
+    "ledgerAfter": {
+      "active_root": {
+        "balance": "270000",
+        "charged": "130000",
+        "credited": "0",
+        "cutoff": 1796086056,
+        "epoch_id": 90,
+        "seq": 90
+      },
+      "address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+      "available": "270000",
+      "balance": "270000",
+      "bond_holds": "0",
+      "charge_limit": "1000000000",
+      "charged": "130000",
+      "charged_this_block": "0",
+      "credited": "0",
+      "deposited": "400000",
+      "request": {
+        "status": "none"
+      },
+      "unbilled": "0",
+      "withdrawn": "0"
+    }
+  }
+}

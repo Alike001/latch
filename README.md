@@ -21,6 +21,7 @@ prizes.
 | Apps & Agents evidence | [six runs through the spending policy](evidence/paid-runs/README.md) |
 | Miners / Providers evidence | [seven paid checks, failures included](evidence/miner-runs/README.md) |
 | Virtuals ACP (use case #07) | [five on-chain jobs with all 30 transactions](evidence/acp-testnet/README.md) |
+| NVIDIA physical AI (use case #28) | [robot missions in Newton, with and without Telegraph](integrations/nvidia-newton/README.md) |
 | Reproduce it | [without a wallet](#try-it-without-a-wallet) or [with your own input](#run-it-on-your-own-input) |
 | Limits | [what is simulated and what is not claimed](#honest-limits) |
 
@@ -185,7 +186,7 @@ resends a signed payment.
 - Testnet only. No production customers, revenue or independent adoption is claimed.
 - The machine is simulated. One sensor of Latch's own Provider is simulated; its NOAA and USGS readings are real.
 - The ACP jobs ran on testnet between two agents of this project. Virtuals' registry was not used, because its testnet sign-in answered HTTP 401.
-- Provider `7317701` was disqualified for refusing sensors it did not serve, and was requalified on 2026-11-30 after the fixes. This project uploaded 40 evaluation rows, eight about its own simulated sensor, so ranks that may come from them are not claimed as independent quality. Details: [submission text](docs/H2_SUBMISSION_DRAFTS.md#evaluation-disclosure-provider-entry).
+- Provider `7317701` was disqualified for refusing sensors it did not serve, and was requalified on 2026-11-30 after the fixes. This project uploaded 40 evaluation rows, eight about its own simulated sensor, so ranks that may come from them, including epochs 90 and 91 (0.08, ranks 6 and 7), are not claimed as independent quality. Details: [submission text](docs/H2_SUBMISSION_DRAFTS.md#evaluation-disclosure-provider-entry).
 - The purchases above are from Providers Latch does not operate, but were made by this project.
 - Telegraph's answer for this Intent carries no signature, so paid readings are not checked for cryptographic integrity.
 - Latch supports operational decisions. It does not replace emergency stop, collision avoidance or certified safety systems.

@@ -140,6 +140,17 @@ Registry discovery limitation: Virtuals' testnet registry needs a sign-in at
 `app-dev.virtuals.io` that answered HTTP 401, so the buyer found the offering on
 the seller's endpoint. The sign-in was not bypassed.
 
+### Commercial use case #28 (NVIDIA physical AI)
+
+A simulated cart in Newton, the physics engine built on NVIDIA Warp, asks Latch
+for a missing reading before entering a zone. Across 3,600 missions made from
+nine recorded runs, trusting the first Telegraph answer caused 38 wrong moves
+and Latch caused 3, while completing 165 fewer missions. Without Telegraph, a
+waiting cart completed none. Five live missions then bought their own readings
+for $0.05: three entered, one stopped on the cart's own limit despite CONTINUE,
+and one held with spending revoked. Method, reusable client and limits:
+`integrations/nvidia-newton/README.md`.
+
 ## Entry 2 — Miners / Providers
 
 ### Track and Intent
@@ -217,7 +228,10 @@ Eight concern `cold-zone-b-temp`, the Provider's own sensor and, until
 0.5) and rank 2 in epoch 76 (0.0839) are therefore not claimed as independent
 quality. Rank 2 in epoch 37 (0.9356) predates activation of those rows. In most
 other epochs it answered 404 and scored 0, and it was disqualified at epoch 78
-under a rule Telegraph changed on 2026-11-30. Scores:
+under a rule Telegraph changed on 2026-11-30. After requalification it scored 0
+(rank 7, refused a sensor) in epoch 89, 0.0799 (rank 6) in epoch 90 and 0.0785
+(rank 7) in epoch 91. The scored questions are not public, so these may also
+come from those rows. Scores:
 `https://devnode.telegraphprotocol.com/scores?miner=latch-telemetry&intent=SENSOR_TELEMETRY_VERIFY_GENERAL`
 
 ## Remaining submission checklist

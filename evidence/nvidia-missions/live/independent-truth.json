@@ -1,0 +1,23 @@
+{
+ "fetched": "2026-12-01T03:05Z, directly from each publisher",
+ "NOAA CO-OPS 8454000 water temperature (°C)": [
+  [
+   "2026-12-01T02:54Z",
+   9.5
+  ],
+  [
+   "2026-12-01T03:00Z",
+   9.5
+  ]
+ ],
+ "USGS 01646500 gage height (ft)": [
+  [
+   "2026-12-01T02:45Z",
+   4.71
+  ],
+  [
+   "2026-12-01T02:50Z",
+   4.71
+  ]
+ ]
+}
