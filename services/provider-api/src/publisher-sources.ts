@@ -133,33 +133,37 @@ function ndbc(column: string, unit: string) {
 
 const SOURCES: Source[] = [
   {
-    pattern: /^(?:NOAA )?CO-OPS (?:station )?(\d{7})$/i,
+    pattern: /^(?:(?:NOAA )?CO-?OPS[ -](?:tide )?(?:(?:station|gauge|gage) )?|NOAA tide (?:station|gauge|gage) )(\d{7})$/i,
     publisher: "NOAA CO-OPS",
     maxAgeSeconds: 1_800,
     metrics: {
       "water temperature": coops("water_temperature", "°C"),
       "air temperature": coops("air_temperature", "°C"),
       "air pressure": coops("air_pressure", "hPa"),
+      "barometric pressure": coops("air_pressure", "hPa"),
     },
   },
   {
-    pattern: /^(?:NOAA )?NDBC (?:station |buoy )?([0-9A-Z]{5})$/i,
+    pattern: /^(?:(?:NOAA )?NDBC[ -](?:station |buoy )?|NOAA buoy )([0-9A-Z]{5})$/i,
     publisher: "NOAA NDBC",
     maxAgeSeconds: 7_200,
     metrics: {
       "sea temperature": ndbc("WTMP", "°C"),
+      "water temperature": ndbc("WTMP", "°C"),
+      "wave height": ndbc("WVHT", "m"),
       "air temperature": ndbc("ATMP", "°C"),
       "wind speed": ndbc("WSPD", "m/s"),
       "barometric pressure": ndbc("PRES", "hPa"),
     },
   },
   {
-    pattern: /^USGS (?:site |station )?(\d{8,15})$/i,
+    pattern: /^USGS[ -](?:(?:NWIS )?(?:site|station|gauge|gage) )?(\d{8,15})$/i,
     publisher: "USGS NWIS",
     maxAgeSeconds: 7_200,
     metrics: {
       "gage height": usgs("00065", "ft"),
       discharge: usgs("00060", "ft^3/s"),
+      streamflow: usgs("00060", "ft^3/s"),
       "water temperature": usgs("00010", "degC"),
     },
   },
@@ -184,12 +188,12 @@ export class PublisherSources {
   ) {}
 
   handles(sensor: string): boolean {
-    return SOURCES.some((source) => source.pattern.test(sensor));
+    return SOURCES.some((source) => source.pattern.test(sensor.trim()));
   }
 
   async query(sensor: string, metric: string): Promise<CanonicalTelemetryResponse> {
-    const source = SOURCES.find((entry) => entry.pattern.test(sensor));
-    const station = source?.pattern.exec(sensor)?.[1]?.toUpperCase();
+    const source = SOURCES.find((entry) => entry.pattern.test(sensor.trim()));
+    const station = source?.pattern.exec(sensor.trim())?.[1]?.toUpperCase();
 
     if (!source || !station) {
       throw new ProviderError(

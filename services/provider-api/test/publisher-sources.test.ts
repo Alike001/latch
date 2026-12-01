@@ -74,6 +74,22 @@ describe("publisher sources", () => {
     await expect(sources(text).api.query(sensor, metric)).rejects.toMatchObject({ status });
   });
 
+  it("accepts common names for a station and refuses ambiguous ones", () => {
+    const { api } = sources("");
+
+    for (const name of [
+      "USGS-01646500", "USGS 01646500", "USGS gauge 01646500", "USGS NWIS site 01646500",
+      "NOAA buoy 44013", "NDBC 44013", "NDBC-44013",
+      "CO-OPS 8454000", "NOAA COOPS station 8454000", "NOAA tide gauge 8454000",
+    ]) {
+      expect(api.handles(name), name).toBe(true);
+    }
+
+    for (const name of ["01646500", "44013", "8454000", "buoy 44013", "USGS", "USGS01646500x"]) {
+      expect(api.handles(name), name).toBe(false);
+    }
+  });
+
   it("separates a publisher outage from a missing reading", async () => {
     await expect(
       sources("", 500).api.query(COOPS, "water temperature"),
