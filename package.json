@@ -43,6 +43,12 @@
   "overrides": {
     "@ethersproject/providers": {
       "ws": "8.23.1"
+    },
+    "viem": {
+      "ws": "8.23.1"
+    },
+    "engine.io-client": {
+      "ws": "8.23.1"
     }
   },
   "devDependencies": {
