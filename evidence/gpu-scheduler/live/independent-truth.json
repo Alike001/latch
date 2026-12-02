@@ -1,0 +1,18 @@
+{
+  "source": "CAISO OASIS PRC_LMP, market DAM, LMP_TYPE=LMP",
+  "query_window_utc": [
+    "2026-12-02T06:00:00Z",
+    "2026-12-02T07:00:00Z"
+  ],
+  "retrieved_at": "2026-12-02T06:43:43+00:00",
+  "prices": {
+    "TH_NP15_GEN-APND": {
+      "2026-12-02T06:00:00-00:00": 48.23398
+    },
+    "TH_NP15_GEN-APND_url": "https://oasis.caiso.com/oasisapi/SingleZip?queryname=PRC_LMP&market_run_id=DAM&node=TH_NP15_GEN-APND&startdatetime=20261202T06:00-0000&enddatetime=20261202T07:00-0000&version=1&resultformat=6",
+    "TH_SP15_GEN-APND": {
+      "2026-12-02T06:00:00-00:00": 47.3408
+    },
+    "TH_SP15_GEN-APND_url": "https://oasis.caiso.com/oasisapi/SingleZip?queryname=PRC_LMP&market_run_id=DAM&node=TH_SP15_GEN-APND&startdatetime=20261202T06:00-0000&enddatetime=20261202T07:00-0000&version=1&resultformat=6"
+  }
+}

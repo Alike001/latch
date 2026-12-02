@@ -1,0 +1,32 @@
+# SIMULATED sample in NVIDIA dcgm-exporter text format. No GPU was used.
+# One 8-GPU node running a training job. Values are illustrative.
+# HELP DCGM_FI_DEV_POWER_USAGE Power draw (in W).
+# TYPE DCGM_FI_DEV_POWER_USAGE gauge
+DCGM_FI_DEV_POWER_USAGE{gpu="0",UUID="GPU-sim-0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="sim-node-01"} 642.1
+DCGM_FI_DEV_POWER_USAGE{gpu="1",UUID="GPU-sim-1",device="nvidia1",modelName="NVIDIA H100 80GB HBM3",Hostname="sim-node-01"} 655.8
+DCGM_FI_DEV_POWER_USAGE{gpu="2",UUID="GPU-sim-2",device="nvidia2",modelName="NVIDIA H100 80GB HBM3",Hostname="sim-node-01"} 631.4
+DCGM_FI_DEV_POWER_USAGE{gpu="3",UUID="GPU-sim-3",device="nvidia3",modelName="NVIDIA H100 80GB HBM3",Hostname="sim-node-01"} 660.2
+DCGM_FI_DEV_POWER_USAGE{gpu="4",UUID="GPU-sim-4",device="nvidia4",modelName="NVIDIA H100 80GB HBM3",Hostname="sim-node-01"} 648.9
+DCGM_FI_DEV_POWER_USAGE{gpu="5",UUID="GPU-sim-5",device="nvidia5",modelName="NVIDIA H100 80GB HBM3",Hostname="sim-node-01"} 637.5
+DCGM_FI_DEV_POWER_USAGE{gpu="6",UUID="GPU-sim-6",device="nvidia6",modelName="NVIDIA H100 80GB HBM3",Hostname="sim-node-01"} 652.3
+DCGM_FI_DEV_POWER_USAGE{gpu="7",UUID="GPU-sim-7",device="nvidia7",modelName="NVIDIA H100 80GB HBM3",Hostname="sim-node-01"} 644.0
+# HELP DCGM_FI_DEV_GPU_UTIL GPU utilization (in %).
+# TYPE DCGM_FI_DEV_GPU_UTIL gauge
+DCGM_FI_DEV_GPU_UTIL{gpu="0",UUID="GPU-sim-0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="sim-node-01"} 97
+DCGM_FI_DEV_GPU_UTIL{gpu="1",UUID="GPU-sim-1",device="nvidia1",modelName="NVIDIA H100 80GB HBM3",Hostname="sim-node-01"} 98
+DCGM_FI_DEV_GPU_UTIL{gpu="2",UUID="GPU-sim-2",device="nvidia2",modelName="NVIDIA H100 80GB HBM3",Hostname="sim-node-01"} 96
+DCGM_FI_DEV_GPU_UTIL{gpu="3",UUID="GPU-sim-3",device="nvidia3",modelName="NVIDIA H100 80GB HBM3",Hostname="sim-node-01"} 99
+DCGM_FI_DEV_GPU_UTIL{gpu="4",UUID="GPU-sim-4",device="nvidia4",modelName="NVIDIA H100 80GB HBM3",Hostname="sim-node-01"} 97
+DCGM_FI_DEV_GPU_UTIL{gpu="5",UUID="GPU-sim-5",device="nvidia5",modelName="NVIDIA H100 80GB HBM3",Hostname="sim-node-01"} 95
+DCGM_FI_DEV_GPU_UTIL{gpu="6",UUID="GPU-sim-6",device="nvidia6",modelName="NVIDIA H100 80GB HBM3",Hostname="sim-node-01"} 98
+DCGM_FI_DEV_GPU_UTIL{gpu="7",UUID="GPU-sim-7",device="nvidia7",modelName="NVIDIA H100 80GB HBM3",Hostname="sim-node-01"} 97
+# HELP DCGM_FI_DEV_GPU_TEMP GPU temperature (in C).
+# TYPE DCGM_FI_DEV_GPU_TEMP gauge
+DCGM_FI_DEV_GPU_TEMP{gpu="0",UUID="GPU-sim-0",device="nvidia0",modelName="NVIDIA H100 80GB HBM3",Hostname="sim-node-01"} 71
+DCGM_FI_DEV_GPU_TEMP{gpu="1",UUID="GPU-sim-1",device="nvidia1",modelName="NVIDIA H100 80GB HBM3",Hostname="sim-node-01"} 73
+DCGM_FI_DEV_GPU_TEMP{gpu="2",UUID="GPU-sim-2",device="nvidia2",modelName="NVIDIA H100 80GB HBM3",Hostname="sim-node-01"} 70
+DCGM_FI_DEV_GPU_TEMP{gpu="3",UUID="GPU-sim-3",device="nvidia3",modelName="NVIDIA H100 80GB HBM3",Hostname="sim-node-01"} 74
+DCGM_FI_DEV_GPU_TEMP{gpu="4",UUID="GPU-sim-4",device="nvidia4",modelName="NVIDIA H100 80GB HBM3",Hostname="sim-node-01"} 72
+DCGM_FI_DEV_GPU_TEMP{gpu="5",UUID="GPU-sim-5",device="nvidia5",modelName="NVIDIA H100 80GB HBM3",Hostname="sim-node-01"} 71
+DCGM_FI_DEV_GPU_TEMP{gpu="6",UUID="GPU-sim-6",device="nvidia6",modelName="NVIDIA H100 80GB HBM3",Hostname="sim-node-01"} 73
+DCGM_FI_DEV_GPU_TEMP{gpu="7",UUID="GPU-sim-7",device="nvidia7",modelName="NVIDIA H100 80GB HBM3",Hostname="sim-node-01"} 72

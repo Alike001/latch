@@ -3202,3 +3202,13 @@ publicly accessible upload for submission.
 - Provider deployed at `d6b462e`: accepts common station names. YAML unchanged.
 - Miner scores after requalification: epochs 89 (0), 90 (0.0799), 91 (0.0785).
 - Remaining: contact and permission fields, one issue update, both official forms.
+
+## 2026-12-02 use case #24 and deadline extension
+
+- Deadline extended by the organizers to **2026-12-03 23:59 UTC**.
+- `integrations/gpu-scheduler/`: GPU scheduler buying CAISO prices through
+  `GRID_POWER_PRICE_GENERAL`. Plan: `evidence/gpu-scheduler/live/PLAN.md`
+  (committed before buying). Five live missions, $0.04. Escrow left: $0.18.
+- `createPinnedTelegraphEscrowAcquirer` takes `intent`, `params` and
+  `toReading`; defaults keep the sensor Intent unchanged.
+- Miner: epoch 99 score 0.0776, rank 7 of 10. Unchanged.

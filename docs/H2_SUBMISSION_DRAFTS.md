@@ -151,6 +151,20 @@ for $0.05: three entered, one stopped on the cart's own limit despite CONTINUE,
 and one held with spending revoked. Method, reusable client and limits:
 `integrations/nvidia-newton/README.md`.
 
+### Commercial use case #24 (GPU infrastructure economics)
+
+A simulated GPU cluster whose electricity price feed is missing buys the price
+for the current hour through Telegraph (`GRID_POWER_PRICE_GENERAL`) before
+starting deferrable AI jobs. The Evidence Gate rejects a price for another
+node or hour. Five live missions on 2026-12-02 cost $0.04: four trusted prices
+from four Providers, all equal to CAISO's published day-ahead price, one
+unbilled Provider failure followed by a re-buy, and one hold with spending
+revoked. Replayed over four weeks of real CAISO prices, the best setting cut
+cost per completed job by 4.5% against running on arrival, purchases included;
+most of that came from deferring, and a trusted price added about 2%. Power
+comes from a simulated sample in NVIDIA dcgm-exporter format; no GPU was used.
+`integrations/gpu-scheduler/README.md`.
+
 ## Entry 2 — Miners / Providers
 
 ### Track and Intent

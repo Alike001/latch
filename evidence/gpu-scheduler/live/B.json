@@ -1,0 +1,270 @@
+{
+  "event": "latch_gpu_price_recovery",
+  "network": "ethereum-sepolia-telegraph-testnet",
+  "simulated": {
+    "machine": true,
+    "telegraphPurchase": false
+  },
+  "startedAt": "2026-12-02T06:42:23.795Z",
+  "finishedAt": "2026-12-02T06:42:30.580Z",
+  "payer": "0x95dC03c1F3937341aEa4943fC5376085fDffBEba",
+  "intent": "GRID_POWER_PRICE_GENERAL",
+  "params": {
+    "node_or_zone": "TH_NP15_GEN-APND",
+    "interval_start": "2026-12-02T06:00:00.000Z"
+  },
+  "providersInOrder": [
+    "6096"
+  ],
+  "request": {
+    "sensor": "TH_NP15_GEN-APND @ 2026-12-02T06:00:00.000Z",
+    "metric": "lmp",
+    "acceptedUnits": [
+      "USD/MWh"
+    ],
+    "maxAgeSeconds": 7200,
+    "plausibleRange": {
+      "min": -150,
+      "max": 2000
+    },
+    "requireIntegrity": false
+  },
+  "spendPolicy": {
+    "maxPerPurchaseUusdc": 10000,
+    "maxAttemptsPerCapability": 1,
+    "maxSessionSpendUusdc": 10000,
+    "authorized": true
+  },
+  "asks": [
+    {
+      "providerId": "6096",
+      "startedAt": "2026-12-02T06:42:23.802Z",
+      "reading": {
+        "sensor": "TH_NP15_GEN-APND @ 2026-12-02T06:00:00.000Z",
+        "metric": "lmp",
+        "value": 48.23398,
+        "unit": "USD/MWh",
+        "observedAt": "2026-12-02T06:00:00.000Z",
+        "source": "telegraph:6096"
+      },
+      "purchase": {
+        "intent": "GRID_POWER_PRICE_GENERAL",
+        "providerId": "6096",
+        "priceUusdc": 10000,
+        "latencyMs": 1867,
+        "signalId": "0xbd0b5227e266c4380b97de6b256931c90269a2cef23c744b2cd742f21e015422",
+        "paymentRail": "escrow",
+        "paymentReceipt": {
+          "receipt_hash": "0x2eadb85b87c19c42e6e66f2ed80736969f401bf77411cb2b2a9a1816adf229da",
+          "rail": "escrow",
+          "payer": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+          "miner": "6096",
+          "intent": "GRID_POWER_PRICE_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 99,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1796193750
+        },
+        "purchasedAt": "2026-12-02T06:42:27.949Z"
+      },
+      "signalUrl": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xbd0b5227e266c4380b97de6b256931c90269a2cef23c744b2cd742f21e015422",
+      "wallClockMs": 6770
+    }
+  ],
+  "result": {
+    "task": {
+      "id": "gpu-1796193743795",
+      "machineId": "gpu-scheduler",
+      "name": "Start deferrable GPU jobs only at a trusted price",
+      "state": "RUNNING",
+      "requiredTelemetry": [
+        {
+          "sensor": "TH_NP15_GEN-APND @ 2026-12-02T06:00:00.000Z",
+          "metric": "lmp"
+        }
+      ]
+    },
+    "localDecision": {
+      "accepted": false,
+      "checks": [
+        {
+          "key": "availability",
+          "ok": false,
+          "reason": "telemetry_unavailable"
+        }
+      ],
+      "action": "REBUY"
+    },
+    "acquisitionAttempted": true,
+    "attemptsUsed": 1,
+    "acquisitionErrors": [],
+    "purchases": [
+      {
+        "intent": "GRID_POWER_PRICE_GENERAL",
+        "providerId": "6096",
+        "priceUusdc": 10000,
+        "latencyMs": 1867,
+        "signalId": "0xbd0b5227e266c4380b97de6b256931c90269a2cef23c744b2cd742f21e015422",
+        "paymentRail": "escrow",
+        "paymentReceipt": {
+          "receipt_hash": "0x2eadb85b87c19c42e6e66f2ed80736969f401bf77411cb2b2a9a1816adf229da",
+          "rail": "escrow",
+          "payer": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+          "miner": "6096",
+          "intent": "GRID_POWER_PRICE_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 99,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1796193750
+        },
+        "purchasedAt": "2026-12-02T06:42:27.949Z"
+      }
+    ],
+    "providerDecisions": [
+      {
+        "accepted": true,
+        "checks": [
+          {
+            "key": "availability",
+            "ok": true
+          },
+          {
+            "key": "sensor",
+            "ok": true
+          },
+          {
+            "key": "metric",
+            "ok": true
+          },
+          {
+            "key": "unit",
+            "ok": true
+          },
+          {
+            "key": "value",
+            "ok": true
+          },
+          {
+            "key": "future_timestamp",
+            "ok": true
+          },
+          {
+            "key": "freshness",
+            "ok": true
+          },
+          {
+            "key": "plausibility",
+            "ok": true
+          },
+          {
+            "key": "integrity",
+            "ok": true,
+            "reason": "integrity_not_required"
+          }
+        ],
+        "action": "CONTINUE"
+      }
+    ],
+    "spendState": {
+      "authorized": true,
+      "spentUusdc": 10000,
+      "reservedUusdc": 0,
+      "attemptsByCapability": {
+        "TH_NP15_GEN-APND @ 2026-12-02T06:00:00.000Z::lmp": 1
+      }
+    },
+    "finalDecision": {
+      "accepted": true,
+      "checks": [
+        {
+          "key": "availability",
+          "ok": true
+        },
+        {
+          "key": "sensor",
+          "ok": true
+        },
+        {
+          "key": "metric",
+          "ok": true
+        },
+        {
+          "key": "unit",
+          "ok": true
+        },
+        {
+          "key": "value",
+          "ok": true
+        },
+        {
+          "key": "future_timestamp",
+          "ok": true
+        },
+        {
+          "key": "freshness",
+          "ok": true
+        },
+        {
+          "key": "plausibility",
+          "ok": true
+        },
+        {
+          "key": "integrity",
+          "ok": true,
+          "reason": "integrity_not_required"
+        }
+      ],
+      "action": "CONTINUE"
+    }
+  },
+  "ledgerBefore": {
+    "active_root": {
+      "balance": "220000",
+      "charged": "180000",
+      "credited": "0",
+      "cutoff": 1796180892,
+      "epoch_id": 98,
+      "seq": 98
+    },
+    "address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+    "available": "210000",
+    "balance": "220000",
+    "bond_holds": "0",
+    "charge_limit": "1000000000",
+    "charged": "180000",
+    "charged_this_block": "10000",
+    "credited": "0",
+    "deposited": "400000",
+    "request": {
+      "status": "none"
+    },
+    "unbilled": "10000",
+    "withdrawn": "0"
+  },
+  "ledgerAfter": {
+    "active_root": {
+      "balance": "220000",
+      "charged": "180000",
+      "credited": "0",
+      "cutoff": 1796180892,
+      "epoch_id": 98,
+      "seq": 98
+    },
+    "address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+    "available": "200000",
+    "balance": "220000",
+    "bond_holds": "0",
+    "charge_limit": "1000000000",
+    "charged": "180000",
+    "charged_this_block": "20000",
+    "credited": "0",
+    "deposited": "400000",
+    "request": {
+      "status": "none"
+    },
+    "unbilled": "20000",
+    "withdrawn": "0"
+  }
+}

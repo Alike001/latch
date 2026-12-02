@@ -22,6 +22,7 @@ prizes.
 | Miners / Providers evidence | [seven paid checks, failures included](evidence/miner-runs/README.md) |
 | Virtuals ACP (use case #07) | [five on-chain jobs with all 30 transactions](evidence/acp-testnet/README.md) |
 | NVIDIA physical AI (use case #28) | [robot missions in Newton, with and without Telegraph](integrations/nvidia-newton/README.md) |
+| GPU infrastructure economics (use case #24) | [a GPU scheduler buys electricity prices, checked against CAISO](integrations/gpu-scheduler/README.md) |
 | Reproduce it | [without a wallet](#try-it-without-a-wallet) or [with your own input](#run-it-on-your-own-input) |
 | Limits | [what is simulated and what is not claimed](#honest-limits) |
 

@@ -52,6 +52,10 @@ export interface PinnedTelegraphEscrowOptions {
   minerId?: string;
   /** Let Telegraph choose the Provider by rank instead of naming one. */
   ranked?: boolean;
+  /** Another Telegraph Intent. Supply its params and how to read its answer. */
+  intent?: string;
+  params?: (request: TelemetryRequest) => Record<string, unknown>;
+  toReading?: (body: any) => TelemetryAcquisitionResult["reading"];
   providerSlug?: string;
   maxPriceUusdc?: number;
   fetchImpl?: FetchLike;
@@ -232,6 +236,9 @@ export function createPinnedTelegraphEscrowAcquirer(
     options.nonce ??
     (() => `0x${randomBytes(32).toString("hex")}` as `0x${string}`);
 
+  const intent = options.intent ?? INTENT;
+  const toReading = options.toReading ?? telemetryResult;
+
   if (!Number.isSafeInteger(maxPriceUusdc) || maxPriceUusdc <= 0) {
     throw new Error("maxPriceUusdc must be a positive integer");
   }
@@ -241,11 +248,10 @@ export function createPinnedTelegraphEscrowAcquirer(
       ? `${nodeUrl}/engine/v1/ask`
       : `${nodeUrl}/engine/v1/ask/${encodeURIComponent(minerId)}`;
     const body = {
-      intent: INTENT,
-      params: {
-        sensor: request.sensor,
-        metric: request.metric,
-      },
+      intent,
+      params: options.params
+        ? options.params(request)
+        : { sensor: request.sensor, metric: request.metric },
     };
 
     const send = (headers: Record<string, string> = {}) =>
@@ -396,7 +402,7 @@ export function createPinnedTelegraphEscrowAcquirer(
     );
 
     const purchase = TelegraphPurchaseRecordSchema.parse({
-      intent: String(paidBody?.intent || INTENT),
+      intent: String(paidBody?.intent || intent),
       providerId: answeredBy || minerId,
       providerSlug: providerSlug || undefined,
       priceUusdc: billedUusdc(paidBody, receipt, priceUusdc),
@@ -420,7 +426,7 @@ export function createPinnedTelegraphEscrowAcquirer(
     }
 
     return {
-      reading: telemetryResult(paidBody),
+      reading: toReading(paidBody),
       purchase,
     };
   };

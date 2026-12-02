@@ -60,3 +60,13 @@ Mission 11 product, so it adds an integration and changes no scope. Newton was
 chosen because it runs on CPU; Isaac Sim needs an RTX GPU. The other new use
 cases were not taken. Earlier evidence is reused unchanged. Expected judging
 value: a measured with/without-Telegraph comparison, which did not exist before.
+
+## D016 — Commercial use case #24 (GPU infrastructure economics)
+The deadline moved to 2026-12-03 23:59 UTC and the organizers asked for more
+commercial use cases. #24 reuses the Mission 11 controller unchanged: a GPU
+scheduler buys a missing operational input before acting. Telegraph's
+data-centre telemetry Intent was not used, because facility readings are
+private and its Providers answer with site weather or language-model
+judgments. `GRID_POWER_PRICE_GENERAL` was used instead: it drives GPU job cost,
+has many Providers, and every answer can be checked against CAISO directly.
+The DCGM readings and cluster are simulated. Earlier evidence is unchanged.

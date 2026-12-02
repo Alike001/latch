@@ -1,0 +1,337 @@
+{
+  "simulated": {
+    "cluster": true,
+    "jobs": true,
+    "dcgmReadings": true,
+    "prices": false
+  },
+  "prices": {
+    "source": "CAISO OASIS DAM LMP, TH_NP15_GEN-APND",
+    "from": "2026-11-04T08:00:00Z",
+    "to": "2026-12-02T07:00:00Z",
+    "hours": 672
+  },
+  "cluster": {
+    "capacityNodes": 16,
+    "gpusPerNode": 8,
+    "gpuWattsFromDcgm": 5172.2,
+    "pue": 1.3,
+    "nodeKw": 6.724
+  },
+  "jobs": {
+    "count": 648,
+    "perDay": 24,
+    "deadlineHoursAfterArrival": 24
+  },
+  "telegraphUsdPerAsk": 0.01,
+  "runs": [
+    {
+      "slackHours": 0,
+      "outcomes": [
+        {
+          "policy": "Run on arrival (no price)",
+          "jobs": 648,
+          "completed": 648,
+          "deadlineMisses": 0,
+          "energyMwh": 43.39,
+          "energyUsd": 2175.96,
+          "priceAsks": 0,
+          "telegraphUsd": 0,
+          "usdPerCompletedJob": 3.358,
+          "meanDelayHours": 2.1
+        },
+        {
+          "policy": "Price feed lost, no Telegraph (wait until deadline)",
+          "jobs": 648,
+          "completed": 429,
+          "deadlineMisses": 219,
+          "energyMwh": 26.916,
+          "energyUsd": 1273.93,
+          "priceAsks": 0,
+          "telegraphUsd": 0,
+          "usdPerCompletedJob": 2.9695,
+          "meanDelayHours": 20.03
+        },
+        {
+          "policy": "Latch, start if trusted price <= 45 USD/MWh",
+          "jobs": 648,
+          "completed": 554,
+          "deadlineMisses": 94,
+          "energyMwh": 35.503,
+          "energyUsd": 1635.47,
+          "priceAsks": 632,
+          "telegraphUsd": 6.32,
+          "usdPerCompletedJob": 2.9635,
+          "meanDelayHours": 12.61
+        },
+        {
+          "policy": "Latch, start if trusted price <= 50 USD/MWh",
+          "jobs": 648,
+          "completed": 587,
+          "deadlineMisses": 61,
+          "energyMwh": 38.367,
+          "energyUsd": 1770.4,
+          "priceAsks": 557,
+          "telegraphUsd": 5.57,
+          "usdPerCompletedJob": 3.0255,
+          "meanDelayHours": 8.58
+        },
+        {
+          "policy": "Latch, start if trusted price <= 55 USD/MWh",
+          "jobs": 648,
+          "completed": 622,
+          "deadlineMisses": 26,
+          "energyMwh": 41.137,
+          "energyUsd": 1953.19,
+          "priceAsks": 509,
+          "telegraphUsd": 5.09,
+          "usdPerCompletedJob": 3.1484,
+          "meanDelayHours": 6.13
+        },
+        {
+          "policy": "Latch, start if trusted price <= 60 USD/MWh",
+          "jobs": 648,
+          "completed": 643,
+          "deadlineMisses": 5,
+          "energyMwh": 42.825,
+          "energyUsd": 2087.3,
+          "priceAsks": 453,
+          "telegraphUsd": 4.53,
+          "usdPerCompletedJob": 3.2532,
+          "meanDelayHours": 4.11
+        }
+      ]
+    },
+    {
+      "slackHours": 4,
+      "outcomes": [
+        {
+          "policy": "Run on arrival (no price)",
+          "jobs": 648,
+          "completed": 648,
+          "deadlineMisses": 0,
+          "energyMwh": 43.39,
+          "energyUsd": 2175.96,
+          "priceAsks": 0,
+          "telegraphUsd": 0,
+          "usdPerCompletedJob": 3.358,
+          "meanDelayHours": 2.1
+        },
+        {
+          "policy": "Price feed lost, no Telegraph (wait until deadline)",
+          "jobs": 648,
+          "completed": 588,
+          "deadlineMisses": 60,
+          "energyMwh": 36.404,
+          "energyUsd": 1740.61,
+          "priceAsks": 0,
+          "telegraphUsd": 0,
+          "usdPerCompletedJob": 2.9602,
+          "meanDelayHours": 17.41
+        },
+        {
+          "policy": "Latch, start if trusted price <= 45 USD/MWh",
+          "jobs": 648,
+          "completed": 623,
+          "deadlineMisses": 25,
+          "energyMwh": 40.337,
+          "energyUsd": 1889.67,
+          "priceAsks": 631,
+          "telegraphUsd": 6.31,
+          "usdPerCompletedJob": 3.0433,
+          "meanDelayHours": 11.38
+        },
+        {
+          "policy": "Latch, start if trusted price <= 50 USD/MWh",
+          "jobs": 648,
+          "completed": 631,
+          "deadlineMisses": 17,
+          "energyMwh": 41.299,
+          "energyUsd": 1935.58,
+          "priceAsks": 563,
+          "telegraphUsd": 5.63,
+          "usdPerCompletedJob": 3.0764,
+          "meanDelayHours": 8.61
+        },
+        {
+          "policy": "Latch, start if trusted price <= 55 USD/MWh",
+          "jobs": 648,
+          "completed": 643,
+          "deadlineMisses": 5,
+          "energyMwh": 42.765,
+          "energyUsd": 2065.27,
+          "priceAsks": 503,
+          "telegraphUsd": 5.03,
+          "usdPerCompletedJob": 3.2197,
+          "meanDelayHours": 5.77
+        },
+        {
+          "policy": "Latch, start if trusted price <= 60 USD/MWh",
+          "jobs": 648,
+          "completed": 647,
+          "deadlineMisses": 1,
+          "energyMwh": 43.269,
+          "energyUsd": 2118.11,
+          "priceAsks": 454,
+          "telegraphUsd": 4.54,
+          "usdPerCompletedJob": 3.2808,
+          "meanDelayHours": 4.18
+        }
+      ]
+    },
+    {
+      "slackHours": 8,
+      "outcomes": [
+        {
+          "policy": "Run on arrival (no price)",
+          "jobs": 648,
+          "completed": 648,
+          "deadlineMisses": 0,
+          "energyMwh": 43.39,
+          "energyUsd": 2175.96,
+          "priceAsks": 0,
+          "telegraphUsd": 0,
+          "usdPerCompletedJob": 3.358,
+          "meanDelayHours": 2.1
+        },
+        {
+          "policy": "Price feed lost, no Telegraph (wait until deadline)",
+          "jobs": 648,
+          "completed": 645,
+          "deadlineMisses": 3,
+          "energyMwh": 42.973,
+          "energyUsd": 2114.84,
+          "priceAsks": 0,
+          "telegraphUsd": 0,
+          "usdPerCompletedJob": 3.2788,
+          "meanDelayHours": 13.93
+        },
+        {
+          "policy": "Latch, start if trusted price <= 45 USD/MWh",
+          "jobs": 648,
+          "completed": 648,
+          "deadlineMisses": 0,
+          "energyMwh": 43.39,
+          "energyUsd": 2072.58,
+          "priceAsks": 606,
+          "telegraphUsd": 6.06,
+          "usdPerCompletedJob": 3.2078,
+          "meanDelayHours": 8.57
+        },
+        {
+          "policy": "Latch, start if trusted price <= 50 USD/MWh",
+          "jobs": 648,
+          "completed": 647,
+          "deadlineMisses": 1,
+          "energyMwh": 43.282,
+          "energyUsd": 2073.62,
+          "priceAsks": 542,
+          "telegraphUsd": 5.42,
+          "usdPerCompletedJob": 3.2134,
+          "meanDelayHours": 6.82
+        },
+        {
+          "policy": "Latch, start if trusted price <= 55 USD/MWh",
+          "jobs": 648,
+          "completed": 648,
+          "deadlineMisses": 0,
+          "energyMwh": 43.39,
+          "energyUsd": 2112.37,
+          "priceAsks": 497,
+          "telegraphUsd": 4.97,
+          "usdPerCompletedJob": 3.2675,
+          "meanDelayHours": 5.05
+        },
+        {
+          "policy": "Latch, start if trusted price <= 60 USD/MWh",
+          "jobs": 648,
+          "completed": 647,
+          "deadlineMisses": 1,
+          "energyMwh": 43.269,
+          "energyUsd": 2127.02,
+          "priceAsks": 445,
+          "telegraphUsd": 4.45,
+          "usdPerCompletedJob": 3.2944,
+          "meanDelayHours": 3.68
+        }
+      ]
+    },
+    {
+      "slackHours": 12,
+      "outcomes": [
+        {
+          "policy": "Run on arrival (no price)",
+          "jobs": 648,
+          "completed": 648,
+          "deadlineMisses": 0,
+          "energyMwh": 43.39,
+          "energyUsd": 2175.96,
+          "priceAsks": 0,
+          "telegraphUsd": 0,
+          "usdPerCompletedJob": 3.358,
+          "meanDelayHours": 2.1
+        },
+        {
+          "policy": "Price feed lost, no Telegraph (wait until deadline)",
+          "jobs": 648,
+          "completed": 648,
+          "deadlineMisses": 0,
+          "energyMwh": 43.39,
+          "energyUsd": 2245.64,
+          "priceAsks": 0,
+          "telegraphUsd": 0,
+          "usdPerCompletedJob": 3.4655,
+          "meanDelayHours": 9.96
+        },
+        {
+          "policy": "Latch, start if trusted price <= 45 USD/MWh",
+          "jobs": 648,
+          "completed": 648,
+          "deadlineMisses": 0,
+          "energyMwh": 43.39,
+          "energyUsd": 2121.61,
+          "priceAsks": 533,
+          "telegraphUsd": 5.33,
+          "usdPerCompletedJob": 3.2823,
+          "meanDelayHours": 5.93
+        },
+        {
+          "policy": "Latch, start if trusted price <= 50 USD/MWh",
+          "jobs": 648,
+          "completed": 648,
+          "deadlineMisses": 0,
+          "energyMwh": 43.39,
+          "energyUsd": 2119.05,
+          "priceAsks": 496,
+          "telegraphUsd": 4.96,
+          "usdPerCompletedJob": 3.2778,
+          "meanDelayHours": 4.85
+        },
+        {
+          "policy": "Latch, start if trusted price <= 55 USD/MWh",
+          "jobs": 648,
+          "completed": 648,
+          "deadlineMisses": 0,
+          "energyMwh": 43.39,
+          "energyUsd": 2133.43,
+          "priceAsks": 467,
+          "telegraphUsd": 4.67,
+          "usdPerCompletedJob": 3.2995,
+          "meanDelayHours": 4.05
+        },
+        {
+          "policy": "Latch, start if trusted price <= 60 USD/MWh",
+          "jobs": 648,
+          "completed": 648,
+          "deadlineMisses": 0,
+          "energyMwh": 43.39,
+          "energyUsd": 2146.93,
+          "priceAsks": 432,
+          "telegraphUsd": 4.32,
+          "usdPerCompletedJob": 3.3198,
+          "meanDelayHours": 3.24
+        }
+      ]
+    }
+  ]
+}

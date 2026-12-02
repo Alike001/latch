@@ -1,0 +1,138 @@
+{
+  "event": "latch_gpu_price_recovery",
+  "network": "ethereum-sepolia-telegraph-testnet",
+  "simulated": {
+    "machine": true,
+    "telegraphPurchase": false
+  },
+  "startedAt": "2026-12-02T06:43:12.384Z",
+  "finishedAt": "2026-12-02T06:43:12.392Z",
+  "payer": "0x95dC03c1F3937341aEa4943fC5376085fDffBEba",
+  "intent": "GRID_POWER_PRICE_GENERAL",
+  "params": {
+    "node_or_zone": "TH_NP15_GEN-APND",
+    "interval_start": "2026-12-02T06:00:00.000Z"
+  },
+  "providersInOrder": [
+    "6129"
+  ],
+  "request": {
+    "sensor": "TH_NP15_GEN-APND @ 2026-12-02T06:00:00.000Z",
+    "metric": "lmp",
+    "acceptedUnits": [
+      "USD/MWh"
+    ],
+    "maxAgeSeconds": 7200,
+    "plausibleRange": {
+      "min": -150,
+      "max": 2000
+    },
+    "requireIntegrity": false
+  },
+  "spendPolicy": {
+    "maxPerPurchaseUusdc": 10000,
+    "maxAttemptsPerCapability": 1,
+    "maxSessionSpendUusdc": 10000,
+    "authorized": false
+  },
+  "asks": [],
+  "result": {
+    "task": {
+      "id": "gpu-1796193792384",
+      "machineId": "gpu-scheduler",
+      "name": "Start deferrable GPU jobs only at a trusted price",
+      "state": "HOLD",
+      "requiredTelemetry": [
+        {
+          "sensor": "TH_NP15_GEN-APND @ 2026-12-02T06:00:00.000Z",
+          "metric": "lmp"
+        }
+      ]
+    },
+    "localDecision": {
+      "accepted": false,
+      "checks": [
+        {
+          "key": "availability",
+          "ok": false,
+          "reason": "telemetry_unavailable"
+        }
+      ],
+      "action": "HOLD"
+    },
+    "acquisitionAttempted": false,
+    "attemptsUsed": 0,
+    "acquisitionErrors": [],
+    "purchases": [],
+    "providerDecisions": [],
+    "spendState": {
+      "authorized": false,
+      "spentUusdc": 0,
+      "reservedUusdc": 0,
+      "attemptsByCapability": {}
+    },
+    "spendBlock": {
+      "allowed": false,
+      "reason": "spend_revoked"
+    },
+    "finalDecision": {
+      "accepted": false,
+      "checks": [
+        {
+          "key": "availability",
+          "ok": false,
+          "reason": "telemetry_unavailable"
+        }
+      ],
+      "action": "HOLD"
+    }
+  },
+  "ledgerBefore": {
+    "active_root": {
+      "balance": "220000",
+      "charged": "180000",
+      "credited": "0",
+      "cutoff": 1796180892,
+      "epoch_id": 98,
+      "seq": 98
+    },
+    "address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+    "available": "180000",
+    "balance": "220000",
+    "bond_holds": "0",
+    "charge_limit": "1000000000",
+    "charged": "180000",
+    "charged_this_block": "40000",
+    "credited": "0",
+    "deposited": "400000",
+    "request": {
+      "status": "none"
+    },
+    "unbilled": "40000",
+    "withdrawn": "0"
+  },
+  "ledgerAfter": {
+    "active_root": {
+      "balance": "220000",
+      "charged": "180000",
+      "credited": "0",
+      "cutoff": 1796180892,
+      "epoch_id": 98,
+      "seq": 98
+    },
+    "address": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+    "available": "180000",
+    "balance": "220000",
+    "bond_holds": "0",
+    "charge_limit": "1000000000",
+    "charged": "180000",
+    "charged_this_block": "40000",
+    "credited": "0",
+    "deposited": "400000",
+    "request": {
+      "status": "none"
+    },
+    "unbilled": "40000",
+    "withdrawn": "0"
+  }
+}
