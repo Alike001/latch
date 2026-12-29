@@ -1,0 +1,309 @@
+189	softalpha0	2026-12-18	/claim
+189	softalpha0	2026-12-18	Scope: Mission 01 Exchange, Season II Part 2
+189	georgeonweb3	2026-12-18	/claim
+189	georgeonweb3	2026-12-18	/submit Mission 01 Exchange — FX + crypto spot miners
+189	sadiomonro-boop	2026-12-18	/claim
+189	sadiomonro-boop	2026-12-18	/progress Evaluation pool material uploaded via signed eval-pool API from 0xC3DE67071907EA861DF12AabF6ac7807973faB4B (admitted, attested provenance): 
+189	sadiomonro-boop	2026-12-18	/claim
+189	albar30	2026-12-18	/claim
+189	albar30	2026-12-18	/submit Batch 1 evaluation-pool material (Mission 01 Exchange + Mission 14 Web3): https://github.com/albar30/telegraph-listingdesk/tree/main/part2
+189	Tomsabay	2026-12-19	Submitted **QuantEdge Labs Real-Time Markets & DeFi TVL Miner** (`quantedge-labs-markets`, Sepolia Registration ID **#6514**) for Season II Part 2 (Mi
+189	boowenchen	2026-12-20	/claim
+189	softalpha0	2026-12-20	/progress
+189	softalpha0	2026-12-20	/progress
+189	Timidan	2026-12-20	/claim
+189	Timidan	2026-12-20	/progress We compared the [token supply miner](https://devnode.telegraphprotocol.com/api/miners/6555) with separate Ethereum contract reads for AAVE a
+189	boowenchen	2026-12-21	/progress Part 2 milestone update (Mission 01 — Exchange):
+189	boowenchen	2026-12-21	/submit
+189	albar30	2026-12-21	/submit Batch 2 evaluation-pool material (Mission 01 Exchange + Mission 14 Web3): https://github.com/albar30/telegraph-listingdesk/blob/main/part2/BAT
+189	boowenchen	2026-12-22	/progress
+190	oppo2357	2026-12-17	For Mission 02, I’m considering a batch of reconciled expense cases covering duplicate receipts and same-symbol tokens on different chains. Before tes
+190	nftkingiii	2026-12-18	/progress Part 2 update. New miners relevant to this mission (Telegraph testnet, hosted on our testbench VM):
+190	sadiomonro-boop	2026-12-18	/claim
+190	sadiomonro-boop	2026-12-18	/progress Evaluation pool material uploaded via signed eval-pool API from 0xC3DE67071907EA861DF12AabF6ac7807973faB4B (admitted, attested provenance): 
+190	sadiomonro-boop	2026-12-18	/claim
+190	Abdul99090	2026-12-18	/claim
+190	charry99	2026-12-18	/claim
+190	SmartWorker08	2026-12-20	/claim
+190	SmartWorker08	2026-12-20	/submit https://github.com/SmartWorker08/telegraph-mission02-stablecoin-miners — Season II Part 2 Mission 02 (Stablecoin) Dual-Track Delivery (Track 1
+190	Timidan	2026-12-20	/progress For Part 2 we tested the [cross-chain state miner](https://devnode.telegraphprotocol.com/api/miners/6669) on two synthetic bridge receipts b
+191	nftkingiii	2026-12-18	/claim
+191	nftkingiii	2026-12-18	/progress Part 2: **Filings** (6399, re-submitted, queued) serves FINANCIAL_DATA, REGULATORY_FILING_MONITOR and CORPORATE_REGISTRY_LOOKUP (EDGAR, GLEI
+191	Tomsabay	2026-12-19	Submitted two distinct live Miners for Season II Part 2 (Mission 03 — Institutional Markets):
+191	nftkingiii	2026-12-20	/progress Part 2: **Filings** (6399) answers are sharper since my last update. Financial answers now lead with market cap, traded value, price and day
+191	Timidan	2026-12-20	/claim
+191	Timidan	2026-12-20	/progress The [corporate registry miner](https://devnode.telegraphprotocol.com/api/miners/6548) matched two GLEIF records, one active entity and one i
+192	georgeonweb3	2026-12-17	/claim
+192	georgeonweb3	2026-12-17	/progress Evaluation Pool Material (Legal / SANCTIONS_SCREENING_MATCH): uploaded 70 ground-truth sanctions-screening rows to the Telegraph eval pool t
+192	georgeonweb3	2026-12-18	/progress Mission 04 Legal — miner evidence added to the existing eval-pool claim.
+192	nftkingiii	2026-12-18	/claim
+192	nftkingiii	2026-12-18	/progress Part 2: **Filings** (6399, queued) serves REGULATORY_FILING_MONITOR (SEC EDGAR) and CORPORATE_REGISTRY_LOOKUP (GLEIF entity status), https:/
+192	iKid3108	2026-12-18	/claim
+192	iKid3108	2026-12-19	/progress Update 19 Dec 2026: Legal Evaluation Pool Material is complete and admitted in Anjoman Evaluate — 120 preference pairs across four intents (
+192	Tomsabay	2026-12-19	Submitted **`quantedge-labs-multi` (Registration ID #6513)** for Season II Part 2 (Mission 04 — Legal) covering `REGULATORY_FILING_MONITOR_GENERAL` ba
+192	georgeonweb3	2026-12-20	/progress Evaluation Pool Material — SANCTIONS_SCREENING_MATCH batch 2 uploaded
+192	nftkingiii	2026-12-20	/progress Part 2: **Docket** sanctions screening (OFAC SDN and Consolidated, UN, UK, and EU when its endpoint is up) now runs on Railway and docket.ya
+192	Timidan	2026-12-20	/claim
+192	Timidan	2026-12-20	/progress We checked two quarterly filings from different issuers against SEC records. The [filing monitor](https://devnode.telegraphprotocol.com/api/
+192	iKid3108	2026-12-21	/progress Update 21 Dec 2026: Re-checked Anjoman Eval material today — all 120 Legal preference pairs remain eligible (REGULATORY_FILING_MONITOR_GENER
+192	iKid3108	2026-12-21	/progress Update 21 Dec 2026: Legal Evaluation Pool Material unchanged and still admitted in Anjoman Evaluate — rechecked today, all 120 preference pa
+193	grishmaaa	2026-12-18	/claim Scope: Season II Part 2 — Mission 05 Conflict Intelligence. Track: Evaluation Pool Material (primary).
+193	grishmaaa	2026-12-18	/progress Claim scope confirmed and tooling ready: testnet contributor wallet generated (0x69895Fad384D218ef5a46733ee6a01921656ef9F), Telegraph MCP in
+193	grishmaaa	2026-12-18	/progress Eval-pool material (Track 3), 18 Dec 2026: 20 preference_pair rows across the media-authenticity family — MEDIA_AUTHENTICITY_CHECK_GENERAL (
+193	grishmaaa	2026-12-18	/progress Track 3 (Evaluation Pool Material) submitted via the signed hackathon API, 18 Dec 19:23 UTC: all 56 rows formally entered (56/56 accepted, v
+193	Timidan	2026-12-20	/claim
+193	Timidan	2026-12-20	/progress For comparing reported movements with observation records, we tested the [vessel miner](https://devnode.telegraphprotocol.com/api/miners/667
+194	thesithunyein	2026-12-17	/claim
+194	thesithunyein	2026-12-17	/submit Evaluation pool material for WEATHER_FORECAST_VERIFY_GENERAL — 302 preference pairs uploaded from 0x1f533803076313E1f7F0c3CDf7c1b14621FcfD89 (
+194	thesithunyein	2026-12-17	/progress Used Telegraph MCP (@telegraphprotocol/telegraph-protocol-mcp v2.4.0) for a Mission 06 request.
+194	thesithunyein	2026-12-17	/progress Batch 2 of evaluation material for WEATHER_FORECAST_VERIFY_GENERAL: 556 more preference pairs, all accepted (0 rejected, 0 duplicate). Total
+194	thesithunyein	2026-12-17	/progress Batch 3 of evaluation material for WEATHER_FORECAST_VERIFY_GENERAL: 127 station-referenced preference pairs, all accepted (0 rejected, 0 dup
+194	thesithunyein	2026-12-17	Request for maintainers: replace my evaluation rows with a shortcut-free version
+194	thesithunyein	2026-12-17	@muhammadtalha198 could you please take a look at the request above when you have a moment? I'd like to replace my v1 evaluation rows (which fail the 
+194	nftkingiii	2026-12-18	/claim
+194	nftkingiii	2026-12-18	/progress Part 2: **Isobar** (6400, **active**) serves WEATHER_FORECAST_VERIFY, STORM_ALERT and WEATHER_FORECAST (Open-Meteo, MET Norway, NWS, MeteoAl
+194	Timidan	2026-12-20	/claim
+194	Timidan	2026-12-20	/progress The revised [sensor miner](https://devnode.telegraphprotocol.com/api/miners/6508) kept a negative temperature reading and flagged its freshn
+195	nftkingiii	2026-12-18	/claim
+195	nftkingiii	2026-12-18	/progress Part 2: **Picket** (6398) URL_SAFE_GENERAL approved 4/4 (OpenPhish, Phishing.Database, CERT Polska, SURBL, Cloudflare security DNS) and URL_
+195	Ritapossible	2026-12-20	/claim
+195	Ritapossible	2026-12-20	/progress Part 2: Miner 6494 dns-tls-facts is active and routable on the devnode.
+195	Timidan	2026-12-20	/claim
+195	Timidan	2026-12-20	/progress We retrained the [stock availability evaluator](https://devnode.telegraphprotocol.com/api/wasm/1787) on conflicting snapshots, reservations 
+196	nftkingiii	2026-12-18	/progress Part 2 update. New miners relevant to this mission (Telegraph testnet, hosted on our testbench VM):
+196	Timidan	2026-12-20	/claim
+196	Timidan	2026-12-20	/progress For checking weather around shipment dates, we compared the [weather miner](https://devnode.telegraphprotocol.com/api/miners/6512) with NOAA
+196	cauanbrp456	2026-12-21	Hi @muhammadtalha198! For Mission 08, I'm considering an evaluation set for comparing freight quotes with different units and delivery terms. Before I
+197	Sungkono12	2026-12-17	/claim
+197	Sungkono12	2026-12-17	/progress Evaluation Pool Material uploaded and verified on the node.
+197	Sungkono12	2026-12-17	/submit Evaluation Pool Material contribution ready for review.
+197	tomoki013	2026-12-17	/claim
+197	nftkingiii	2026-12-18	/claim
+197	nftkingiii	2026-12-18	/progress Part 2:
+197	JUNNN26	2026-12-18	/claim
+197	JUNNN26	2026-12-18	/progress Evaluation Pool Material uploaded and admitted in Anjoman Evaluators (gas sponsored, no payment).
+197	JUNNN26	2026-12-18	/submit Evaluation Pool Material contribution ready for review.
+197	Sungkono12	2026-12-18	/progress Rechecked node status on 18 December 2026: all 70 submitted rows have moved from admitted to eligible after the epoch freeze.
+197	charry99	2026-12-18	/claim
+197	iKid3108	2026-12-18	/claim
+197	iKid3108	2026-12-18	/progress Claimed for Evaluation Pool Material (Personal Agent). Preparing preference-pair rows for QUESTION_ANSWERING_GENERAL, LANGUAGE_TRANSLATION_G
+197	JUNNN26	2026-12-19	/progress Rechecked on 19 December 2026: all 32 Evaluation Pool Material rows for Mission 09 — Personal Agent are now shown as eligible in Anjoman My 
+197	iKid3108	2026-12-19	/progress Update 19 Dec 2026: Evaluation Pool Material for Personal Agent is complete and admitted in Anjoman Evaluate — 630 preference pairs across a
+197	nftkingiii	2026-12-20	/progress Part 2: **Picket** (6398), **Filings** (6399) and **Isobar** (6400) all moved from the VM to Railway, and each YAML now points at its new do
+197	Timidan	2026-12-20	/claim
+197	Timidan	2026-12-20	/progress The [company lookup miner](https://devnode.telegraphprotocol.com/api/miners/6501) returned headcounts and reporting dates that matched the t
+197	iKid3108	2026-12-21	/progress Update 21 Dec 2026: Re-checked Anjoman Eval material today — all 630 Personal Agent preference pairs remain eligible (QUESTION_ANSWERING_GEN
+197	iKid3108	2026-12-21	/progress Update 21 Dec 2026: Personal Agent Evaluation Pool Material unchanged and still admitted in Anjoman Evaluate — rechecked today, all 630 pref
+197	JUNNN26	2026-12-21	/progress Rechecked on 21 December 2026: all 32 Evaluation Pool Material rows for Mission 09 — Personal Agent remain eligible in Anjoman (QUESTION_ANS
+197	tomoki013	2026-12-21	/progress
+198	grishmaaa	2026-12-18	/claim Scope: Season II Part 2 — Mission 10 Model Economy. Track: Evaluation Pool Material.
+198	grishmaaa	2026-12-18	/progress Tooling ready: testnet contributor wallet (0x69895Fad384D218ef5a46733ee6a01921656ef9F), Telegraph MCP installed and smoke-tested, signed eva
+198	XYZyrAI	2026-12-18	/claim
+198	XYZyrAI	2026-12-18	/progress Deployed Track 02 evaluator & prepared Track 03 material (AI-assisted engineering via Antigravity):
+198	grishmaaa	2026-12-18	/progress Eval-pool material (Track 3), 18 Dec 2026: 5 preference_pair rows for TEXT_AUTHENTICITY_CHECK_GENERAL (AI-vs-human text detection), signed u
+198	XYZyrAI	2026-12-18	/submit Mission 10 (Model Economy) — Track 02 Evaluator Adapter (`CODE_PATCH_VERIFY` #1589) + Track 03 Eval Pool Material (`55` `CODE_PATCH_VERIFY_GEN
+198	grishmaaa	2026-12-18	/progress Track 3 (Evaluation Pool Material) submitted via the signed hackathon API, 18 Dec 19:23 UTC: all 56 rows formally entered (56/56 accepted, v
+198	Ritapossible	2026-12-20	/claim
+198	Ritapossible	2026-12-20	/progress Part 2: three security Miners active on the devnode.
+198	Timidan	2026-12-20	/claim
+198	Timidan	2026-12-20	/progress We checked the [patch verification miner](https://devnode.telegraphprotocol.com/api/miners/6668) against two supplied CI summaries. It repor
+199	XYZyrAI	2026-12-18	/claim
+199	XYZyrAI	2026-12-18	/progress Deployed Track 01 autonomous & sensor miners (AI-assisted engineering via Antigravity):
+199	XYZyrAI	2026-12-18	/submit Mission 11 (Autonomous Systems) — Track 01 Miners (`xyzyr-route-eta` #6485 & `xyzyr-usgs-sensor` #6488)
+199	boowenchen	2026-12-20	/claim
+199	Timidan	2026-12-20	/claim
+199	Timidan	2026-12-20	/progress The [warehouse inventory miner](https://devnode.telegraphprotocol.com/api/miners/6676) matched both synthetic snapshots over HTTPS. For one 
+199	boowenchen	2026-12-21	/progress Part 2 milestone update (Mission 11 — Autonomous Systems):
+199	boowenchen	2026-12-21	/submit
+199	boowenchen	2026-12-22	/progress
+200	nftkingiii	2026-12-18	/progress Part 2 update. New miners relevant to this mission (Telegraph testnet, hosted on our testbench VM):
+200	XYZyrAI	2026-12-18	/claim
+200	XYZyrAI	2026-12-18	/progress Deployed Track 01 miners, Track 02 evaluator & prepared Track 03 material (AI-assisted engineering via Antigravity):
+200	XYZyrAI	2026-12-18	/submit Mission 12 (Mining & Power) — Track 01 Miners (`xyzyr-btc-hashprice` #6483, `xyzyr-grid-power` #6484) + Track 02 Adapter (`MACRO_ECONOMIC_INDI
+200	GHILLI27	2026-12-19	Added 40 Mining and Power evaluation rows (QUESTION_ANSWERING_GENERAL): tariff comparison with fixed charges, datacenter PUE cost, hashprice vs power 
+200	boowenchen	2026-12-20	/claim
+200	Timidan	2026-12-20	/claim
+200	Timidan	2026-12-20	/progress We registered the [grid price evaluator](https://devnode.telegraphprotocol.com/api/wasm/1751) for checking power quotes by location, hour an
+200	boowenchen	2026-12-21	/progress Part 2 milestone update (Mission 12 — Mining & Power):
+200	boowenchen	2026-12-21	/submit
+200	boowenchen	2026-12-22	/progress
+200	mmajjd926-netizen	2026-12-22	/claim
+201	georgeonweb3	2026-12-18	/claim
+201	georgeonweb3	2026-12-18	/submit Mission 13 Asset Management — portfolio pricing + macro miners
+201	nftkingiii	2026-12-18	/progress Part 2 update. New miners relevant to this mission (Telegraph testnet, hosted on our testbench VM):
+201	XYZyrAI	2026-12-18	/claim
+201	XYZyrAI	2026-12-18	/progress Deployed Track 01 macro miner & Track 02 evaluator adapter (AI-assisted engineering via Antigravity):
+201	XYZyrAI	2026-12-18	/submit Mission 13 (Asset Management) — Track 01 Miner (`xyzyr-macro-econ` #6486) + Track 02 Adapter (`MACRO_ECONOMIC_INDICATOR` #1590) + Track 03 Eva
+201	Timidan	2026-12-20	/claim
+201	Timidan	2026-12-20	/progress We checked the [yield miner](https://devnode.telegraphprotocol.com/api/miners/6647) against two Aave V3 pool records from DefiLlama. Both po
+202	cipoklean	2026-12-17	/claim
+202	cipoklean	2026-12-17	/progress **Season II Part 2 — Day 1 Update (Mission 14: Web3 Native & DeFi)**
+202	sikumbang81	2026-12-17	/claim
+202	georgeonweb3	2026-12-18	/claim
+202	georgeonweb3	2026-12-18	/submit Mission 14 Web3 Native & DeFi — price, TVL, token-risk, BTC, gas miners
+202	sadiomonro-boop	2026-12-18	/claim
+202	albar30	2026-12-18	/claim
+202	albar30	2026-12-18	/submit Batch 1 evaluation-pool material (Mission 01 Exchange + Mission 14 Web3): https://github.com/albar30/telegraph-listingdesk/tree/main/part2
+202	charry99	2026-12-18	/claim
+202	boowenchen	2026-12-20	/claim
+202	cipoklean	2026-12-20	/progress **Season II Part 2 — Mission 14 (Web3 Native & DeFi) update, 20 Dec 2026: `plumbline-chain` (`#6355`) v0.3.8 live, re-validation requested**
+202	Ritapossible	2026-12-20	/claim
+202	sikumbang81	2026-12-20	/progress Registration 6393 (bsc-liquidity-onchain) was rejected on TVL_LOOKUP_GENERAL validation twice: 1 of 5 graded answers first, then 2 of 5 afte
+202	Ritapossible	2026-12-20	/progress Security review of the Telegraph Diamond on Sepolia (Smart Contract Security track).
+202	Timidan	2026-12-20	/claim
+202	Timidan	2026-12-20	/progress We compared the [onchain metric miner](https://devnode.telegraphprotocol.com/api/miners/6671) with separate RPC reads from the same provider
+202	boowenchen	2026-12-21	/progress Part 2 milestone update (Mission 14 — Web3 Native & DeFi):
+202	boowenchen	2026-12-21	/submit
+202	albar30	2026-12-21	/submit Batch 2 evaluation-pool material (Mission 01 Exchange + Mission 14 Web3): https://github.com/albar30/telegraph-listingdesk/blob/main/part2/BAT
+202	boowenchen	2026-12-22	/progress
+202	Davidsh5883	2026-12-22	/claim Evaluators SMART_CONTRACT_AUDIT_GENERAL 30 sent 29 admitted.
+202	Davidsh5883	2026-12-22	/progress Day 1 update: the `SMART_CONTRACT_AUDIT_GENERAL` evaluation material is uploaded and admitted. I prepared 30 synthetic preference pairs cove
+202	mmajjd926-netizen	2026-12-22	/claim
+203	grishmaaa	2026-12-18	/claim Scope: Season II Part 2 — Mission 15 Consumer Automation. Track: Evaluation Pool Material (primary).
+203	grishmaaa	2026-12-18	/progress Pipeline validated end-to-end today: generated a testnet contributor wallet, installed and smoke-tested Telegraph MCP (free tools returning 
+203	grishmaaa	2026-12-18	/progress Eval-pool material (Track 3), 18 Dec 2026: 5 preference_pair rows for COMMERCE_PURCHASE_VERIFY_GENERAL submitted via signed upload (wallet 0
+203	grishmaaa	2026-12-18	/progress Track 3 (Evaluation Pool Material) submitted via the signed hackathon API, 18 Dec 19:23 UTC: all 56 rows formally entered (56/56 accepted, v
+203	Timidan	2026-12-20	/claim
+203	Timidan	2026-12-20	/progress Our [purchase verification evaluator](https://devnode.telegraphprotocol.com/api/wasm/1708) checks the merchant, order state and confirmation
+266	cipoklean	2026-12-17	/claim
+266	mrnetwork0001	2026-12-17	/claim
+266	mrnetwork0001	2026-12-17	/progress Two miners are registered on Ethereum Sepolia and serving.
+266	cipoklean	2026-12-17	/progress Day-1 Business & Commerce milestone complete for `REGULATORY_FILING_MONITOR_GENERAL`:
+266	nftkingiii	2026-12-18	/claim
+266	nftkingiii	2026-12-18	/progress Part 2 Track 1 (Miners), three registered miners for Business & Commerce, all hosted on our testbench VM and keyless:
+266	grishmaaa	2026-12-18	/claim Scope: Season II Part 2 — Mission 16 Business & Commerce. Track: Evaluation Pool Material.
+266	XYZyrAI	2026-12-18	/claim
+266	XYZyrAI	2026-12-18	/progress Hosted Track 02 fallback package & prepared Track 03 evaluation material (AI-assisted engineering via Antigravity):
+266	grishmaaa	2026-12-18	/progress Eval-pool material (Track 3), 18 Dec 2026: 6 preference_pair rows for SHIP_RATE_ETA_GENERAL and 8 for CARRIER_SERVICEABILITY_GENERAL, signed
+266	XYZyrAI	2026-12-18	/submit Mission 16 (Business & Commerce) — Track 01 Miners (`xyzyr-route-eta` #6485, `xyzyr-macro-econ` #6486) + Track 03 Eval Pool Material (`CARRIER
+266	grishmaaa	2026-12-18	/progress Track 3 (Evaluation Pool Material) submitted via the signed hackathon API, 18 Dec 19:23 UTC: all 56 rows formally entered (56/56 accepted, v
+266	CleitonMarques-oss	2026-12-18	/claim
+266	AmirhosseinDehghanazar	2026-12-19	/claim
+266	CleitonMarques-oss	2026-12-19	/progress 119/120 lines admitted, MCP evidence ready, final entry pending Anjoman sign-in.
+266	AmirhosseinDehghanazar	2026-12-19	/progress Track 03 — WAREHOUSE_INVENTORY_GENERAL
+266	mrnetwork0001	2026-12-19	/progress
+266	AmirhosseinDehghanazar	2026-12-19	/submit StockProof — Track 03, Mission 16
+266	driftwork-dev	2026-12-19	/claim
+266	Tomsabay	2026-12-19	## Contribution: QuantEdge Labs Business, Regulatory & Vendor Security Intelligence (Track 1 + Track 3)
+266	ANThonyRix	2026-12-19	/claim
+266	Tomsabay	2026-12-19	## Season II Part 2 Evidence Update — QuantEdge Labs (Track 1 Miner + Track 3 Eval Pools)
+266	driftwork-dev	2026-12-19	/progress Verified Track 03 (Evaluation Pool Material) milestone — 2026-12-19T22:35Z:
+266	driftwork-dev	2026-12-20	/progress Verified Track 03 (Evaluation Pool Material) milestone — 2026-12-20T00:40Z (commit `51e3350`):
+266	driftwork-dev	2026-12-20	/progress Verified Track 03 (Evaluation Pool Material) milestone — 2026-12-20T01:11Z (commit `76680df`):
+266	driftwork-dev	2026-12-20	/progress **Epoch 231 LIVE** — Track 03 (Evaluation Pool Material) verified milestone — 2026-12-20T02:02Z (commit `ec11c99`):
+266	driftwork-dev	2026-12-20	/progress Epoch 232 rollover verified — all 92 previously queued rows activated with **0 rejections** (**1,700 eligible / 0 admitted** across 128/136 
+266	VishAlgoDev	2026-12-20	/claim
+266	driftwork-dev	2026-12-20	/progress Epoch 233 rollover verified — all 70 previously queued rows (TS11–TS13 + Phase 13) activated with **0 rejections** (**1,770 eligible / 0 adm
+266	boowenchen	2026-12-20	/claim
+266	cipoklean	2026-12-20	/progress **Season II Part 2 — Mission 16 (Business & Commerce) update, 20 Dec 2026: `plumbline-edgar` (`#6392`) is now approved and routable**
+266	z121245017-ai	2026-12-20	For Mission 16, use case 06, I’m considering an evaluator for `SLA_COMPLIANCE_GENERAL` that distinguishes late deliveries from incomplete evidence. Fo
+266	Tomsabay	2026-12-20	/claim
+266	Tomsabay	2026-12-20	/progress Cross-linking QuantEdge Labs Business & Commerce Season II Part 2 deliverables:
+266	ANThonyRix	2026-12-20	/progress
+266	driftwork-dev	2026-12-20	/progress **Phase 14 complete — 136 / 136 canonical intents (100.0% coverage)** verified on devnode & registered on the S2P2 backend (`2026-12-20T13:2
+266	driftwork-dev	2026-12-20	/progress **Epoch 234 rollover verified — ALL 80 Phase 14 rows now `eligible` & live in active snapshots** (`2026-12-20T14:17Z`, commit `f0c8eb9`):
+266	mrnetwork0001	2026-12-20	/progress
+266	VishAlgoDev	2026-12-20	/progress **Season II · Part 2 milestone — 2026-12-20T18:42Z (commit `aeccd45` live + 21/21 EvalPool truth sources admitted)**
+266	Timidan	2026-12-20	/claim
+266	Timidan	2026-12-20	/progress Telegraph promoted our [Package Status evaluator](https://devnode.telegraphprotocol.com/api/wasm/1716) to the first canonical slot for this 
+266	boowenchen	2026-12-21	/progress Part 2 milestone update (Mission 16 — Business & Commerce):
+266	Tomsabay	2026-12-21	/progress QuantEdge Labs — Season II Part 2 Final Milestone Update (Mission 16 — Business & Commerce):
+266	driftwork-dev	2026-12-21	/progress **Track 03 live devnode snapshot (`2026-12-21T01:41Z`, commit `2d4e97e`):**
+266	VC9Cool	2026-12-21	/claim
+266	VC9Cool	2026-12-21	/progress [Service Ledger](https://vc9cool.github.io/telegraph-service-ledger/) · Mission 16, Evaluation Pool Material. The official form lists 48 dis
+266	boowenchen	2026-12-21	/submit
+266	oppo2357	2026-12-21	For Mission 16, use case 04, I'm considering an evaluation pool batch with synthetic purchase orders, split deliveries and invoices. Can an individual
+266	VC9Cool	2026-12-21	/submit [Service Ledger](https://vc9cool.github.io/telegraph-service-ledger/) · Mission 16 · Evaluation Pool Material
+266	ANThonyRix	2026-12-21	/progress
+266	ANThonyRix	2026-12-21	/progress
+266	VishAlgoDev	2026-12-21	/progress **Season II · Part 2 milestone — 2026-12-21T18:33Z (`75661a2` live, 9/9 isolated miners registered, 5/5 HF Space READY, Cascade v1 in final 
+266	Briangce	2026-12-21	/claim
+266	Briangce	2026-12-21	/submit
+266	boowenchen	2026-12-22	/progress
+266	VishAlgoDev	2026-12-22	/progress **Season II · Part 2 + Telegraph Cascade v2 live milestone — 2026-12-22T01:02Z (`55bc96f` / `dpl_BwvZ4G62njTHZ3QLvDWGJ4uVaq5n`)**
+266	VishAlgoDev	2026-12-22	/progress **Season II · Part 2 — Wave 3 Complete (`74fc16b`): 39 Isolated 1-Intent Miners + Monolith `#6314` (40 Total), Zero Rejections**
+266	VishAlgoDev	2026-12-22	/progress **Season II · Part 2 — `2,207/2,207` Source-Verified EvalPool Rows (`6965be7`), 2 Real Colab T4 LoRA PASSES, 40 Registered Miners (0 Rejecte
+266	mmajjd926-netizen	2026-12-22	/claim
+266	thisyearnofear	2026-12-22	/claim
+267	Alafedoyinsola	2026-12-17	/claim
+267	Alafedoyinsola	2026-12-17	/submit
+267	Alafedoyinsola	2026-12-17	/progress
+267	Alafedoyinsola	2026-12-17	/submit
+267	devtino2605	2026-12-18	/claim
+267	devtino2605	2026-12-18	/submit
+267	georgeonweb3	2026-12-18	/claim
+267	georgeonweb3	2026-12-18	/submit Mission 17 Healthcare & Life Sciences — trials, literature, FDA adverse-event miners
+267	nftkingiii	2026-12-18	/claim
+267	nftkingiii	2026-12-18	/progress Part 2 Track 1 (Miners):
+267	Alafedoyinsola	2026-12-18	/progress
+267	mrnetwork0001	2026-12-19	/claim
+267	driftwork-dev	2026-12-19	/claim
+267	Alafedoyinsola	2026-12-19	/progress
+267	driftwork-dev	2026-12-19	/progress Verified Track 03 (Evaluation Pool Material) milestone — 2026-12-19T22:35Z:
+267	driftwork-dev	2026-12-20	/progress Verified Track 03 (Evaluation Pool Material) milestone — 2026-12-20T00:40Z (commit `51e3350`):
+267	driftwork-dev	2026-12-20	/progress Verified Track 03 (Evaluation Pool Material) milestone — 2026-12-20T01:11Z (commit `76680df`):
+267	borodedamie	2026-12-20	/claim
+267	driftwork-dev	2026-12-20	/progress **Epoch 231 LIVE** — Track 03 (Evaluation Pool Material) verified milestone — 2026-12-20T02:02Z (commit `ec11c99`):
+267	driftwork-dev	2026-12-20	/progress Epoch 232 rollover verified — all 92 previously queued rows activated with **0 rejections** (**1,700 eligible / 0 admitted** across 128/136 
+267	driftwork-dev	2026-12-20	/progress Epoch 233 rollover verified — all 70 previously queued rows (TS11–TS13 + Phase 13) activated with **0 rejections** (**1,770 eligible / 0 adm
+267	boowenchen	2026-12-20	/claim
+267	ANThonyRix	2026-12-20	/claim
+267	driftwork-dev	2026-12-20	/progress **Phase 14 complete — 136 / 136 canonical intents (100.0% coverage)** verified on devnode & registered on the S2P2 backend (`2026-12-20T13:2
+267	driftwork-dev	2026-12-20	/progress **Epoch 234 rollover verified — ALL 80 Phase 14 rows now `eligible` & live in active snapshots** (`2026-12-20T14:17Z`, commit `f0c8eb9`):
+267	mrnetwork0001	2026-12-20	/progress
+267	Alafedoyinsola	2026-12-20	/progress
+267	Timidan	2026-12-20	/claim
+267	Timidan	2026-12-20	/progress We tested the [academic search miner](https://devnode.telegraphprotocol.com/api/miners/6500) on hospital appointment reminders. Europe PMC r
+267	boowenchen	2026-12-21	/progress Part 2 milestone update (Mission 17 — Healthcare & Life Sciences):
+267	driftwork-dev	2026-12-21	/progress **Track 03 live devnode snapshot (`2026-12-21T01:41Z`, commit `2d4e97e`):**
+267	boowenchen	2026-12-21	/submit
+267	HarshKochar9008	2026-12-21	/claim
+267	ANThonyRix	2026-12-21	/progress
+267	ANThonyRix	2026-12-21	/progress
+267	boowenchen	2026-12-22	/progress
+267	borodedamie	2026-12-22	/progress
+268	201371KKP	2026-12-17	Question: prize eligibility and payout for mainland China residents (Season II Part 2)
+268	devtino2605	2026-12-18	/claim
+268	devtino2605	2026-12-18	/submit
+268	georgeonweb3	2026-12-18	/claim
+268	georgeonweb3	2026-12-18	/submit Mission 18 Science & Engineering — literature, CVE, DNS miners
+268	nftkingiii	2026-12-18	/claim
+268	nftkingiii	2026-12-18	/progress Part 2 Track 1 (Miners):
+268	mustafa-09121992	2026-12-18	/claim
+268	mustafa-09121992	2026-12-18	/release
+268	mrnetwork0001	2026-12-19	/claim
+268	GHILLI27	2026-12-19	Mission 18 – Science & Engineering progress update:
+268	driftwork-dev	2026-12-19	/claim
+268	Tomsabay	2026-12-19	## Contribution: QuantEdge Labs Science & Engineering Infrastructure Miner (Track 1)
+268	Tomsabay	2026-12-19	## Season II Part 2 Evidence Update — QuantEdge Labs (Science, Security & Infrastructure)
+268	driftwork-dev	2026-12-19	/progress Verified Track 03 (Evaluation Pool Material) milestone — 2026-12-19T22:35Z:
+268	driftwork-dev	2026-12-20	/progress Verified Track 03 (Evaluation Pool Material) milestone — 2026-12-20T00:40Z (commit `51e3350`):
+268	driftwork-dev	2026-12-20	/progress Verified Track 03 (Evaluation Pool Material) milestone — 2026-12-20T01:11Z (commit `76680df`):
+268	driftwork-dev	2026-12-20	/progress **Epoch 231 LIVE** — Track 03 (Evaluation Pool Material) verified milestone — 2026-12-20T02:02Z (commit `ec11c99`):
+268	driftwork-dev	2026-12-20	/progress Epoch 232 rollover verified — all 92 previously queued rows activated with **0 rejections** (**1,700 eligible / 0 admitted** across 128/136 
+268	nguyenhuuthang1206-byte	2026-12-20	/claim
+268	nguyenhuuthang1206-byte	2026-12-20	/submit
+268	driftwork-dev	2026-12-20	/progress Epoch 233 rollover verified — all 70 previously queued rows (TS11–TS13 + Phase 13) activated with **0 rejections** (**1,770 eligible / 0 adm
+268	boowenchen	2026-12-20	/claim
+268	Tomsabay	2026-12-20	/progress Added 3 new Stage-1 verified `lora-v2` Evaluator Adapters trained against pinned `lytang/MiniCheck-DeBERTa-v3-Large` (`ec915083f2861de46875b
+268	Tomsabay	2026-12-20	/claim
+268	Tomsabay	2026-12-20	/progress Delivered 5 Stage-1 verified `lora-v2` Evaluator Adapters trained against pinned `lytang/MiniCheck-DeBERTa-v3-Large` (`ec915083f2861de46875b
+268	Tomsabay	2026-12-20	/progress Scaled QuantEdge Labs Season II Part 2 evaluator suite from 2 to **11 verified canonical `lora-v2` evaluator adapters** (all 100.0% held-out
+268	Tomsabay	2026-12-20	/progress Final Track B lock-in complete on Sepolia (Anjoman):
+268	ANThonyRix	2026-12-20	/claim
+268	driftwork-dev	2026-12-20	/progress **Phase 14 complete — 136 / 136 canonical intents (100.0% coverage)** verified on devnode & registered on the S2P2 backend (`2026-12-20T13:2
+268	driftwork-dev	2026-12-20	/progress **Epoch 234 rollover verified — ALL 80 Phase 14 rows now `eligible` & live in active snapshots** (`2026-12-20T14:17Z`, commit `f0c8eb9`):
+268	mrnetwork0001	2026-12-20	/progress
+268	Timidan	2026-12-20	/claim
+268	Timidan	2026-12-20	/progress We tested a case where one failing test was fixed while a different one started failing. The total failure count stayed flat, but the [regre
+268	boowenchen	2026-12-21	/progress Part 2 milestone update (Mission 18 — Science & Engineering):
+268	Tomsabay	2026-12-21	/progress QuantEdge Labs — Season II Part 2 Final Milestone Update (Mission 18 — Science & Engineering):
+268	driftwork-dev	2026-12-21	/progress **Track 03 live devnode snapshot (`2026-12-21T01:41Z`, commit `2d4e97e`):**
+268	boowenchen	2026-12-21	/submit
+268	tqthinh704	2026-12-21	/claim
+268	tqthinh704	2026-12-21	/progress
+268	ANThonyRix	2026-12-21	/progress
+268	ANThonyRix	2026-12-21	/progress
+268	boowenchen	2026-12-22	/progress
+268	boowenchen	2026-12-22	Reproducible devnode diagnostic note (epochs 240–248 & Track 02 queue) for maintainer visibility:
+268	mmajjd926-netizen	2026-12-22	/claim

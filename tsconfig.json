@@ -14,6 +14,7 @@
     "integrations/**/*.ts",
     "services/**/*.ts",
     "packages/**/*.ts",
-    "scripts/**/*.ts"
+    "scripts/**/*.ts",
+    "evalpool/**/*.ts"
   ]
 }

@@ -1,0 +1,126 @@
+{
+  "objective": "An autonomous river-pump controller needs the current water level (stream water level, metres) of Queensland gauge 143001C (Brisbane River at Savages Crossing), with the observation time and unit.",
+  "mission": "Season II Part 2 · Mission 11 Autonomous Systems",
+  "client": {
+    "name": "latch-part2-mcp-evidence",
+    "version": "1.0.0",
+    "sdk": "@modelcontextprotocol/sdk",
+    "node": "v24.14.1"
+  },
+  "server": {
+    "name": "telegraph",
+    "title": "Telegraph Protocol",
+    "version": "2.4.4",
+    "websiteUrl": "https://anjoman.ai"
+  },
+  "network": "Ethereum Sepolia testnet (eip155:11155111), escrow payment, wallet mode",
+  "limits": {
+    "max_budget_usd": 0.05
+  },
+  "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+  "params": {
+    "sensor": "QLD 143001C",
+    "metric": "water level"
+  },
+  "paid": false,
+  "miner": null,
+  "steps": [
+    {
+      "at": "2026-12-29T07:48:06.735Z",
+      "tool": "telegraph_intent",
+      "args": {
+        "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL"
+      },
+      "ms": 3377,
+      "result": {
+        "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+        "kind": "judgment",
+        "description": "Query names an IoT device, MQTT topic or sensor feed and asks whether its readings are live, within calibration bounds and cryptographically intact. Example: \"Is device 44 on this MQTT topic still reporting, are its readings within calibration range, and does the payload HMAC verify?\" → SENSOR_TELEMETRY_VERIFY_GENERAL. Not: \"What is the PUE of the data hall?\" (facility-level metrics) → DATACENTER_TELEMETRY_VERIFY_GENERAL.",
+        "miners": 29,
+        "params": [
+          {
+            "name": "sensor",
+            "type": "string",
+            "required": true,
+            "description": "Sensor or device"
+          },
+          {
+            "name": "metric",
+            "type": "string",
+            "required": true,
+            "description": "Quantity to read"
+          }
+        ],
+        "answer_fields": [
+          {
+            "name": "sensor",
+            "type": "string",
+            "description": "The sensor or device"
+          },
+          {
+            "name": "metric",
+            "type": "string",
+            "description": "The quantity measured"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "unit": "the sensor's unit",
+            "description": "The measured value"
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "description": "Unit of the measured value"
+          },
+          {
+            "name": "observed_at",
+            "type": "datetime",
+            "description": "Time of the reading"
+          }
+        ],
+        "top_ranked": "Not ranked yet: an ask goes to a miner the node's LLM picks."
+      }
+    },
+    {
+      "at": "2026-12-29T07:48:10.112Z",
+      "tool": "telegraph_account",
+      "args": {},
+      "ms": 1719,
+      "result": {
+        "address": "0x95dC03c1F3937341aEa4943fC5376085fDffBEba",
+        "network": "eip155:11155111",
+        "usdc_token": "0xcc194e1a843B658526D0D5C431f670028582Ae17",
+        "escrow_contract": "0x72a70e949362670Bf8bceAd24eFC5b8f950aa08b",
+        "wallet_usdc": 0.4,
+        "wallet_eth": 0.000599999854590549,
+        "escrow": {
+          "spendable_usdc": 0.18,
+          "balance_usdc": 0.18,
+          "deposited_usdc": 0.4,
+          "unbilled_usdc": 0,
+          "pending_withdrawal_usdc": 0,
+          "withdrawal_status": "none"
+        },
+        "payment_mode": "escrow",
+        "limits": {
+          "max_per_ask_usd": 0.5,
+          "daily_usd": 5,
+          "spent_today_usd": 0,
+          "ask_budget_usd": 0.26
+        },
+        "top_up": "Asks are paid from escrow automatically. To add more, the user runs `npx -y @telegraphprotocol/telegraph-protocol-mcp fund` in a terminal and confirms the amount."
+      }
+    }
+  ],
+  "independent_truth": {
+    "url": "https://water-monitoring.information.qld.gov.au/cgi/webservice.exe?%7B%22function%22%3A%22get_ts_traces%22%2C%22version%22%3A%222%22%2C%22params%22%3A%7B%22site_list%22%3A%22143001C%22%2C%22datasource%22%3A%22TE%22%2C%22varfrom%22%3A%22100.00%22%2C%22varto%22%3A%22100.00%22%2C%22start_time%22%3A%2220261228154811%22%2C%22end_time%22%3A%2220261229184811%22%2C%22data_type%22%3A%22point%22%2C%22interval%22%3A%22hour%22%2C%22multiplier%22%3A%221%22%7D%7D",
+    "licence": "CC_40_BY",
+    "site": "Brisbane River at Savages Crossing",
+    "value": 1.607,
+    "unit": "Metres",
+    "observed_at": "2026-12-29T07:00:00.000Z",
+    "quality": 130
+  },
+  "finished_at": "2026-12-29T07:48:29.324Z"
+}

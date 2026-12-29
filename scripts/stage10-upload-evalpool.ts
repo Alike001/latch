@@ -7,7 +7,8 @@ import { loadLocalTelegraphSigner } from "../apps/controller/src/telegraph-escro
 const NODE =
   process.env.TELEGRAPH_NODE ??
   "https://devnode.telegraphprotocol.com";
-const INTENT = "SENSOR_TELEMETRY_VERIFY_GENERAL";
+// Defaults to the Stage 10 sensor intent; set LATCH_EVALPOOL_INTENT for other batches.
+const INTENT = process.env.LATCH_EVALPOOL_INTENT ?? "SENSOR_TELEMETRY_VERIFY_GENERAL";
 const CHAIN_ID = "11155111";
 
 function sha256(bytes: Buffer): string {

@@ -155,9 +155,9 @@ Do not build the fancy UI before the purchase + validation loop works.
 
 Mission 11 claim is already recorded under `@Alike001` in `telegraphprotocol/bounties#199`.
 
-Current stage: **Final submission hardening. Apps & Agents and Miner/Provider are the planned entries; the Evaluator is a documented no-go (registration 243, 9/15).**
+Current stage: **Season II Part 2 (deadline 2027-01-01 23:59 UTC).** Part 1 entries (Apps & Agents + Miner 6159) are submitted and judged separately. Part 2 has no Apps track.
 
-Exact next task: **Follow the remaining checklist in `docs/SUBMISSION_READINESS.md`. Deadline: 2026-12-01 23:59 UTC.**
+Exact next task: **See `docs/HANDOFF.md` 2026-12-29: register the latch-au-water Miner, record its MCP evidence, upload pool batches 2–3, then submit before 2027-01-01 23:59 UTC.**
 
 ## Agent working style
 

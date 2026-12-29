@@ -11,3 +11,7 @@ coverage/
 
 vendor/
 __pycache__/
+
+# Evaluation-pool rows must never be published (leaked rows are excluded)
+evalpool/private/
+evidence/part2-research/*/miners.json

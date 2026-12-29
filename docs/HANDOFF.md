@@ -3212,3 +3212,38 @@ publicly accessible upload for submission.
 - `createPinnedTelegraphEscrowAcquirer` takes `intent`, `params` and
   `toReading`; defaults keep the sensor Intent unchanged.
 - Miner: epoch 99 score 0.0776, rank 7 of 10. Unchanged.
+
+## 2026-12-22 Season II Part 2 — Plan A approved
+
+- Part 2 runs 2026-12-17 to 2027-01-01 23:59 UTC and has no Apps track. Prizes
+  go by count of qualified Miners, adapters and pool items. Telegraph MCP
+  evidence is required for every track.
+- Owner approved Plan A: primary-source Miners for weak-supply intents that
+  Cascade needs, then a SENSOR_TELEMETRY_VERIFY adapter (go/no-go), then
+  sensor-fault pool material. Full record: `docs/PART2_STRATEGY.md`.
+- Supply research: `evidence/part2-research/2026-12-22/`.
+- Part 1 entries are unchanged. Do not submit Miner 6159 for Part 2 unless it
+  is substantively improved.
+
+## 2026-12-29 Season II Part 2 — status
+
+- **Pool (Track 03):** GRID_POWER_PRICE_GENERAL batch 1 fully uploaded (139 rows,
+  wallet `0x95dC…BEba`, `attested`; 5 already `eligible`). Admins never answered
+  the `verified` question. Batch 2 (36 GB settlement-period rows) built, not
+  uploaded. EU batch 3 waits for Energy-Charts (outage on 2026-12-29).
+- **Miner (Track 01):** pivoted from an EU grid Miner (6+ Energy-Charts wrappers
+  already exist) to **Latch AU Water Telemetry** for SENSOR_TELEMETRY_VERIFY_GENERAL:
+  Victoria DEECA WMIS + Queensland water monitoring, CC BY 4.0; no Australian
+  supply among 29 Miners on the intent. Repo https://github.com/Alike001/latch-au-water,
+  live https://latch-au-water.onrender.com (Render free plan + GitHub Actions
+  keep-alive). **Not yet registered.**
+- **MCP evidence:** Telegraph MCP 2.4.4 added to Claude Code (wallet mode).
+  `scripts/part2-mcp-evidence.ts` (official MCP SDK client) asked
+  SENSOR_TELEMETRY_VERIFY_GENERAL for `QLD 143001C`; routed to
+  `asuraproof-iot-sensor` (6945), billed $0.01 (receipt `0xca51…83dc`, epoch 301),
+  answered `value 0`, `status ok`, no sources, observed_at = request time.
+  Queensland's own reading: 1.607 m at 07:00Z. Evidence in `evidence/part2-mcp/`.
+
+Next: register latch-au-water (owner, Anjoman Earn UI), rerun the MCP script with
+`LATCH_MCP_MINER=latch-au-water`, upload pool batch 2/3, `/submit` before
+2027-01-01 23:59 UTC.
