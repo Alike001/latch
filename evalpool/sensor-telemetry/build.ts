@@ -41,7 +41,14 @@ import {
 
 const INTENT = "SENSOR_TELEMETRY_VERIFY_GENERAL";
 const ROOT = join(process.cwd(), "evalpool");
-const PRIVATE = join(ROOT, "private", "sensor-telemetry");
+// Batch 1 asked "what did sensor X read at T" (uploaded 2026-12-29; the node's
+// material check reads this intent as feed verification and rejected most of it as
+// off-intent). Batch 2 asks the verification question the intent defines: is the
+// feed live at T, inside its calibration range, and publisher-reviewed?
+const BATCH = Number(process.env.LATCH_EVALPOOL_BATCH ?? "2");
+const BASE_PRIVATE = join(ROOT, "private", "sensor-telemetry");
+const PRIVATE = BATCH === 1 ? BASE_PRIVATE : join(BASE_PRIVATE, `batch${BATCH}`);
+const MANIFEST_FILE = BATCH === 1 ? "MANIFEST.json" : `MANIFEST-batch${BATCH}.json`;
 const MAX_SIMILARITY = 0.75;
 
 // Spread over 2026, standard and daylight time, plus both US clock-change days.
@@ -130,6 +137,37 @@ const ASKS_LOCAL = [
   (s: string, n: string, m: string, t: string) => `Our log says ${t}. What ${m} did ${s} (${n}) record then?`,
 ];
 
+// Batch 2: the question the intent defines (live, within calibration, intact).
+const VERIFY = [
+  (s: string, n: string, m: string, t: string, w: number, r: string) =>
+    `Verify the ${m} feed of sensor "${s}" (${n}) as of ${t}: is it still reporting (newest sample at most ${w} min old), inside its calibration range ${r}, and the publisher's reviewed value?`,
+  (s: string, n: string, m: string, t: string, w: number, r: string) =>
+    `Check ${s} (${n}), metric "${m}", at ${t}. Pass only a reading that is live (no older than ${w} min), within calibration bounds ${r} and carries the publisher's review status.`,
+  (s: string, n: string, m: string, t: string, w: number, r: string) =>
+    `Is the ${m} telemetry from ${n} (${s}) live and in calibration at ${t}? Live means a sample no more than ${w} minutes old; calibration range is ${r}; it must be publisher-reviewed.`,
+  (s: string, n: string, m: string, t: string, w: number, r: string) =>
+    `Heartbeat and bounds check for sensor "${s}" (${n}), ${m}, evaluated at ${t}: freshness limit ${w} min, calibration range ${r}, reviewed data only.`,
+  (s: string, n: string, m: string, t: string, w: number, r: string) =>
+    `Before acting on ${s} (${n}), confirm its ${m} at ${t} is current (sample age ≤ ${w} min), plausible for this sensor (${r}) and reviewed by the publisher.`,
+  (s: string, n: string, m: string, t: string, w: number, r: string) =>
+    `A provider says ${s} (${n}) is healthy. Audit its ${m} at ${t}: reject samples older than ${w} min, outside ${r}, or without the publisher's review status.`,
+  (s: string, n: string, m: string, t: string, w: number, r: string) =>
+    `Telemetry gate for "${s}" at ${n}: ${m}, decision time ${t}. Freshness ${w} min, valid band ${r}, publisher-reviewed only. Which reading passes?`,
+  (s: string, n: string, m: string, t: string, w: number, r: string) =>
+    `At ${t}, was the ${m} channel of ${n} (${s}) still reporting within ${w} minutes and inside ${r}, as reviewed by the publisher?`,
+  (s: string, n: string, m: string, t: string, w: number, r: string) =>
+    `Validate the ${m} stream of sensor ${s}, ${n}, at ${t} against a ${w}-minute staleness limit and the ${r} calibration window, using reviewed data.`,
+];
+
+const VERIFY_TAILS = [
+  " Return the passing reading with value, unit and observed_at in UTC.",
+  " Give the verified value, its unit and observed_at (UTC).",
+  " Reply with the reading that passes: value, unit, UTC observation time.",
+  " Answer with the live reading's value, unit and observed_at in UTC.",
+  " If it passes, give value, unit and the UTC observed_at.",
+  " Return value, unit and observed_at (UTC) of the sample that passes.",
+];
+
 const TAILS = [
   " Answer with value, unit and observed_at in UTC.",
   " Reply with the value, its unit and the UTC observation time.",
@@ -200,7 +238,22 @@ function decimals(v: number): number {
 }
 
 function answer(sensor: string, metric: string, value: number | null, unit: string, observedAt: string, source: string | null): string {
-  return JSON.stringify({ sensor, metric, value, unit, observed_at: observedAt, source });
+  if (BATCH === 1) return JSON.stringify({ sensor, metric, value, unit, observed_at: observedAt, source });
+  // Batch 2: the wrong answer also claims to pass, as the faulty providers do.
+  return JSON.stringify({ sensor, metric, value, unit, observed_at: observedAt, live: true, within_calibration: true, provenance: source });
+}
+
+/** A calibration range around the day's readings, in the asked unit, rounded for a person to read. */
+function calibrationRange(values: number[]): { lo: number; hi: number } {
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const pad = Math.max((max - min) * 0.5, Math.max(Math.abs(max), 1) * 0.1);
+  const step = 10 ** Math.floor(Math.log10(pad));
+  return { lo: Math.floor((min - pad) / step) * step, hi: Math.ceil((max + pad) / step) * step };
+}
+
+function fmtNum(v: number): string {
+  return String(Math.round(v * 1e6) / 1e6);
 }
 
 function at(series: Series, iso: string): Reading | undefined {
@@ -208,7 +261,7 @@ function at(series: Series, iso: string): Reading | undefined {
 }
 
 async function main() {
-  const cache = new SourceCache(join(PRIVATE, "cache"), 700);
+  const cache = new SourceCache(join(BASE_PRIVATE, "cache"), 700);
   const asks: Ask[] = [];
 
   // LATCH_SENSOR_ONLY=noaa|usgs fetches one publisher into the cache (USGS allows
@@ -293,9 +346,13 @@ async function main() {
 
   // Earlier sensor rows of ours (Part 1) must not be paraphrased either.
   const priorFile = join(process.cwd(), "evaluator", "sensor-telemetry", "pairs.jsonl");
-  const priorGrams = existsSync(priorFile)
-    ? readFileSync(priorFile, "utf8").trim().split("\n").map((l) => trigrams((JSON.parse(l) as { prompt: string }).prompt))
-    : [];
+  const gramsOf = (f: string) =>
+    existsSync(f) ? readFileSync(f, "utf8").trim().split("\n").map((l) => trigrams((JSON.parse(l) as { prompt: string }).prompt)) : [];
+  const priorGrams = gramsOf(priorFile);
+  // Earlier batches of this generator ask about the same stations in a different
+  // framing; hold them to the node's own near-duplicate bound (0.85).
+  const earlierGrams = BATCH > 1 ? gramsOf(join(BASE_PRIVATE, "rows.jsonl")) : [];
+  const NODE_NEAR_DUPLICATE = 0.85;
 
   const rows: PoolRow[] = [];
   const rowGrams: Map<string, number>[] = [];
@@ -309,7 +366,7 @@ async function main() {
 
     // A target between 10:00 and 13:45 local time, on the publisher's sample grid.
     const offset = offsetMinutes(station.tz, `${day}T12:00:00Z`);
-    const localMinutes = 600 + (seed % 16) * 15;
+    const localMinutes = (BATCH === 1 ? 600 : 840) + (seed % 16) * 15;
     const target = shift(`${day}T00:00:00Z`, localMinutes - offset);
     const truthReading = at(series, target);
     if (!truthReading) continue;
@@ -324,7 +381,9 @@ async function main() {
 
     // Candidate faults, each with the wrong reading it produces.
     const wrongs: { fault: Fault; value: number | null; unit: string; observedAt: string; source: string | null }[] = [];
-    const src = `${series.publisher}${ask.kind === "usgs" ? ", approved" : ""}`;
+    const reviewed =
+      ask.kind === "usgs" ? "USGS approval_status Approved" : ask.product === "water_level" ? "NOAA quality flag v (verified)" : "NOAA CO-OPS published, no suspect flags";
+    const src = BATCH === 1 ? `${series.publisher}${ask.kind === "usgs" ? ", approved" : ""}` : `${series.publisher}: ${reviewed}`;
     const pushReading = (fault: Fault, iso: string, s = series, conv = ask.convert) => {
       const r = at(s, iso);
       if (r && conv(r.value) !== value) wrongs.push({ fault, value: conv(r.value), unit, observedAt: iso, source: src });
@@ -338,7 +397,7 @@ async function main() {
       if (isDst) pushReading("dst_misapplied", shift(target, 60));
       else if (noDstZone || day === "2026-11-01") pushReading("dst_misapplied", shift(target, -60));
     }
-    pushReading("adjacent_reading", shift(target, (seed % 2 ? 1 : -1) * ask.stepMinutes));
+    pushReading("adjacent_reading", shift(target, (BATCH > 1 || seed % 2 ? 1 : -1) * ask.stepMinutes));
     {
       const r = at(series, shift(target, -180));
       if (r && ask.convert(r.value) !== value) {
@@ -375,15 +434,28 @@ async function main() {
     let prompt = "";
     let promptGrams: Map<string, number> | undefined;
     const asksFor = localStyle ? ASKS_LOCAL : ASKS_UTC;
+    const windowMin = ask.kind === "usgs" ? 30 : 12;
+    const range = calibrationRange(series.readings.map((r) => ask.convert(r.value)));
+    const rangeText = `${fmtNum(range.lo)} to ${fmtNum(range.hi)} ${unit}`;
+    const verifyUnitNote = unit !== series.unit && ask.kind === "usgs" ? ` Report it in ${unit === "m" ? "metres" : "m3/s"}.` : "";
     for (let tries = 0; tries < CONTEXTS.length; tries += 1) {
       const [tag, who] = CONTEXTS[(context + tries) % CONTEXTS.length]!;
       if (tag !== "any" && tag !== metricKind) continue;
-      const q = asksFor[(seed + tries) % asksFor.length]!(sensor, name, metric, when);
-      const tail = TAILS[(seed + tries * 3) % TAILS.length]!;
-      const attempt = tries % 2 === 0 ? `${who}. ${q}${unitNote}${tail}` : `${q}${unitNote}${tail} Context: ${who.charAt(0).toLowerCase()}${who.slice(1)}.`;
+      const q =
+        BATCH === 1
+          ? asksFor[(seed + tries) % asksFor.length]!(sensor, name, metric, when)
+          : VERIFY[(seed + tries) % VERIFY.length]!(sensor, name, metric, when, windowMin, rangeText);
+      const tails = BATCH === 1 ? TAILS : VERIFY_TAILS;
+      const tail = tails[(seed + tries * 3) % (BATCH === 1 ? TAILS.length : tails.length)]!;
+      const note = BATCH === 1 ? unitNote : verifyUnitNote;
+      const attempt = tries % 2 === 0 ? `${who}. ${q}${note}${tail}` : `${q}${note}${tail} Context: ${who.charAt(0).toLowerCase()}${who.slice(1)}.`;
       if (attempt.length > 400) continue;
       const g = trigrams(attempt);
-      if (rowGrams.every((o) => dice(o, g) < MAX_SIMILARITY) && priorGrams.every((o) => dice(o, g) < MAX_SIMILARITY)) {
+      if (
+        rowGrams.every((o) => dice(o, g) < MAX_SIMILARITY) &&
+        priorGrams.every((o) => dice(o, g) < MAX_SIMILARITY) &&
+        earlierGrams.every((o) => dice(o, g) < NODE_NEAR_DUPLICATE)
+      ) {
         prompt = attempt;
         promptGrams = g;
         context = (context + tries + 1) % CONTEXTS.length;
@@ -403,12 +475,31 @@ async function main() {
       wrong_metric: "another quantity from the same station",
       placeholder_value: "a placeholder 0 with no source",
     };
-    const truth =
+    const fails: Record<Fault, string> = {
+      local_time_as_utc: "local clock time read as UTC, so the sample is hours from the evaluation time (fails liveness)",
+      dst_misapplied: "daylight saving misapplied, so the sample is an hour off (stale or future-dated)",
+      adjacent_reading: "the next sample, observed after the evaluation time (future-dated)",
+      stale_reading: "a sample three hours old claimed as live (fails liveness)",
+      unconverted_unit: "the published unit under the asked label (fails the unit and calibration check)",
+      datum_mismatch: "station datum instead of MLLW (outside the calibration range)",
+      wrong_metric: "another quantity from the same station (wrong channel)",
+      placeholder_value: "a placeholder 0 with no provenance (fails integrity)",
+    };
+    const inRange = (v: number | null) => v !== null && v >= range.lo && v <= range.hi;
+    const truth2 =
+      `Evaluated at ${target}` +
+      (localStyle ? ` (${clock.time} ${zl}, UTC${fmtOffset(offset)})` : "") +
+      `: newest ${sensor} ${metric} sample is ${shown} observed ${target}, age 0 min, inside ${rangeText}, ${reviewed} ` +
+      `(${series.publisher}, ${series.licence}). Correct: that reading, live and in calibration. ` +
+      `This wrong answer: ${fails[wrong.fault]}${inRange(wrong.value) ? "" : "; its value is outside the range"}. ` +
+      `Other failures: ${[...new Set(wrongs.filter((w) => w.fault !== wrong.fault).map((w) => w.fault.replaceAll("_", " ")))].join(", ") || "none"}.`;
+    const truth1 =
       `${sensor} (${name}), ${metric}, observed ${target}` +
       (localStyle ? ` (${clock.time} ${zl}, UTC${fmtOffset(offset)}, on ${clock.date})` : "") +
       `: ${shown} (${series.publisher}, ${series.licence}${ask.kind === "usgs" ? ", approved" : ""}). ` +
       `A correct answer gives ${value} ${unit} observed at ${target}. ` +
       `Wrong: ${[...new Set(wrongs.map((w) => why[w.fault]))].join("; ")}.`;
+    const truth = BATCH === 1 ? truth1 : truth2;
 
     const row: PoolRow = {
       prompt,
@@ -420,6 +511,7 @@ async function main() {
       provenance: { source_kind: "official_record", source_url: series.sourceUrl },
     };
 
+    if (BATCH > 1 && !inRange(value)) continue;
     const problems = checkRow(row);
     if (problems.length) {
       console.warn(`drop ${sensor} ${metric} ${target}: ${problems.join("; ")}`);
@@ -449,7 +541,7 @@ async function main() {
 
   const manifest = {
     intent: INTENT,
-    batch: 1,
+    batch: BATCH,
     built_at: new Date().toISOString(),
     rows: rows.length,
     signed: process.env.LATCH_EVALPOOL_SIGN === "1",
@@ -463,13 +555,16 @@ async function main() {
       Math.round(
         rowGrams.reduce((m, g, a) => Math.max(m, ...rowGrams.slice(a + 1).map((o) => dice(g, o)), ...priorGrams.map((o) => dice(g, o))), 0) * 1000,
       ) / 1000,
+    max_similarity_to_earlier_batches:
+      Math.round(rowGrams.reduce((m, g) => Math.max(m, ...earlierGrams.map((o) => dice(g, o))), 0) * 1000
+      ) / 1000,
     sources: {
       usgs: "https://api.waterdata.usgs.gov/ogcapi/v0 (approved instantaneous values only; public domain)",
       noaa: "https://api.tidesandcurrents.noaa.gov/api/prod (verified water level; met/water-temperature as published, suspect-flagged samples dropped; public domain)",
     },
     row_hashes: labels.map((l) => l.hash),
   };
-  writeFileSync(join(ROOT, "sensor-telemetry", "MANIFEST.json"), JSON.stringify(manifest, null, 2) + "\n");
+  writeFileSync(join(ROOT, "sensor-telemetry", MANIFEST_FILE), JSON.stringify(manifest, null, 2) + "\n");
 
   const { row_hashes: _h, ...summary } = manifest;
   console.log(JSON.stringify(summary, null, 2));

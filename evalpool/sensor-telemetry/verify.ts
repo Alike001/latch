@@ -17,11 +17,13 @@ import { cfsToCumecs } from "./time.js";
 
 setDefaultAutoSelectFamilyAttemptTimeout(10_000);
 
+const batch = Number(process.env.LATCH_EVALPOOL_BATCH ?? "1");
 const file = join(
   process.cwd(),
   "evalpool",
   "private",
   "sensor-telemetry",
+  ...(batch === 1 ? [] : [`batch${batch}`]),
   "rows.jsonl",
 );
 const rows = readFileSync(file, "utf8")
