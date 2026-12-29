@@ -55,9 +55,29 @@ different intent. None wraps another Miner or a gas/weather/DNS aggregator site.
 
 ## 4. MCP usage evidence
 
-⟨One paid `telegraph_ask` per approved intent through
-`@telegraphprotocol/telegraph-protocol-mcp`, recording which Miner answered, cost and
-receipt.⟩
+Run on 29 Dec 2026, 21:09–21:11 UTC, by `scripts/part2-mcp-miners.ts`. The client is
+the official MCP SDK. The server is `@telegraphprotocol/telegraph-protocol-mcp` 2.4.5
+in wallet mode, paying from Sepolia escrow.
+
+The scenario is a Latch controller about to dispatch a delivery and settle on-chain.
+It buys each fact it lacks with `telegraph_ask_miner`. Record:
+`evidence/part2-mcp/2026-12-29T21-11-36-180Z-miners-paid.json`.
+
+| Need | Miner that answered | Answer | Cost | Receipt |
+|---|---|---|---|---|
+| Storm before dispatch | 7724 latch-storm-nws | Miami, FL next 24 h: LOW, risk 0, gust 30 km/h, rain 0.3 mm | $0.01 | `0xd9324d3b…bc963` |
+| Route and cooling load | 7722 latch-met-forecast | 13.3–19.5 °C, cloudy with rain at times (precipitation probability: not published by MET Norway, reported missing) | $0.01 | `0x0afb6549…306f1` |
+| Settlement cost | 7726 latch-gas-rpc | Ethereum 0.1362 gwei, transfer $0.0044 | $0.01 | `0x8c3e1d0f…d8ba1` |
+| Endpoint resolves | 7715 latch-dns-authoritative | devnode.telegraphprotocol.com has A records | $0.01 | `0x9158df39…8adf5` |
+| Endpoint certificate | 7705 latch-tls-verify | certificate valid | $0.01 | `0xfc6bd951…f59fc3` |
+| Own balance | 7773 latch-wallet-balance | `miner_not_found`: approved, not yet active at the time | — | — |
+| Same gas question, open market (`telegraph_ask`) | 6496 TrapTest Verity, chosen by the network | 0.1370 gwei, about 0.6% from ours | $0.01 | `0x155fd4b1…75c6a` |
+
+- Escrow spendable went from 0.17 to 0.11 USDC (0.06 billed).
+- Every returned field was `ok`, except MET's precipitation probability, which is
+  reported as missing.
+- `telegraph_find_miners` returned "terminated" from the node on every call; this
+  is recorded as is.
 
 Earlier record (Mission 11, sensor intent):
 `evidence/part2-mcp/2026-12-29T07-48-55-106Z-paid.json`. Miner 6945 answered
