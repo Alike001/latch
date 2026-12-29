@@ -173,6 +173,22 @@ const SP_PHRASINGS = [
     `Find the Elexon Market Index Data price (APX) for GB settlement period ${n} on ${d}, converted to USD/MWh.`,
   (n: number, d: string) =>
     `For settlement period ${n} of the ${d} GB settlement day, what did the APX Market Index price come to in dollars per megawatt-hour?`,
+  (n: number, d: string) =>
+    `Elexon settlement day ${d}, SP${n}: what was the Market Index Data (APXMIDP) price for Great Britain, expressed in USD/MWh?`,
+  (n: number, d: string) =>
+    `Our meter data is keyed by GB settlement period. Give the APX Market Index price for period ${n} of ${d} in US dollars per MWh.`,
+  (n: number, d: string) =>
+    `GB wholesale power: settlement date ${d}, period number ${n} of the day. Report the Market Index price, converted to dollars per megawatt-hour.`,
+  (n: number, d: string) =>
+    `Settlement period ${n} on ${d} (Great Britain, half-hourly market): what did the APX Market Index Data price settle at, in USD per MWh?`,
+];
+
+// GBP goes to USD through two ECB euro rates; say so in GB questions.
+const GBP_FX_NOTES = [
+  " Convert GBP to USD with the ECB euro reference rates for that date (USD per EUR divided by GBP per EUR).",
+  " For the dollar figure, cross the ECB's EUR/USD and EUR/GBP reference rates of that day (last business day on weekends).",
+  " Use ECB reference rates for the conversion: pounds to euros to dollars, same date.",
+  " Express it in USD using that date's ECB euro reference rates for sterling and the dollar.",
 ];
 
 type Style = "utc" | "local" | "settlement_period";
@@ -220,7 +236,9 @@ interface Candidate {
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
 function marketName(p: PricePoint): string {
-  return p.zone === "GB" ? "GB Market Index (APX) wholesale price" : "day-ahead wholesale electricity price";
+  // Batch 1 wording is kept exactly (its rows are uploaded); later batches avoid "GB GB".
+  if (p.zone === "GB") return BATCH === 1 ? "GB Market Index (APX) wholesale price" : "Market Index (APX) wholesale price";
+  return "day-ahead wholesale electricity price";
 }
 
 function offsetMinutes(tz: string, iso: string): number {
@@ -378,13 +396,24 @@ async function main() {
         if (usedFacts.has(`${point.zone}|${point.startUtc.replace(".000Z", "Z")}`)) continue;
         usedFacts.add(`${point.zone}|${point.startUtc.replace(".000Z", "Z")}`);
         const style: Style =
-          BATCH === 1 ? "utc" : candidates.length % 2 === 1 ? "utc" : zone === "GB" ? "settlement_period" : "local";
+          BATCH === 1
+            ? "utc"
+            : zone === "GB"
+              ? (["settlement_period", "local", "utc"] as const)[candidates.length % 3]!
+              : candidates.length % 2 === 1 ? "utc" : "local";
         const usd = point.price * fx.usdPerUnit;
         const faults = faultsFor(point, usd, fx.usdPerUnit, day, style);
         if (faults.length === 0) continue;
         // Prefer the time-handling fault when the question is about time handling.
         const timeFault = faults.find((f) => f.fault === "local_time_as_utc" || f.fault === "settlement_period_misread");
-        const wrong = style !== "utc" && timeFault && random() < 0.6 ? timeFault : faults[Math.floor(random() * faults.length)]!;
+        // Batch 2+: currency mix-ups are the easiest fault to spot, so prefer the subtler ones.
+        const subtle = BATCH > 1 ? faults.filter((f) => f.fault !== "unconverted_currency") : [];
+        const wrong =
+          style !== "utc" && timeFault && random() < 0.6
+            ? timeFault
+            : subtle.length && random() < 0.75
+              ? subtle[Math.floor(random() * subtle.length)]!
+              : faults[Math.floor(random() * faults.length)]!;
         candidates.push({ style, point, usd, fx: { date: fx.date, rate: fx.usdPerUnit, url: fx.sourceUrl }, wrong });
       }
     }
@@ -413,7 +442,8 @@ async function main() {
 
     for (let tries = 0; tries < SCENARIOS.length; tries += 1) {
       const who = SCENARIOS[(scenario + tries) % SCENARIOS.length]!;
-      const fxNote = FX_NOTES[(i * 3 + tries) % FX_NOTES.length]!;
+      const notes = BATCH > 1 && p.currency === "GBP" ? GBP_FX_NOTES : FX_NOTES;
+      const fxNote = notes[(i * 3 + tries) % notes.length]!;
       const attempt = tries % 2 === 0 ? `${who}. ${ask}${fxNote}` : `${ask}${fxNote} Context: ${who.charAt(0).toLowerCase()}${who.slice(1)}.`;
       const g = trigrams(attempt);
       if (rowGrams.every((o) => dice(o, g) < MAX_SIMILARITY) && priorGrams.every((o) => dice(o, g) < MAX_SIMILARITY)) {

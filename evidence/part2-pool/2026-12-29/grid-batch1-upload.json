@@ -1,0 +1,24 @@
+{
+  "intent_id": "GRID_POWER_PRICE_GENERAL",
+  "submitter": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+  "signed": true,
+  "received": 133,
+  "accepted": 133,
+  "duplicate": 0,
+  "rejected": 0,
+  "curated": 133,
+  "state_counts": {
+    "admitted": 14,
+    "eligible": 1421,
+    "quarantine": 987,
+    "rejected": 118,
+    "superseded": 156
+  },
+  "material_check": {
+    "checked": 13,
+    "complete": 11,
+    "needs_review": 2,
+    "rejected": 0,
+    "pending": 120
+  }
+}
