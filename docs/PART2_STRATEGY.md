@@ -426,3 +426,35 @@ We asked approved Miners the same questions the node asked us:
 - **Pool pilot (sensor batch 2, 10 rows): 1 admitted, 3 off_intent, 6
   needs_review.** Batch 1 ended at 294 off_intent, 199 needs_review, 4 eligible.
   The pilot did not pass, so the remaining 417 rows are not uploaded.
+
+### 14.4 Two more Miners (29 Dec, 20:30–21:00 UTC)
+
+Picked from the validation tally (intents where recent registrations pass) and
+for fit with Latch: a machine checks what it can spend, and whether software it
+deploys is exploitable.
+
+- **Rejected after checking:**
+  - VALIDATOR_PERFORMANCE: only one keyless beacon node exists (PublicNode;
+    beaconcha.in and drpc need keys), so it would be a thin wrapper.
+  - SERVER_UPTIME_MONITOR and API_HEALTH_CHECK: no published request or
+    response contract.
+  - CURRENCY_EXCHANGE_CONVERT: graded against a live rate within 0.5%, which a
+    daily ECB reference can miss.
+- **7773 latch-wallet-balance** (WALLET_BALANCE_CHECK_GENERAL, 5/7 approved):
+  - 14 EVM mainnets plus Sepolia, Bitcoin and Solana, each read at one block
+    from two providers.
+  - ENS resolved on-chain.
+  - Every listed issuer contract was checked on-chain for symbol and decimals.
+    This found Tether's USDT0 migration on Arbitrum and Polygon, and two
+    "USDC" contracts on Sepolia (Circle's, and Telegraph's test USDC).
+  - Solana token balances come from one provider, because no other keyless
+    RPC serves getTokenAccountsByOwner; the answer says so.
+  - Tx 0x7d7ec216a3154f83cc8d926a326cecd76ecefa9a541e76e9a3ad2fa7fb69d842.
+- **7774 latch-cve-priority** (CVE_LOOKUP_CVSS, 5/5 approved; deterministic on
+  four CVEs):
+  - Sources: NVD, the CVE record, CISA KEV and FIRST EPSS.
+  - Falls back to the CNA's or CISA's score when NVD rate-limits.
+  - Stated patch-priority rule.
+  - Tx 0x287e7b87bf99ea5ed0f3f5527c943e85cfd345b9b225c7ffc390c1eff8b97c47.
+  - An approved competitor (false-green-cve-score) reads the same four sources.
+    Ours differs by labelling each score's scorer and adding the priority rule.

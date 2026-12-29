@@ -22,6 +22,8 @@ different intent. None wraps another Miner or a gas/weather/DNS aggregator site.
 | 7724 | [latch-storm-nws](https://github.com/Alike001/latch-storm-nws) | `STORM_ALERT_GENERAL` | US National Weather Service alerts and gridded forecast, with an index of all 12,350 NWS zones | approved, 4 of 5 |
 | 7726 | [latch-gas-rpc](https://github.com/Alike001/latch-gas-rpc) | `GAS_PRICE_GENERAL` | Each chain's own JSON-RPC at two providers, chain id checked; 14 EVM chains | approved, 3 of 4 (active) |
 | 7725 | [latch-mail-auth](https://github.com/Alike001/latch-mail-auth) | `EMAIL_SECURITY_GENERAL` | SPF (with the RFC 7208 10-lookup count), DMARC, DKIM, MTA-STS, TLS-RPT from authoritative DNS | ⟨result⟩ |
+| 7773 | [latch-wallet-balance](https://github.com/Alike001/latch-wallet-balance) | `WALLET_BALANCE_CHECK_GENERAL` | 16 chains read at one stated block from two independent nodes each (PublicNode and dRPC; mempool.space and Blockstream; Solana Labs); ENS resolved on-chain; issuer token contracts verified on-chain | ⟨result⟩ |
+| 7774 | [latch-cve-priority](https://github.com/Alike001/latch-cve-priority) | `CVE_LOOKUP_CVSS` | NIST NVD, the CVE Program record, CISA KEV and FIRST EPSS; every score labelled by its scorer; stated patch-priority rule | ⟨result⟩ |
 | 7658 | [latch-au-water](https://github.com/Alike001/latch-au-water) | `SENSOR_TELEMETRY_VERIFY_GENERAL` | Victorian and Queensland water agencies | rejected (§5), listed for review only |
 
 ## 2. Artifacts, versions, reproduction, network
@@ -48,7 +50,8 @@ different intent. None wraps another Miner or a gas/weather/DNS aggregator site.
   states is not matched to any one of them; the place goes to the geocoder instead,
   and the answer names the place it resolved to.
 - Costs: 0.1 test USDC bond per Miner (refundable), Sepolia gas, $0 data (MET
-  Norway CC BY 4.0, NWS public domain, public RPC, Coinbase public spot price).
+  Norway CC BY 4.0, NWS public domain, public RPC and Esplora, Coinbase public spot
+  price, NVD, CVE.org, CISA KEV and FIRST EPSS, all public).
 
 ## 4. MCP usage evidence
 
