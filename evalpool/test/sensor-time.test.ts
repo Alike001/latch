@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { fmtOffset, localClock, offsetMinutes, shift, zoneLabel } from "../sensor-telemetry/time.js";
+import { cfsToCumecs, fmtOffset, localClock, offsetMinutes, shift, zoneLabel } from "../sensor-telemetry/time.js";
 
 // The traps the sensor rows set depend on these offsets being exactly right.
 describe("local-time arithmetic for sensor questions", () => {
@@ -37,5 +37,14 @@ describe("local-time arithmetic for sensor questions", () => {
   it("shifts instants without drifting off the sample grid", () => {
     expect(shift("2026-06-03T15:15:00Z", -180)).toBe("2026-06-03T12:15:00Z");
     expect(shift("2026-06-03T23:54:00Z", 6)).toBe("2026-06-04T00:00:00Z");
+  });
+});
+
+describe("unit conversion", () => {
+  it("converts discharge to m³/s at USGS's three significant figures", () => {
+    expect(cfsToCumecs(404000)).toBe(11400);
+    expect(cfsToCumecs(8330)).toBe(236);
+    expect(cfsToCumecs(3.5)).toBe(0.0991);
+    expect(cfsToCumecs(0)).toBe(0);
   });
 });

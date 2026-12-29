@@ -27,7 +27,7 @@ import { join } from "node:path";
 
 import { loadLocalTelegraphSigner } from "../../apps/controller/src/telegraph-escrow.js";
 import { checkRow, dice, rowHash, trigrams, type PoolRow } from "../lib/pool-row.js";
-import { fmtOffset, localClock, offsetMinutes, shift, zoneLabel } from "./time.js";
+import { cfsToCumecs, fmtOffset, localClock, offsetMinutes, shift, zoneLabel } from "./time.js";
 import {
   noaaSeries,
   noaaStation,
@@ -66,47 +66,53 @@ const NOAA_STATIONS = [
 const GREAT_LAKES = new Set(["9063020"]);
 const NOAA_OTHER = ["water_temperature", "air_temperature", "air_pressure", "wind"] as const;
 
-const CONTEXTS = [
-  "A flood-risk underwriter is pricing a riverside warehouse policy",
-  "An autonomous survey boat must decide whether to launch",
-  "A barge dispatcher is checking channel depth before loading",
-  "A hydropower desk is reconciling a release schedule",
-  "A water utility is auditing its intake alarm log",
-  "A claims adjuster is verifying a flood-damage report",
-  "A research group is reproducing a published streamflow figure",
-  "A drone inspection crew is planning a bridge-pier survey",
-  "A fisheries agency is reviewing a warm-water closure",
-  "A port pilot service is reviewing a tidal transit",
-  "An emergency manager is reconstructing a high-water timeline",
-  "A rowing club's safety officer is checking a cancelled session",
-  "An engineering consultancy is calibrating a hydraulic model",
-  "A shipping insurer is checking a vessel's grounding claim",
-  "A city stormwater team is validating a sensor upgrade",
-  "A climate-risk analyst is spot-checking a vendor's dataset",
-  "An irrigation district is verifying a diversion record",
-  "A marina operator is settling a dispute over a dock closure",
-  "A kayak outfitter's booking agent is reviewing a refund rule",
-  "A thermal power plant is documenting cooling-water conditions",
-  "A coastal construction firm is logging work-window conditions",
-  "A data journalist is fact-checking a river-level claim",
-  "A dredging contractor is reconciling survey soundings",
-  "A university lab is labelling training data for a forecast model",
-  "A ferry operator is reviewing a weather-related cancellation",
-  "A sensor vendor is benchmarking its own gauge against the public record",
-  "A wildfire aviation team is checking a scooping-site condition",
-  "A parametric-insurance contract needs its trigger reading confirmed",
-  "An offshore wind O&M planner is reviewing a crew-transfer decision",
-  "A logistics agent is auditing why a river shipment was held",
-  "A municipal engineer is reviewing a culvert overflow complaint",
-  "A water-quality team is pairing samples with the gauge record",
-  "A satellite-imagery analyst needs ground truth for a scene",
-  "A sailing regatta committee is reviewing a postponement",
-  "A recreational-safety app is auditing a past warning",
-  "A grid operator is checking conditions behind a cooling curtailment",
-  "A beach-management team is reviewing a high-tide closure",
-  "A heat-stress study is aligning outdoor readings with shift logs",
-  "A bridge-strike investigator is establishing water level at the time",
-  "A telemetry marketplace evaluator is grading provider answers",
+// Who is asking. Tagged so a question only comes from someone who would ask it.
+const CONTEXTS: readonly (readonly ["water" | "weather" | "any", string])[] = [
+  ["water", "A flood-risk underwriter is pricing a riverside warehouse policy"],
+  ["any", "An autonomous survey boat must decide whether to launch"],
+  ["water", "A barge dispatcher is checking channel depth before loading"],
+  ["water", "A hydropower desk is reconciling a release schedule"],
+  ["water", "A water utility is auditing its intake alarm log"],
+  ["water", "A claims adjuster is verifying a flood-damage report"],
+  ["water", "A research group is reproducing a published streamflow figure"],
+  ["any", "A drone inspection crew is planning a bridge-pier survey"],
+  ["water", "A fisheries agency is reviewing a warm-water closure"],
+  ["any", "A port pilot service is reviewing a tidal transit"],
+  ["water", "An emergency manager is reconstructing a high-water timeline"],
+  ["water", "A rowing club's safety officer is checking a cancelled session"],
+  ["water", "An engineering consultancy is calibrating a hydraulic model"],
+  ["any", "A shipping insurer is checking a vessel's grounding claim"],
+  ["water", "A city stormwater team is validating a sensor upgrade"],
+  ["any", "A climate-risk analyst is spot-checking a vendor's dataset"],
+  ["water", "An irrigation district is verifying a diversion record"],
+  ["any", "A marina operator is settling a dispute over a dock closure"],
+  ["water", "A kayak outfitter's booking agent is reviewing a refund rule"],
+  ["water", "A thermal power plant is documenting cooling-water conditions"],
+  ["weather", "A coastal construction firm is logging work-window conditions"],
+  ["water", "A data journalist is fact-checking a river-level claim"],
+  ["water", "A dredging contractor is reconciling survey soundings"],
+  ["any", "A university lab is labelling training data for a forecast model"],
+  ["weather", "A ferry operator is reviewing a weather-related cancellation"],
+  ["any", "A sensor vendor is benchmarking its own gauge against the public record"],
+  ["water", "A wildfire aviation team is checking a scooping-site condition"],
+  ["any", "A parametric-insurance contract needs its trigger reading confirmed"],
+  ["weather", "An offshore wind O&M planner is reviewing a crew-transfer decision"],
+  ["water", "A logistics agent is auditing why a river shipment was held"],
+  ["water", "A municipal engineer is reviewing a culvert overflow complaint"],
+  ["water", "A water-quality team is pairing samples with the gauge record"],
+  ["any", "A satellite-imagery analyst needs ground truth for a scene"],
+  ["weather", "A sailing regatta committee is reviewing a postponement"],
+  ["any", "A recreational-safety app is auditing a past warning"],
+  ["water", "A grid operator is checking conditions behind a cooling curtailment"],
+  ["water", "A beach-management team is reviewing a high-tide closure"],
+  ["weather", "A heat-stress study is aligning outdoor readings with shift logs"],
+  ["water", "A bridge-strike investigator is establishing water level at the time"],
+  ["any", "A telemetry marketplace evaluator is grading provider answers"],
+  ["weather", "A drone delivery operator is reviewing a grounded flight"],
+  ["weather", "A crane operator's safety log needs the wind at the time of a stoppage"],
+  ["weather", "An outdoor-event insurer is checking a weather claim"],
+  ["weather", "A coastal solar farm is reconciling a panel-temperature anomaly"],
+  ["weather", "A harbour master is reviewing a small-craft advisory"]
 ];
 
 const ASKS_UTC = [
@@ -177,6 +183,8 @@ function title(name: string): string {
   return name
     .toLowerCase()
     .replace(/\b([a-z])/g, (c) => c.toUpperCase())
+    .replace(/(?<=\S )(At|Near|Nr|Abv|Blw|Above|Below|Of|The|And)\b/g, (w) => w.toLowerCase())
+    .replace(/\b(nr|abv|blw)\b/g, (w) => ({ nr: "near", abv: "above", blw: "below" })[w as "nr"])
     .replace(/\b(Nr|Abv|Blw)\b/g, (w) => ({ Nr: "near", Abv: "above", Blw: "below" })[w as "Nr"])
     .replace(/\b(Dc|Az|Or|Mo|Il|La|Tx|Mn|Pa|Ny|Nj|Nc|Ga|Fl|Mt|Id|Nm|Ca|Wa|Ak|Hi|Md|Co|Ut)\b/g, (s) => s.toUpperCase());
 }
@@ -230,7 +238,7 @@ async function main() {
           const si = hash32(`${site}${date}q`) % 10 < 3;
           asks.push({
             station, series: flow, kind: "usgs", stepMinutes: 15, product: "00060",
-            unitAsked: si ? "m3/s" : "ft3/s", convert: si ? (v) => round(v * 0.028316846592, 2) : (v) => v,
+            unitAsked: si ? "m3/s" : "ft3/s", convert: si ? cfsToCumecs : (v) => v,
             others: level.readings.length ? [{ fault: "wrong_metric", series: level }] : [],
           });
         }
@@ -363,11 +371,13 @@ async function main() {
       : target.replace("Z", " UTC").replace("T", " ");
     const unitNote = ask.kind === "usgs" && unit !== series.unit ? ` Give it in ${unit === "m" ? "metres" : "cubic metres per second"}.` : "";
 
+    const metricKind = /air temperature|pressure|wind/.test(metric) ? "weather" : "water";
     let prompt = "";
     let promptGrams: Map<string, number> | undefined;
     const asksFor = localStyle ? ASKS_LOCAL : ASKS_UTC;
     for (let tries = 0; tries < CONTEXTS.length; tries += 1) {
-      const who = CONTEXTS[(context + tries) % CONTEXTS.length]!;
+      const [tag, who] = CONTEXTS[(context + tries) % CONTEXTS.length]!;
+      if (tag !== "any" && tag !== metricKind) continue;
       const q = asksFor[(seed + tries) % asksFor.length]!(sensor, name, metric, when);
       const tail = TAILS[(seed + tries * 3) % TAILS.length]!;
       const attempt = tries % 2 === 0 ? `${who}. ${q}${unitNote}${tail}` : `${q}${unitNote}${tail} Context: ${who.charAt(0).toLowerCase()}${who.slice(1)}.`;

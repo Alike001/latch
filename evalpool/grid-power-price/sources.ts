@@ -38,12 +38,23 @@ export class SourceCache {
 
   private last = 0;
 
+  private file(url: string): string {
+    return join(this.dir, `${createHash("sha256").update(url).digest("hex").slice(0, 24)}.json`);
+  }
+
+  /** Whether a response for this exact URL is already cached. */
+  has(url: string): boolean {
+    return existsSync(this.file(url));
+  }
+
   async get(url: string): Promise<string> {
-    const file = join(this.dir, `${createHash("sha256").update(url).digest("hex").slice(0, 24)}.json`);
+    const file = this.file(url);
 
     if (existsSync(file)) {
       return (JSON.parse(readFileSync(file, "utf8")) as { body: string }).body;
     }
+    // A preview build uses only what is already cached.
+    if (process.env.LATCH_CACHE_ONLY === "1") throw new Error(`not cached: ${url}`);
 
     for (let attempt = 0; attempt < 3; attempt += 1) {
       const wait = this.last + this.paceMs - Date.now();

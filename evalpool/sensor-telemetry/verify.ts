@@ -13,6 +13,8 @@ import { readFileSync } from "node:fs";
 import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
 import { join } from "node:path";
 
+import { cfsToCumecs } from "./time.js";
+
 setDefaultAutoSelectFamilyAttemptTimeout(10_000);
 
 const file = join(
@@ -46,7 +48,7 @@ const CONVERT: Record<string, (v: number) => number> = {
   "ft>ft": (v) => v,
   "ft>m": (v) => Math.round(v * 0.3048 * 1000) / 1000,
   "ft3/s>ft3/s": (v) => v,
-  "ft3/s>m3/s": (v) => Math.round(v * 0.028316846592 * 100) / 100,
+  "ft3/s>m3/s": cfsToCumecs,
 };
 
 async function main() {
@@ -62,7 +64,15 @@ async function main() {
       observed_at: string;
     };
     const url = row.provenance.source_url;
-    const response = await fetch(url, { signal: AbortSignal.timeout(90_000) });
+    // A rate limit or outage is not evidence against a row: wait it out, never count it.
+    let response = await fetch(url, { signal: AbortSignal.timeout(90_000) });
+    for (let tries = 0; response.status === 429 && tries < 3; tries += 1) {
+      const after = Math.min(Number(response.headers.get("retry-after")) || 60, 3600);
+      console.log(`rate limited; waiting ${after}s`);
+      await new Promise((r) => setTimeout(r, (after + 5) * 1000));
+      response = await fetch(url, { signal: AbortSignal.timeout(90_000) });
+    }
+    if (!response.ok) throw new Error(`${response.status} from ${url}: cannot check row ${i}`);
     const body = (await response.json()) as Record<string, unknown>;
     let published: number | undefined;
     let fromUnit = c.unit;
@@ -74,12 +84,16 @@ async function main() {
           value: string;
           unit_of_measure: string;
           approval_status: string;
+          parameter_code: string;
         };
       }[];
+      // A combined call returns both quantities; pick the one this row asked for.
+      const code = c.metric === "gage height" ? "00065" : "00060";
       const f = features.find(
         (x) =>
+          x.properties.parameter_code === code &&
           new Date(x.properties.time).toISOString().replace(".000Z", "Z") ===
-          c.observed_at,
+            c.observed_at,
       );
       if (f && f.properties.approval_status === "Approved") {
         fromUnit = f.properties.unit_of_measure.replace("^", "");

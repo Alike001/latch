@@ -81,16 +81,25 @@ export async function usgsSeries(
   fromUtc: string,
   toUtc: string,
 ): Promise<Series> {
-  const url =
+  // One call per parameter was the first form; a call for both halves USGS's
+  // keyless quota (1,000 an hour). Use whichever is cached, else the combined one.
+  const single =
     `${USGS}/continuous/items?monitoring_location_id=USGS-${site}&parameter_code=${parameter}` +
     `&datetime=${fromUtc}/${toUtc}&limit=1000&f=json`;
+  const both =
+    `${USGS}/continuous/items?monitoring_location_id=USGS-${site}&parameter_code=00065,00060` +
+    `&datetime=${fromUtc}/${toUtc}&limit=2000&f=json`;
+  const url = cache.has(single) ? single : both;
   const body = JSON.parse(await cache.get(url)) as {
-    features?: { properties: { time: string; value: string | null; unit_of_measure: string; approval_status: string; qualifier: unknown } }[];
+    features?: {
+      properties: { time: string; value: string | null; unit_of_measure: string; approval_status: string; qualifier: unknown; parameter_code: string };
+    }[];
   };
   const spec = USGS_PARAMETERS[parameter];
   const readings: Reading[] = [];
   for (const f of body.features ?? []) {
     const p = f.properties;
+    if (p.parameter_code !== parameter) continue;
     // Approved, unqualified, numeric, in the unit we expect: anything else is left out.
     if (p.approval_status !== "Approved" || p.qualifier != null || p.value == null) continue;
     // USGS spells cubic feet per second "ft^3/s"; any other unit is a surprise worth stopping for.

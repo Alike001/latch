@@ -29,3 +29,12 @@ export function localClock(tz: string, iso: string): { date: string; time: strin
 export function shift(iso: string, minutes: number): string {
   return new Date(new Date(iso).getTime() + minutes * 60000).toISOString().replace(".000Z", "Z");
 }
+
+/** ft³/s → m³/s, keeping the 3 significant figures USGS publishes discharge to. */
+export function cfsToCumecs(cfs: number): number {
+  const v = cfs * 0.028316846592;
+  if (v === 0) return 0;
+  const digits = 3 - Math.ceil(Math.log10(Math.abs(v)));
+  const f = 10 ** digits;
+  return digits >= 0 ? Math.round(v * f) / f : Math.round(v / 10 ** -digits) * 10 ** -digits;
+}

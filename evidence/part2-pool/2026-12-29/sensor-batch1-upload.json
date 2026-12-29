@@ -1,0 +1,22 @@
+{
+  "intent_id": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+  "submitter": "0x95dc03c1f3937341aea4943fc5376085fdffbeba",
+  "signed": true,
+  "received": 497,
+  "accepted": 497,
+  "duplicate": 0,
+  "rejected": 0,
+  "curated": 497,
+  "state_counts": {
+    "eligible": 1017,
+    "quarantine": 1116,
+    "rejected": 265
+  },
+  "material_check": {
+    "checked": 14,
+    "complete": 0,
+    "needs_review": 2,
+    "rejected": 12,
+    "pending": 483
+  }
+}
