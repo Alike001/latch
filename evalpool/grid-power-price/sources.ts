@@ -1,6 +1,11 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
 import { join } from "node:path";
+
+// Node gives each address 250 ms to connect before trying the next; distant
+// publishers (USGS's cloud from West Africa) need longer, so allow 10 s each.
+setDefaultAutoSelectFamilyAttemptTimeout(10_000);
 
 /**
  * Official, open-licensed electricity prices and exchange rates.
@@ -60,6 +65,17 @@ export class SourceCache {
         continue;
       }
 
+      if (response.status === 429) {
+        // Rate limited (USGS: 1,000 keyless calls an hour). Wait as long as the
+        // publisher asks, up to an hour, without spending a retry on it.
+        const after = Number(response.headers.get("retry-after"));
+        if (Number.isFinite(after) && after > 0 && after <= 3600) {
+          process.stderr.write(`rate limited by ${new URL(url).host}; waiting ${after}s\n`);
+          await new Promise((r) => setTimeout(r, (after + 5) * 1000));
+          attempt -= 1;
+          continue;
+        }
+      }
       if (response.status === 429 || response.status >= 500) {
         await new Promise((r) => setTimeout(r, 10_000 * (attempt + 1)));
         continue;
