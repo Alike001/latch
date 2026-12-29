@@ -264,3 +264,47 @@ Pilot (signed, wallet `0x95dC…BEba`), evidence in `evidence/part2-pool/2026-12
   `verified` likely needs something undocumented (perhaps a signer other than the
   submitter). Ask in Discord before spending more live rows on it.
 - 133 rows remain un-uploaded pending owner approval.
+
+## 13. Re-check before the final push (2026-12-29, after Miner 7658 was rejected)
+
+Sources re-read today: the Part 2 rules page, the Miner validation docs, the new
+Part 2 mission threads (#266–268), every mission thread's comments since 17 Dec,
+and `/scores?intent=SENSOR_TELEMETRY_VERIFY_GENERAL`.
+
+**What the rules require (no front end).** Working, independently testable
+artifacts; a 2–5 minute demo; MCP evidence; for pool material, batch IDs, counts,
+provenance and review evidence. No track scores a UI. Miner "integration and
+documentation" is 10/100 and is met by the README and the endpoint's own answer.
+
+**Why 7658 failed, and why it would fail again.** `SENSOR_TELEMETRY_VERIFY_GENERAL`
+is a judgment intent: its validation questions come from the shared eval pool, and
+the docs say "if you declare an intent, answer every input it allows". The scoring
+questions in the last 12 epochs ask about sensors no public publisher serves
+(`vibration velocity`, `tank level`, `lux`, `humidity`, `current`, `RH`,
+`pressure`). Every source-bound Miner averages 0–0.06: `sens-usgs-iv`,
+`sens-usgs-dv`, `zk-sensor-observations` (UK EA), `sens-aqicn`, `latch-telemetry`.
+The top average is 0.33, `asuraproof-iot-sensor`, the same Miner that answered
+`0 m, status ok, no sources` for a gauge the Queensland agency read at 1.607 m
+(evidence/part2-mcp/2026-12-29T07-48-55-106Z-paid.json). On this intent the live
+grade rewards answering anything over answering correctly. That is the Part 1
+measurement thesis, now confirmed on Part 2 data.
+
+**Competition (40 entrants have submitted).**
+
+| Entrant | Miners | Pool |
+|---|---|---|
+| edanteuu | 60 single-intent services on one Cloudflare Worker (54 active) | 5,605 synthetic rows (2,434 eligible) |
+| boowenchen | 7 Miners | 6 adapters |
+| iKid3108 | — | 750 eligible pairs |
+| kellycryptos | 1 active Miner | 349 admitted rows |
+| nftkingiii, georgeonweb3, XYZyrAI, xuy227606-star | 1–4 Miners each | — |
+
+Most pool entries say their material is synthetic or AI-prepared. The rules
+exclude "duplicate, paraphrased, superficial, invalid" items, and ties go to
+"reference validity and reproducibility". Our rows are graded against official
+sources, and 9/9 spot checks match exactly.
+
+**Implication.** Our strongest, most defensible ground is measurement: pool
+material whose references are independently checkable, on the intents our
+evidence is about. Adding more Miners to the sensor intent cannot pass validation
+while the pool asks for private sensors.
