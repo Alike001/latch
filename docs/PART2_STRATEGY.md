@@ -486,3 +486,18 @@ deploys is exploitable.
   - The bond now covers 10 intents.
 - **What we chose not to do.** No new Miner and no own Cascade app: the same
   service under a second intent counts once, and Cascade has no Part 2 prize.
+
+### 14.6 Unemployment-rate Miner 7865 (30 Dec)
+
+- **Why this intent.** Cascade asks MACRO_ECONOMIC_INDICATOR_GENERAL. Of the 60
+  registered Miners, 18 are approved and 3 rejected (checked 30 Dec), so it is
+  crowded but passable; the scored field is one number (`rate_pct`, World Bank
+  SL.UEM.TOTL.ZS).
+- **What it adds.** The ILO's own current release for the same year beside the
+  World Bank figure, survey or model. In December 2026 the World Bank still had
+  an older ILO vintage (Germany 2023: 3.071% against the ILO's Nov. 2026 2.978%).
+  `rate_pct` stays the World Bank figure the intent names.
+- **Record.** Repo https://github.com/Alike001/latch-macro-unemployment, commit
+  369c840; registerMiner tx
+  0xad71843f2810bd1e34d9cd8004dd8835ad456f17e0a186cfa0452356a2c15ff4; YAML sha
+  0xbe3fb79b…caa55 (matches the pinned raw URL).
