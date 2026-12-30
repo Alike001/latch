@@ -13,6 +13,7 @@
  *
  *   npx tsx scripts/part2-mcp-miners.ts            # free tools only
  *   LATCH_MCP_PAID=1 npx tsx scripts/part2-mcp-miners.ts
+ *   LATCH_MCP_PAID=1 LATCH_MCP_ONLY=latch-wallet-balance,latch-cve-priority npx tsx scripts/part2-mcp-miners.ts
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -75,6 +76,13 @@ const NEEDS: Need[] = [
     question: `What is the test USDC balance of ${ME} on Sepolia?`,
     params: { address: ME, chain: "sepolia", token: TEST_USDC },
   },
+  {
+    why: "Check that the log library it deploys is not exploitable",
+    miner: "latch-cve-priority",
+    intent: "CVE_LOOKUP_CVSS",
+    question: "What is the CVSS v3 base score of CVE-2021-44228?",
+    params: {}, // the intent has no params: the CVE is named in the question
+  },
 ];
 
 /** The same gas question to the open market: the network chooses who answers. */
@@ -115,13 +123,17 @@ async function main() {
   };
 
   const paid = process.env.LATCH_MCP_PAID === "1";
+  // LATCH_MCP_ONLY=slug,slug repeats only those Miners' asks (and skips the market ask).
+  const only = process.env.LATCH_MCP_ONLY?.split(",");
+  const needs = only ? NEEDS.filter((n) => only.includes(n.miner)) : NEEDS;
   await call("telegraph_account", {});
-  for (const need of NEEDS) await call("telegraph_find_miners", { search: need.miner, limit: 3 }, need.why);
+  for (const need of needs) await call("telegraph_find_miners", { search: need.miner, limit: 3 }, need.why);
   if (paid) {
-    for (const need of NEEDS) {
-      await call("telegraph_ask_miner", { miner: need.miner, question: need.question, intent: need.intent, params: need.params }, need.why);
+    for (const need of needs) {
+      const params = Object.keys(need.params).length ? { params: need.params } : {};
+      await call("telegraph_ask_miner", { miner: need.miner, question: need.question, intent: need.intent, ...params }, need.why);
     }
-    await call("telegraph_ask", MARKET, "Same gas question, open market");
+    if (!only) await call("telegraph_ask", MARKET, "Same gas question, open market");
     await call("telegraph_account", {});
   }
   await client.close();

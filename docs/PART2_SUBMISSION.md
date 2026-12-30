@@ -23,7 +23,7 @@ different intent. None wraps another Miner or a gas/weather/DNS aggregator site.
 | 7726 | [latch-gas-rpc](https://github.com/Alike001/latch-gas-rpc) | `GAS_PRICE_GENERAL` | Each chain's own JSON-RPC at two providers, chain id checked; 14 EVM chains | approved, 3 of 4 (active) |
 | 7725 | [latch-mail-auth](https://github.com/Alike001/latch-mail-auth) | `EMAIL_SECURITY_GENERAL` | SPF (with the RFC 7208 10-lookup count), DMARC, DKIM, MTA-STS, TLS-RPT from authoritative DNS | ⟨result⟩ |
 | 7773 | [latch-wallet-balance](https://github.com/Alike001/latch-wallet-balance) | `WALLET_BALANCE_CHECK_GENERAL` | 16 chains read at one stated block from two independent nodes each (PublicNode and dRPC; mempool.space and Blockstream; Solana Labs); ENS resolved on-chain; issuer token contracts verified on-chain | Approved, 3 of 5 (29 Dec 21:03 UTC) |
-| 7774 | [latch-cve-priority](https://github.com/Alike001/latch-cve-priority) | `CVE_LOOKUP_CVSS` | NIST NVD, the CVE Program record, CISA KEV and FIRST EPSS; every score labelled by its scorer; stated patch-priority rule | ⟨result⟩ |
+| 7774 | [latch-cve-priority](https://github.com/Alike001/latch-cve-priority) | `CVE_LOOKUP_CVSS` | NIST NVD, the CVE Program record, CISA KEV and FIRST EPSS; every score labelled by its scorer; stated patch-priority rule | Approved, 4 of 4 (29 Dec) |
 | 7658 | [latch-au-water](https://github.com/Alike001/latch-au-water) | `SENSOR_TELEMETRY_VERIFY_GENERAL` | Victorian and Queensland water agencies | rejected (§5), listed for review only |
 
 ## 2. Artifacts, versions, reproduction, network
@@ -70,10 +70,14 @@ It buys each fact it lacks with `telegraph_ask_miner`. Record:
 | Settlement cost | 7726 latch-gas-rpc | Ethereum 0.1362 gwei, transfer $0.0044 | $0.01 | `0x8c3e1d0f…d8ba1` |
 | Endpoint resolves | 7715 latch-dns-authoritative | devnode.telegraphprotocol.com has A records | $0.01 | `0x9158df39…8adf5` |
 | Endpoint certificate | 7705 latch-tls-verify | certificate valid | $0.01 | `0xfc6bd951…f59fc3` |
-| Own balance | 7773 latch-wallet-balance | `miner_not_found`: approved, not yet active at the time | — | — |
+| Own balance | 7773 latch-wallet-balance | 21:11: `miner_not_found` (approved, not yet active). Repeated 30 Dec 05:36 once active: 3.6 test USDC on Sepolia, every field `ok` | $0.01 | `0xf2e9ff50…4928b` |
+| Is the log library it deploys exploitable | 7774 latch-cve-priority | 30 Dec 05:37: CVE-2021-44228 scores 10. The first try sent params and got `invalid_params`: this intent takes the CVE in the question | $0.01 | `0x6e8ed50f…60490` |
 | Same gas question, open market (`telegraph_ask`) | 6496 TrapTest Verity, chosen by the network | 0.1370 gwei, about 0.6% from ours | $0.01 | `0x155fd4b1…75c6a` |
 
-- Escrow spendable went from 0.17 to 0.11 USDC (0.06 billed).
+- Escrow spendable went from 0.17 to 0.11 USDC (0.06 billed), then to 0.09 after the
+  two later asks. Records:
+  `evidence/part2-mcp/2026-12-30T05-36-50-413Z-miners-paid.json` and
+  `evidence/part2-mcp/2026-12-30T05-37-24-235Z-miners-paid.json`.
 - Every returned field was `ok`, except MET's precipitation probability, which is
   reported as missing.
 - `telegraph_find_miners` returned "terminated" from the node on every call; this
