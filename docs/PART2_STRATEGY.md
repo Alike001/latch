@@ -501,3 +501,16 @@ deploys is exploitable.
   369c840; registerMiner tx
   0xad71843f2810bd1e34d9cd8004dd8835ad456f17e0a186cfa0452356a2c15ff4; YAML sha
   0xbe3fb79b…caa55 (matches the pinned raw URL).
+
+### 14.7 URL-safety Miner 7869 (30 Dec)
+
+- **Why this intent.** Cascade asks URL_SAFE_GENERAL; 19 approved and 3 rejected
+  of 36 registered (checked 30 Dec). Scored field: `detections`.
+- **What it adds.** Only lists whose terms allow paid use (OpenPhish's community
+  feed, used by approved competitors, is non-commercial). A whole shared host
+  (bit.ly, sites.google.com, 000webhostapp.com) is never flagged: before this
+  rule Phishing.Database flagged every bit.ly link.
+- **Record.** Repo https://github.com/Alike001/latch-url-safety, commit bef6659;
+  registerMiner tx
+  0x7094a184e86466d7a0db56ba61e16d718f14f8f93cc8d8c688132d723643649a; YAML sha
+  0xe018cf7e…09ef17 (matches the pinned raw URL).
