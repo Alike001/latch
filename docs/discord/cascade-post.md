@@ -19,4 +19,4 @@ Repo: https://github.com/Alike001/latch-threat-intel
 rate_pct is always the World Bank figure the intent names. The ILO's newer release is shown beside it, because the World Bank can lag behind ILO revisions. Accepts country names, ISO codes and groups (Euro area, World). With no year it gives the latest year with a figure and says so. Ambiguous names like "Congo" are refused, not guessed.
 Repo: https://github.com/Alike001/latch-macro-unemployment
 
-Each call costs 0.01 test USDC. Every answer names its sources. If Cascade sends something they refuse, reply here with the request and I'll look at it.
+Each call costs 0.01 test USDC. Every answer names its sources. If Cascade sends something one of them refuses, reply here with the request and I'll look at it.
