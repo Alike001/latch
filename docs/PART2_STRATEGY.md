@@ -458,3 +458,31 @@ deploys is exploitable.
   - Tx 0x287e7b87bf99ea5ed0f3f5527c943e85cfd345b9b225c7ffc390c1eff8b97c47.
   - An approved competitor (false-green-cve-score) reads the same four sources.
     Ours differs by labelling each score's scorer and adding the priority rule.
+
+### 14.5 Serving Telegraph Cascade (30 Dec)
+
+- **What Cascade asks.** The live app's incident data
+  (`telegraph-cascade.vercel.app/data/cascade-seed.js`) records each Telegraph ask
+  it makes, with the Miner, cost and receipt. The intents it asks:
+  - VULNERABILITY_TRIAGE_GENERAL ("Triage CVE-2024-3094 with NVD CVSS v3.1, FIRST
+    EPSS exploitation probability and CISA KEV status");
+  - THREAT_INTELLIGENCE_INDICATOR;
+  - URL_SAFE_GENERAL;
+  - SERVER_UPTIME_MONITOR_GENERAL;
+  - STOCK_PRICE_ASX_EQUITY;
+  - MACRO_ECONOMIC_INDICATOR_GENERAL;
+  - SHIP_RATE_ETA_GENERAL;
+  - INVOICE_LEDGER_RECONCILE_GENERAL;
+  - WAREHOUSE_INVENTORY_GENERAL.
+- **Why it matters.** Cascade's headline scenario ("a cyber alert lands: do you
+  reroute the refrigerated truck?") is the Latch Part 1 dispatch decision.
+- **What we changed.** Miner 7774 now also serves VULNERABILITY_TRIAGE_GENERAL at
+  `/triage`: the same NVD, KEV and EPSS answer, with the score as
+  `cvss_base_score`.
+  - Of the 64 registered Miners for that intent, 7464 is the only recent approval
+    we found.
+  - Commit 3c514ec; updateMiner tx
+    0xa57ef2f7bd4bd5da3d58ee4092577f09ef1180ef8e27398c109fb78bf7da0866 (nonce 37).
+  - The bond now covers 10 intents.
+- **What we chose not to do.** No new Miner and no own Cascade app: the same
+  service under a second intent counts once, and Cascade has no Part 2 prize.
