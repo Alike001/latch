@@ -26,6 +26,37 @@ prizes.
 | Reproduce it | [without a wallet](#try-it-without-a-wallet) or [with your own input](#run-it-on-your-own-input) |
 | Limits | [what is simulated and what is not claimed](#honest-limits) |
 
+## Season II Part 2: fourteen Miners
+
+For Part 2 (Miners track) Latch's supply side became fourteen Telegraph Miners, each in
+its own repository with its own primary source, tests on recorded responses, and a
+README that says what it checks, what it refuses and what it does not claim. Twelve
+passed Telegraph's own validator; the two that did not are listed, not hidden.
+
+| Id | Miner (own repo) | Telegraph intent | Validation |
+| --- | --- | --- | --- |
+| 7705 | [latch-tls-verify](https://github.com/Alike001/latch-tls-verify) | `SSL_VERIFICATION_CERT` | Approved, 3 of 3 |
+| 7715 | [latch-dns-authoritative](https://github.com/Alike001/latch-dns-authoritative) | `DNS_RECORD_LOOKUP_GENERAL` | Approved, 4 of 4 |
+| 7722 | [latch-met-forecast](https://github.com/Alike001/latch-met-forecast) | `WEATHER_FORECAST_GENERAL` | Approved, 3 of 4 |
+| 7724 | [latch-storm-nws](https://github.com/Alike001/latch-storm-nws) | `STORM_ALERT_GENERAL` | Approved, 4 of 5 |
+| 7726 | [latch-gas-rpc](https://github.com/Alike001/latch-gas-rpc) | `GAS_PRICE_GENERAL` | Approved, 3 of 4 |
+| 7725 | [latch-mail-auth](https://github.com/Alike001/latch-mail-auth) | `EMAIL_SECURITY_GENERAL` | Not approved: 2 of 5 on four attempts |
+| 7773 | [latch-wallet-balance](https://github.com/Alike001/latch-wallet-balance) | `WALLET_BALANCE_CHECK_GENERAL` | Approved, 3 of 5 |
+| 7774 | [latch-cve-priority](https://github.com/Alike001/latch-cve-priority) | `CVE_LOOKUP_CVSS`, `VULNERABILITY_TRIAGE_GENERAL` | Approved, both: 4 of 4 and 2 of 3 |
+| 7852 | [latch-threat-intel](https://github.com/Alike001/latch-threat-intel) | `THREAT_INTELLIGENCE_INDICATOR` | Approved, 4 of 4 |
+| 7853 | [latch-token-supply](https://github.com/Alike001/latch-token-supply) | `TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL` | Approved, 3 of 4 |
+| 7865 | [latch-macro-unemployment](https://github.com/Alike001/latch-macro-unemployment) | `MACRO_ECONOMIC_INDICATOR_GENERAL` | Approved, 3 of 5 |
+| 7869 | [latch-url-safety](https://github.com/Alike001/latch-url-safety) | `URL_SAFE_GENERAL` | Approved, 4 of 5 |
+| 7887 | [latch-company-registry](https://github.com/Alike001/latch-company-registry) | `CORPORATE_REGISTRY_LOOKUP_GENERAL` | Approved, 3 of 4 |
+| 7658 | [latch-au-water](https://github.com/Alike001/latch-au-water) | `SENSOR_TELEMETRY_VERIFY_GENERAL` | Rejected: no answer to 4 of 4 (its questions ask about private sensors) |
+
+- Every approved Miner was bought through Telegraph MCP with a receipt; the demo run
+  paid eight in a row for $0.08 test USDC
+  ([evidence](evidence/part2-mcp/2026-12-31T07-15-45-260Z-miners-paid.json)).
+- Demo video (3:03), results, error cases, costs and limits:
+  [`docs/PART2_SUBMISSION.md`](docs/PART2_SUBMISSION.md).
+- Network: Ethereum Sepolia testnet. Part 1 entries below are judged separately.
+
 ## The problem
 
 Autonomous machines increasingly work in places their operator does not own: a
