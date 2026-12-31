@@ -104,6 +104,30 @@ Second run, 31 Dec 2026 05:35 UTC, same script, for the four Miners approved on 
   `detections` (and the network fills `verdict`), so a buyer through Telegraph gets the
   count and verdict, not the sentence. Recorded as is.
 
+Third run, 31 Dec 2026 07:15 UTC, the demo video's delivery scenario: eight asks in one run,
+all paid, including the company-registry Miner 7887 once it was active
+(`evidence/part2-mcp/2026-12-31T07-15-45-260Z-miners-paid.json`):
+
+| Why the controller asks | Miner | Answer | Cost | Receipt |
+| --- | --- | --- | --- | --- |
+| Hold the dispatch if a storm is coming | 7724 latch-storm-nws | Miami: MODERATE (0.3), Rip Current Statement | $0.01 | `0xb19e6b37…a97a61` |
+| Know what the on-chain settlement will cost | 7726 latch-gas-rpc | 0.07911 gwei, a transfer ≈ $0.00272 | $0.01 | `0x0a1d765c…2654b6` |
+| Check its own spending balance before buying more | 7773 latch-wallet-balance | 2.88 test USDC; both nodes agree | $0.01 | `0x30251009…f0658c` |
+| Confirm the telemetry endpoint it reports to resolves | 7715 latch-dns-authoritative | A 13.237.89.59 (authoritative) | $0.01 | `0x029b4149…10aa82` |
+| Confirm that endpoint's TLS certificate is valid before sending data | 7705 latch-tls-verify | valid; 74 days left | $0.01 | `0x2f21045f…de7cbc` |
+| An unknown IP is probing the telemetry gateway: block it or not | 7852 latch-threat-intel | 185.220.101.4 malicious (IPsum; Tor exit relay) | $0.01 | `0x1d80f58d…f9b1b7` |
+| A carrier emailed a tracking link: is it safe for the operator to open | 7869 latch-url-safety | Malicious, 3 of 5 sources | $0.01 | `0xef5df547…a4919b` |
+| Before paying a new supplier, check that it is a registered, active company | 7887 latch-company-registry | Wirecard AG: not active (GLEIF last-reported ACTIVE, LEI LAPSED; Wikidata dissolved 2020-09-03) | $0.01 | `0xec2a6aae…af246f` |
+
+- Escrow spendable went from 0.30 to 0.22 USDC (0.08 unbilled). Escrow was funded with
+  0.1 and 0.2 test USDC from the wallet beforehand with the official CLI's `fund`
+  (txs `0x0a593493bae3c0552a500617d802a0ff3b6cae299f3659a88fbcf983c7a48e60`;
+  `0xe0fbfb1efb94915f045f3c772cac0ab0fa47c01807077816b9f4d5b0c80cd44c` and
+  `0x279c0738ea5fb27ef1fadd030fef83885591bb33fb531267ec520ab6677230da`).
+- An earlier attempt at 06:30 UTC (`2026-12-31T06-30-03-290Z-miners-paid.json`) paid
+  five asks, then got "payment required" with 0.10 USDC still spendable, and 7887 was
+  "miner_not_found" because it was not active yet. Kept as is.
+
 Earlier record (Mission 11, sensor intent):
 `evidence/part2-mcp/2026-12-29T07-48-55-106Z-paid.json`. Miner 6945 answered
 `value 0 m` with no source for a Queensland gauge that read 1.607 m.
