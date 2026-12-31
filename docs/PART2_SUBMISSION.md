@@ -87,6 +87,22 @@ It buys each fact it lacks with `telegraph_ask_miner`. Record:
 - `telegraph_find_miners` returned "terminated" from the node on every call; this
   is recorded as is.
 
+Second run, 31 Dec 2026 05:35 UTC, same script, for the four Miners approved on 30 Dec
+(`evidence/part2-mcp/2026-12-31T05-35-36-818Z-miners-paid.json`):
+
+| Why the controller asks | Miner | Answer | Cost | Receipt |
+| --- | --- | --- | --- | --- |
+| An unknown IP is probing the telemetry gateway | 7852 latch-threat-intel | 185.220.101.4 malicious: true | $0.01 | `0xc95aba36…583854` |
+| Is a carrier's tracking link safe to open | 7869 latch-url-safety | malware.wicar.org test URL: Malicious, 3 detections | $0.01 | `0x4d531fbc…19b8bf` |
+| Check the settlement stablecoin before a large payment | 7853 latch-token-supply | USDC on Base: 4,285,988,193.06 | $0.01 | `0xdf244e84…c3a59b` |
+| Size the Johannesburg depot's staffing plan | 7865 latch-macro-unemployment | South Africa 2024: 32.279% | $0.01 | `0xf2e0fa8f…551b31` |
+
+- Escrow spendable went from 0.09 to 0.05 USDC (0.04 unbilled).
+- `telegraph_find_miners` found each Miner by slug this time.
+- URL safety returned `url` and `summary` as missing: the YAML maps only the scored
+  `detections` (and the network fills `verdict`), so a buyer through Telegraph gets the
+  count and verdict, not the sentence. Recorded as is.
+
 Earlier record (Mission 11, sensor intent):
 `evidence/part2-mcp/2026-12-29T07-48-55-106Z-paid.json`. Miner 6945 answered
 `value 0 m` with no source for a Queensland gauge that read 1.607 m.

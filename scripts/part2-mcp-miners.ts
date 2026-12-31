@@ -83,6 +83,41 @@ const NEEDS: Need[] = [
     question: "What is the CVSS v3 base score of CVE-2021-44228?",
     params: {}, // the intent has no params: the CVE is named in the question
   },
+  {
+    why: "Decide how urgently to patch the compression library on its gateway",
+    miner: "latch-cve-priority",
+    intent: "VULNERABILITY_TRIAGE_GENERAL",
+    question: "Triage CVE-2024-3094 with NVD CVSS v3.1, FIRST EPSS exploitation probability and CISA KEV status",
+    params: { cve_id: "CVE-2024-3094" },
+  },
+  {
+    why: "An unknown IP is probing the telemetry gateway: block it or not",
+    miner: "latch-threat-intel",
+    intent: "THREAT_INTELLIGENCE_INDICATOR",
+    question: "Is 185.220.101.4 a known malicious indicator?",
+    params: { indicator: "185.220.101.4" },
+  },
+  {
+    why: "A carrier emailed a tracking link: is it safe for the operator to open",
+    miner: "latch-url-safety",
+    intent: "URL_SAFE_GENERAL",
+    question: "Is http://malware.wicar.org/data/eicar.com safe to open?",
+    params: { url: "http://malware.wicar.org/data/eicar.com" },
+  },
+  {
+    why: "Check the stablecoin it settles in before accepting a large payment",
+    miner: "latch-token-supply",
+    intent: "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+    question: "What is the total supply of USDC on Base?",
+    params: { token: "USDC on Base" },
+  },
+  {
+    why: "Size next quarter's staffing plan for the Johannesburg depot",
+    miner: "latch-macro-unemployment",
+    intent: "MACRO_ECONOMIC_INDICATOR_GENERAL",
+    question: "What was South Africa's unemployment rate in 2024?",
+    params: { indicator: "unemployment rate", country: "South Africa", year: 2024 },
+  },
 ];
 
 /** The same gas question to the open market: the network chooses who answers. */
