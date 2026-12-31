@@ -56,6 +56,13 @@ const NEEDS: Need[] = [
     params: { chain: "ethereum" },
   },
   {
+    why: "Check its own spending balance before buying more",
+    miner: "latch-wallet-balance",
+    intent: "WALLET_BALANCE_CHECK_GENERAL",
+    question: `What is the test USDC balance of ${ME} on Sepolia?`,
+    params: { address: ME, chain: "sepolia", token: TEST_USDC },
+  },
+  {
     why: "Confirm the telemetry endpoint it reports to resolves",
     miner: "latch-dns-authoritative",
     intent: "DNS_RECORD_LOOKUP_GENERAL",
@@ -68,13 +75,6 @@ const NEEDS: Need[] = [
     intent: "SSL_VERIFICATION_CERT",
     question: "Is the TLS certificate of devnode.telegraphprotocol.com valid?",
     params: { host: "devnode.telegraphprotocol.com" },
-  },
-  {
-    why: "Check its own spending balance before buying more",
-    miner: "latch-wallet-balance",
-    intent: "WALLET_BALANCE_CHECK_GENERAL",
-    question: `What is the test USDC balance of ${ME} on Sepolia?`,
-    params: { address: ME, chain: "sepolia", token: TEST_USDC },
   },
   {
     why: "Check that the log library it deploys is not exploitable",
@@ -103,6 +103,13 @@ const NEEDS: Need[] = [
     intent: "URL_SAFE_GENERAL",
     question: "Is http://malware.wicar.org/data/eicar.com safe to open?",
     params: { url: "http://malware.wicar.org/data/eicar.com" },
+  },
+  {
+    why: "Before paying a new supplier, check that it is a registered, active company",
+    miner: "latch-company-registry",
+    intent: "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+    question: "Is Wirecard AG in Germany a registered, active company?",
+    params: { company: "Wirecard AG", jurisdiction: "Germany" },
   },
   {
     why: "Check the stablecoin it settles in before accepting a large payment",
