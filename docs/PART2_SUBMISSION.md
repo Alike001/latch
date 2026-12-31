@@ -47,7 +47,7 @@ different intent. None wraps another Miner or a gas/weather/DNS aggregator site.
 
 ## 3. Demo and evidence
 
-- Demo video (⟨duration⟩): ⟨link⟩. Script: `docs/PART2_DEMO_SCRIPT.md`.
+- Demo video (3:03, 1080p, synthetic narration): ⟨link⟩. Narration and how it was made: `docs/PART2_DEMO_SCRIPT.md`.
 - Validation record for each Miner: `GET https://devnode.telegraphprotocol.com/api/miners/<id>/validation`.
 - Error cases each Miner shows instead of guessing: unknown host, place or chain
   (`404`), non-EVM chain (`422`), IP or private address for TLS (`400`), handshake

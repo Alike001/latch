@@ -1,127 +1,65 @@
-# Season II Part 2 — demo video script (Miners track, target 3:45, limit 2–5 min)
+# Season II Part 2 — demo video narration (3:03, limit 2–5 min)
 
 The rules ask for "real functionality, plus evidence for every claimed contribution.
 Include representative inputs, results, relevant error cases, costs and limitations."
-Every scene below is a real command or page; nothing is mocked or edited.
 
-Before recording:
-- Terminal at a large font, browser at 125% zoom.
-- `cd ~/Desktop/latch`.
-- Run each `curl` once beforehand so the serverless functions are warm.
-- Keep `jq` installed.
+How it was made:
+- The depot (Truck 14, Miami) is simulated and says so on screen. Every answer, receipt,
+  cost and verdict is real: the eight paid asks come from one Telegraph MCP run,
+  `evidence/part2-mcp/2026-12-31T07-15-45-260Z-miners-paid.json` (8 of 8 paid, $0.08
+  test USDC). The validation board is read from `devnode.telegraphprotocol.com` at
+  06:35 UTC on 31 Dec. The refusals are live `curl` calls to the Miners.
+- The validator questions shown for Miner 7887 are the grader's own (06:15:16–06:15:29
+  UTC from the Miner's request log), not our tests.
+- Voice: synthetic, Kokoro `af_heart`, generated locally. Each line was transcribed back
+  with Parakeet to check pronunciation and to time the screen to the words. Music from
+  the HeyGen library; sounds CC0.
+- Source: a HyperFrames project built from the evidence files (`tools/extract.mjs`
+  turns the evidence into the data the scenes show; nothing is typed in by hand).
 
-## 0:00–0:25 — Who and what (over the title card)
+## Narration
 
-> "I'm Hammed, building Latch for Telegraph Season II. In Part 1, Latch was a
-> controller that buys telemetry it doesn't own through Telegraph, and refuses
-> answers it can't verify. For Part 2, I built the supply side: eight Miners, each
-> its own repo and its own source. Seven passed Telegraph's validation. Every one
-> answers from the primary source, says where the answer came from, and refuses what
-> it can't check."
 
-On screen: the table in `docs/PART2_SUBMISSION.md` §2 (Miner id, repo, intent,
-source, validation result).
+### Docket
 
-## 0:25–0:50 — Validation results from the node itself
+**0:00** — Six in the morning, at a cold-storage depot in Miami. Truck fourteen is loaded with frozen food, and the dispatch controller, a piece of software, has to decide: go, or hold.
 
-```bash
-for id in 7705 7715 7722 7724 7726 7773 7774 7725; do curl -s https://devnode.telegraphprotocol.com/api/miners/$id/validation | jq -c '{id: .registration_id, intent: .intents[0].intent_id, state: .intents[0].state, reason: .intents[0].reason}'; done
-```
+**0:12** — But the controller doesn't own the facts it needs. No weather feed. No blockchain node. No company register. So it does what a sensible person would do: it asks someone who knows, and pays for the answer.
 
-Say: "This is Telegraph's own validator, not my test. These are seven approved Miners.
-Mail authentication, 7725, failed first; I'll come back to it in the limitations."
+**0:24** — That's Latch, on Telegraph. Each missing fact is bought from a Telegraph Miner: a small service that answers one kind of question from a primary source. One cent of test USDC per answer, with a receipt.
 
-(Update the line about 7725 to its latest state before recording.)
+**0:39** — Storm risk on the route: moderate. The National Weather Service has one alert in force, a rip current statement, with gusts up to thirty-seven kilometres an hour. A beach warning, not a road one.
 
-## 0:50–2:05 — Bought through Telegraph MCP (the core scene)
+**0:52** — Gas to settle on-chain: a fraction of a cent per transfer.
 
-> "Here's the point of a Miner: an agent buys from it. A Latch controller is about to
-> dispatch a delivery and settle on-chain. It owns no weather feed, no chain node, no
-> certificate checker, so it buys each missing fact through the official Telegraph
-> MCP server, paying test USDC from escrow."
+**0:57** — The controller's own wallet holds two dollars and eighty-eight cents of test USDC, and two separate nodes agree.
 
-Show the recorded run (official MCP SDK client, Telegraph MCP server 2.4.5):
+**1:05** — The gateway it reports to: the DNS record resolves, and the TLS certificate is valid.
 
-```bash
-jq -c '.steps[] | select(.tool|test("ask")) | {why, miner: .result.miner, answer: .result.answer, cost: .result.cost_usd, receipt: .result.payment.receipt.receipt_hash, error: .result.error}' evidence/part2-mcp/2026-12-29T21-11-36-180Z-miners-paid.json
-```
+**1:12** — An IP probing that gateway is listed as malicious: a Tor exit relay. Block it. And the tracking link a carrier emailed? Flagged by three sources. Don't open it.
 
-Point at, row by row:
-- the storm risk (LOW) and the forecast;
-- the gas price, then the open-market ask, where the network picked another Miner
-  that agreed with ours to within about 0.6%;
-- DNS and TLS for the endpoint the controller reports to;
-- $0.01 per ask and a receipt hash for each;
-- the honest failures: the wallet Miner was "not found" because it wasn't active
-  yet, and the forecast says a field it can't source is missing.
+**1:24** — Last, the supplier it's about to pay. The global LEI register still lists it as active. But its LEI was never renewed, and Wikidata records it dissolved in September twenty-twenty. So the Miner answers: no. The supplier is Wirecard.
 
-Then show the two asks made after activation:
+**1:41** — Eight questions. Eight receipts. Eight cents. The truck can go. The payment waits for a person.
 
-```bash
-jq -c '.steps[] | select(.tool=="telegraph_ask_miner") | {miner: .result.miner, answer: .result.answer, receipt: .result.payment.receipt.receipt_hash}' evidence/part2-mcp/2026-12-30T05-3*-miners-paid.json
-```
 
-Say: "The wallet Miner reads my own test-USDC balance, 3.6, the same balance the
-escrow just billed. The CVE Miner says Log4Shell scores 10."
+### Validation board
 
-Optional, if time allows: run it live with `LATCH_MCP_PAID=1 npx tsx
-scripts/part2-mcp-miners.ts`. It takes about two minutes and costs about $0.07 test
-USDC, so cut while it waits.
+**1:48** — Twelve Miners answered questions like these. Each is open source, in its own repository, and each passed Telegraph's own validator, which asks questions of its own choosing.
 
-## 2:05–3:05 — Why these Miners are not wrappers (three quick live calls)
+**1:59** — For the company Miner, the validator asked about a Dutch B.V., a Danish ApS, a Czech company, a Hong Kong firm whose Chinese name was spelled in Latin letters, and a company that doesn't exist, which the Miner refused. It passed three of four graded answers.
 
-1. **Two sources must agree.**
 
-   ```bash
-   curl -s "https://latch-wallet-balance.vercel.app/balance?address=vitalik.eth&chain=base&token=USDC" | jq -r .answer
-   ```
+### Refusals
 
-   Say: "One block, two independent nodes, ENS resolved on-chain. The answer names
-   the block and whether both nodes agree."
+**2:18** — Saying no is part of the job. A token nickname instead of a wallet address. A CVE number that was never issued. A company that isn't registered anywhere. Each gets a clear error, never a made-up answer.
 
-2. **Who said it matters.**
 
-   ```bash
-   curl -s "https://latch-cve-priority.vercel.app/cve?cve=CVE-2024-3094" | jq -r .answer
-   ```
+### What did not pass
 
-   Say: "NVD, the CVE record, CISA's exploited list and FIRST's EPSS. Every score is
-   labelled with who gave it, and the patch priority follows a rule you can read."
+**2:36** — Not everything passed. The email-security Miner failed validation four times. The water-sensor Miner was rejected: its questions ask about private factory sensors, and Latch won't invent readings. All of this runs on the Sepolia testnet.
 
-3. **Refusing beats guessing.**
 
-   ```bash
-   curl -s "https://latch-wallet-balance.vercel.app/balance?address=WETH9&chain=optimism" | jq
-   curl -s "https://latch-cve-priority.vercel.app/cve?cve=log4shell" | jq
-   curl -s "https://latch-cve-priority.vercel.app/cve?cve=CVE-2021-1234567" | jq
-   ```
+### End card
 
-   Say: "A nickname isn't an address. A CVE nickname isn't an id. An id that was never
-   issued is not found. Each gets a clear error, never a made-up number. The first
-   one is a question Telegraph's validator actually asked."
-
-## 3:05–3:30 — Open source, tested
-
-Show one repo page, for example https://github.com/Alike001/latch-cve-priority: the
-README's source table, the refusal table, and the "not checked" section. Then:
-
-```bash
-cd ~/Desktop/latch-cve-priority && npm test
-```
-
-Say: "Each repo has offline tests on recorded real responses and a LIVE=1 mode. The
-YAML Telegraph reads is pinned on-chain to a commit of that repo."
-
-## 3:30–3:45 — Costs and limitations
-
-- **Network:** Ethereum Sepolia testnet.
-- **Cost:** a 0.1 test USDC refundable bond per Miner; $0.01 test USDC per MCP ask
-  (eight asks, $0.08); $0 for data, all from public sources (NWS, MET Norway, chain
-  RPC, NVD, CISA, FIRST).
-- **Limitations:**
-  - Mail authentication (7725) failed validation first; logged and refixed.
-  - The Australian water Miner (7658) was rejected: that intent's questions ask about
-    private factory sensors, and I won't invent readings.
-  - Solana token balances come from one provider, and the answer says so.
-  - The sensor eval-pool upload mostly landed as off-intent, so I stopped it rather
-    than pad the count.
+**2:54** — Buy the fact. Check it. Then act. That's Latch, on Telegraph.
