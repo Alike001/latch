@@ -514,3 +514,18 @@ deploys is exploitable.
   registerMiner tx
   0x7094a184e86466d7a0db56ba61e16d718f14f8f93cc8d8c688132d723643649a; YAML sha
   0xe018cf7e…09ef17 (matches the pinned raw URL).
+
+### 14.8 Company-registry Miner 7887 and the URL-safety mapping (31 Dec)
+
+- **URL safety 7869.** A paid MCP ask returned `url` and `summary` as missing: the YAML
+  mapped only `detections`. updateMiner (nonce 46) mapped all four fields; re-approved
+  4 of 5 at 05:49 UTC.
+- **Why company registry.** 25 approved, 1 rejected of 56 (31 Dec). The useful need is
+  a counterparty check before paying a supplier. The approved leader (7840) reads the
+  same national registers and GLEIF, and calls Wirecard, FTX and Lehman "active" with a
+  caveat, since GLEIF keeps the last-reported status. Ours checks a lapsed LEI against
+  Wikidata's dissolution record (P576 by P1278) and answers No when both agree, and it
+  resolves short names (BMW AG) through Wikidata's LEI.
+- **Record.** Repo https://github.com/Alike001/latch-company-registry, commit c45f9ff;
+  registerMiner tx 0x76039d6d79e4b707522102d97b0d2ec13769cef314bacf15a394cea6bf175a7d;
+  YAML sha 0x38edb962…7554a (matches the pinned raw URL). All six intent fields mapped.
