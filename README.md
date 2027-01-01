@@ -15,7 +15,8 @@ prizes.
 
 | For judges | Link |
 | --- | --- |
-| Demo video (2:36) | [youtu.be/3nqQF0UCptU](https://youtu.be/3nqQF0UCptU) |
+| **Part 2 demo video (3:03)** | [youtu.be/DfrpUMuH_Nc](https://youtu.be/DfrpUMuH_Nc) |
+| Part 1 demo video (2:36) | [youtu.be/3nqQF0UCptU](https://youtu.be/3nqQF0UCptU) |
 | Live app, free, no wallet | [latch-control-room.onrender.com/control-room](https://latch-control-room.onrender.com/control-room) (the first load can take a minute) |
 | Live Provider | [latch-telemetry-provider.onrender.com/health](https://latch-telemetry-provider.onrender.com/health), registration `6159` |
 | Apps & Agents evidence | [six runs through the spending policy](evidence/paid-runs/README.md) |
@@ -53,7 +54,7 @@ passed Telegraph's own validator; the two that did not are listed, not hidden.
 - Every approved Miner was bought through Telegraph MCP with a receipt; the demo run
   paid eight in a row for $0.08 test USDC
   ([evidence](evidence/part2-mcp/2026-12-31T07-15-45-260Z-miners-paid.json)).
-- Demo video (3:03), results, error cases, costs and limits:
+- [Demo video (3:03)](https://youtu.be/DfrpUMuH_Nc). Results, error cases, costs and limits:
   [`docs/PART2_SUBMISSION.md`](docs/PART2_SUBMISSION.md).
 - Network: Ethereum Sepolia testnet. Part 1 entries below are judged separately.
 

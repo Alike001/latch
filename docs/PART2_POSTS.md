@@ -1,4 +1,4 @@
-# Season II Part 2: posts to publish (replace VIDEO_LINK first)
+# Season II Part 2: posts to publish (replace https://youtu.be/DfrpUMuH_Nc first)
 
 ## 1. `/submit` comment on telegraphprotocol/bounties#199
 
@@ -12,7 +12,7 @@ Latch is a controller that buys facts it doesn't own through Telegraph, checks t
 - Every approved Miner was bought through Telegraph MCP with a receipt. The demo run paid eight in a row for $0.08 test USDC: evidence/part2-mcp/2026-12-31T07-15-45-260Z-miners-paid.json
 - Refusals shown live: a token nickname instead of an address (400), a CVE that was never issued (404), a company that isn't registered (404)
 
-- Video (3:03): VIDEO_LINK
+- Video (3:03): https://youtu.be/DfrpUMuH_Nc
 - Repo and Miner table: https://github.com/Alike001/latch
 - Full entry: https://github.com/Alike001/latch/blob/main/docs/PART2_SUBMISSION.md
 
@@ -29,7 +29,7 @@ For @Telegraphprotoc Season II I built 14 Miners that sell them: storm alerts, g
 
 12 passed Telegraph's validator.
 
-Demo: VIDEO_LINK
+Demo: https://youtu.be/DfrpUMuH_Nc
 ```
 
 Post 2 (reply):
