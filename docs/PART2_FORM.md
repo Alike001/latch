@@ -28,7 +28,7 @@ Bought by the Latch dispatch controller (our own app, not independent) through T
 
 [MCP usage evidence]
 Telegraph MCP @telegraphprotocol/telegraph-protocol-mcp 2.4.5 (wallet/escrow mode) driven by the official MCP SDK client (scripts/part2-mcp-miners.ts in the Latch repo), Ethereum Sepolia testnet. telegraph_find_miners found latch-tls-verify by slug; telegraph_ask_miner sent {"host": "devnode.telegraphprotocol.com"} and paid $0.01 test USDC from escrow.
-Returned: 
+Returned: certificate_valid true: "Certificate chains to a trusted root, matches the host and is within its validity period" (issuer YR2, 74 days remaining).
 Receipt: 0x2f21045f3080243f9b2e8ee925da7732d031df82ae491290443590c095de7cbc
 Evidence: https://github.com/Alike001/latch/blob/main/evidence/part2-mcp/2026-12-31T07-15-45-260Z-miners-paid.json
 
