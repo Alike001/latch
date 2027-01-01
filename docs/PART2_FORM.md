@@ -160,8 +160,8 @@ Demo video: https://youtu.be/DfrpUMuH_Nc · Full entry: https://github.com/Alike
 ```
 Miner 7658 (latch-au-water) — SENSOR_TELEMETRY_VERIFY_GENERAL
 Repo: https://github.com/Alike001/latch-au-water
-Live endpoint: https://latch-au-water.onrender.com/telemetry (Vercel serverless, always on; floor price $0.01)
+Live endpoint: https://latch-au-water.onrender.com/telemetry (Render free tier: the first call after idle can take a minute; floor price $0.01)
 Source: Victorian and Queensland water agencies
-Validation: rejected (§5), listed for review only
+Validation: rejected, no answer to 4 of 4: its questions ask about private factory sensors, and it refuses rather than invents. Listed for review, not counted on to qualify.
 Demo video: https://youtu.be/DfrpUMuH_Nc · Full entry: https://github.com/Alike001/latch/blob/main/docs/PART2_SUBMISSION.md
 ```
