@@ -279,7 +279,7 @@ Business & Commerce
 
 [Contribution inventory]
 Miner 7725 (latch-mail-auth) — intent EMAIL_SECURITY_GENERAL.
-Quality: Telegraph validation Not approved: 2 of 5 on four attempts (30 Dec, last 18:49 UTC). Every lookup_ok matched Google DNS; only the answer wording changed between attempts..
+Quality: Telegraph validation Not approved: 2 of 5 on four attempts (30 Dec, last 18:49 UTC). Every lookup_ok matched Google DNS; only the answer wording changed between attempts.
 Availability: https://latch-mail-auth.vercel.app (Vercel serverless, always on); floor price $0.01 test USDC per answer; Ethereum Sepolia testnet.
 Serving conditions: answers only from its named primary source; refuses input it can't check instead of guessing; every answer carries its source and time.
 
@@ -293,7 +293,7 @@ Not bought through MCP: the Miner is not approved, so Telegraph does not route p
 Try it (no key, no wallet): curl -s "https://latch-mail-auth.vercel.app/mail?domain=gmail.com&record_type=TXT"
 Expected: SPF (with the 10-lookup count), DMARC and MX from authoritative DNS.
 Run locally: git clone https://github.com/Alike001/latch-mail-auth && cd latch-mail-auth && npm ci && npm test (offline, on recorded responses); npm run serve for a local server.
-Through Telegraph: telegraph_ask_miner with miner "latch-mail-auth", $0.01 test USDC per answer, Ethereum Sepolia.
+Through Telegraph: registered but not routable while unapproved; call the endpoint directly.
 Known limits: This audits a domain's DNS, not a message. It does not read message headers or attachments.; DKIM selectors can't be discovered from DNS, so a DKIM key is checked only when a selector is given.
 
 [Reproduction and test evidence]
@@ -303,7 +303,7 @@ Refusals and limits are listed in the README. Demo video with real inputs, resul
 Full entry: https://github.com/Alike001/latch/blob/main/docs/PART2_SUBMISSION.md
 
 [Short public summary]
-Audits a domain's SPF, DMARC, DKIM, MX and MTA-STS from authoritative DNS. Not approved by the validator; listed for review. Open source (MIT), Telegraph Miner 7725 for EMAIL_SECURITY_GENERAL. Try it with the curl above or through Telegraph MCP.
+Audits a domain's SPF, DMARC, DKIM, MX and MTA-STS from authoritative DNS. Not approved by the validator; listed for review. Open source (MIT), Telegraph Miner 7725 for EMAIL_SECURITY_GENERAL. Try it with the curl above.
 
 [Links (optional) — one per line]
 https://youtu.be/DfrpUMuH_Nc
@@ -388,7 +388,7 @@ Serving conditions: answers only from its named primary source; refuses input it
 Bought by the Latch dispatch controller (our own app, not independent) through Telegraph MCP in the paid runs listed under MCP usage evidence. No independent consumers are claimed.
 
 [MCP usage evidence]
-Telegraph MCP @telegraphprotocol/telegraph-protocol-mcp 2.4.5 (wallet/escrow mode) driven by the official MCP SDK client (scripts/part2-mcp-miners.ts in the Latch repo), Ethereum Sepolia testnet. telegraph_find_miners found latch-cve-priority by slug; telegraph_ask_miner sent null and paid $0.01 test USDC from escrow.
+Telegraph MCP @telegraphprotocol/telegraph-protocol-mcp 2.4.5 (wallet/escrow mode) driven by the official MCP SDK client (scripts/part2-mcp-miners.ts in the Latch repo), Ethereum Sepolia testnet. telegraph_find_miners found latch-cve-priority by slug; telegraph_ask_miner asked "What is the CVSS v3 base score of CVE-2021-44228?" (intent CVE_LOOKUP_CVSS) and paid $0.01 test USDC from escrow.
 Returned: CVE-2021-44228: CVSS v3.1 base score 10 (CRITICAL), scored by NVD (primary). It is on CISA's Known Exploited Vulnerabilities list (added 2021-12-10); EPSS 1.000 (percentile 1.000, 2026-12-29).
 Receipt: 0x6e8ed50f71489bba17b1feb24e0a1a04d658f0c20091a7ca67e55d018b560490
 Evidence: https://github.com/Alike001/latch/blob/main/evidence/part2-mcp/2026-12-30T05-37-24-235Z-miners-paid.json
@@ -597,7 +597,7 @@ Bought by the Latch dispatch controller (our own app, not independent) through T
 
 [MCP usage evidence]
 Telegraph MCP @telegraphprotocol/telegraph-protocol-mcp 2.4.5 (wallet/escrow mode) driven by the official MCP SDK client (scripts/part2-mcp-miners.ts in the Latch repo), Ethereum Sepolia testnet. telegraph_find_miners found latch-url-safety by slug; telegraph_ask_miner sent {"url": "http://malware.wicar.org/data/eicar.com"} and paid $0.01 test USDC from escrow.
-Returned: Malicious: http://malware.wicar.org/data/eicar.com is flagged by 3 of 5 sources: The Block List Project lists this host (phishing and malware domains); Cloudflare 1.1.1.2 Cloudflare's malware-blocking resolver 1.1.1.2 re
+Returned: Malicious: http://malware.wicar.org/data/eicar.com is flagged by 3 of 5 sources (The Block List Project, Cloudflare 1.1.1.2, Quad9).
 Receipt: 0xef5df547274799ef863259cd67b3e4efe2a58568e8a1ee6862eb83c03da4919b
 Evidence: https://github.com/Alike001/latch/blob/main/evidence/part2-mcp/2026-12-31T07-15-45-260Z-miners-paid.json
 
@@ -692,7 +692,7 @@ Autonomous Systems; Resources and Agriculture; Science & Engineering
 
 [Contribution inventory]
 Miner 7658 (latch-au-water) — intent SENSOR_TELEMETRY_VERIFY_GENERAL.
-Quality: Telegraph validation rejected (§5), listed for review only.
+Quality: Telegraph validation rejected, no answer to 4 of 4 questions: they ask about private factory sensors that no public source serves, and the Miner refuses rather than invents. Listed for review, not counted on to qualify.
 Availability: https://latch-au-water.onrender.com (Render free tier, first call after idle can take a minute); floor price $0.01 test USDC per answer; Ethereum Sepolia testnet.
 Serving conditions: answers only from its named primary source; refuses input it can't check instead of guessing; every answer carries its source and time.
 
@@ -706,17 +706,17 @@ Not bought through MCP: the Miner is not approved, so Telegraph does not route p
 Try it (no key, no wallet): curl -s "https://latch-au-water.onrender.com/telemetry?sensor=QLD%20143001C&metric=water%20level"
 Expected: the gauge reading with unit, observed time and agency source; stale readings refused.
 Run locally: git clone https://github.com/Alike001/latch-au-water && cd latch-au-water && npm ci && npm test (23 tests on real recorded agency responses, every refusal included); npm start for a local server on :10000.
-Through Telegraph: telegraph_ask_miner with miner "latch-au-water", $0.01 test USDC per answer, Ethereum Sepolia.
-Known limits: Latest reading only. The intent has no time parameter, so the Miner; Live telemetry, not audited data. The agencies audit and correct readings
+Through Telegraph: registered but not routable while unapproved; call the endpoint directly.
+Known limits: latest reading only (the intent has no time parameter); live telemetry, not the agencies' later audited data; Victoria and Queensland gauges only.
 
 [Reproduction and test evidence]
 npm test: 23 offline tests pass on recorded source responses (run 1 Jan 2027).
-Telegraph's own validator: rejected (§5), listed for review only — check: https://devnode.telegraphprotocol.com/api/miners/7658/validation
+Telegraph's own validator: rejected, no answer to 4 of 4 questions — check: https://devnode.telegraphprotocol.com/api/miners/7658/validation
 Refusals and limits are listed in the README. Demo video with real inputs, results, refusals and costs: https://youtu.be/DfrpUMuH_Nc
 Full entry: https://github.com/Alike001/latch/blob/main/docs/PART2_SUBMISSION.md
 
 [Short public summary]
-Live river-gauge readings from Victorian and Queensland water agencies. Refuses stale or unverifiable readings. Rejected by the validator; listed for review. Open source (MIT), Telegraph Miner 7658 for SENSOR_TELEMETRY_VERIFY_GENERAL. Try it with the curl above or through Telegraph MCP.
+Live river-gauge readings from Victorian and Queensland water agencies. Refuses stale or unverifiable readings. Rejected by the validator; listed for review. Open source (MIT), Telegraph Miner 7658 for SENSOR_TELEMETRY_VERIFY_GENERAL. Try it with the curl above.
 
 [Links (optional) — one per line]
 https://youtu.be/DfrpUMuH_Nc
