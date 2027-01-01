@@ -1,4 +1,4 @@
-# Season II Part 2: posts to publish (replace https://youtu.be/DfrpUMuH_Nc first)
+# Season II Part 2: posts to publish
 
 ## 1. `/submit` comment on telegraphprotocol/bounties#199
 
@@ -10,6 +10,7 @@ Latch is a controller that buys facts it doesn't own through Telegraph, checks t
 - 12 approved by Telegraph's validator: 7705 TLS, 7715 DNS, 7722 forecast, 7724 storm, 7726 gas, 7773 wallet balance, 7774 CVE (two intents), 7852 threat intel, 7853 token supply, 7865 unemployment, 7869 URL safety, 7887 company registry
 - 2 not approved and listed as such: 7725 mail auth (2 of 5, four attempts), 7658 au-water (its questions ask about private sensors; Latch won't invent readings)
 - Every approved Miner was bought through Telegraph MCP with a receipt. The demo run paid eight in a row for $0.08 test USDC: evidence/part2-mcp/2026-12-31T07-15-45-260Z-miners-paid.json
+- Evaluation pool material: 450 signed rows (GRID_POWER_PRICE_GENERAL, SENSOR_TELEMETRY_VERIFY_GENERAL) in eligible, admitted or quarantine status submitted; rejected rows left out. Method: evalpool/README.md
 - Refusals shown live: a token nickname instead of an address (400), a CVE that was never issued (404), a company that isn't registered (404)
 
 - Video (3:03): https://youtu.be/DfrpUMuH_Nc
