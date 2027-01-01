@@ -47,7 +47,8 @@ different intent. None wraps another Miner or a gas/weather/DNS aggregator site.
 
 ## 3. Demo and evidence
 
-- Demo video (3:03, 1080p, synthetic narration): https://youtu.be/DfrpUMuH_Nc. Narration and how it was made: `docs/PART2_DEMO_SCRIPT.md`.
+- Demo video (3:03, 1080p, synthetic narration): https://youtu.be/DfrpUMuH_Nc.
+- Bounty comment: https://github.com/telegraphprotocol/bounties/issues/199#issuecomment-8285213974. X thread: https://x.com/IamAlikeX/status/2139039639982030943. Anjoman form submitted 1 Jan 2027: 14 Miners and 450 pool rows. Narration and how it was made: `docs/PART2_DEMO_SCRIPT.md`.
 - Validation record for each Miner: `GET https://devnode.telegraphprotocol.com/api/miners/<id>/validation`.
 - Error cases each Miner shows instead of guessing: unknown host, place or chain
   (`404`), non-EVM chain (`422`), IP or private address for TLS (`400`), handshake
